@@ -121,3 +121,13 @@ LISTING_PIPELINE_DB_NAME = "listing_pipeline.db"
 LISTING_PIPELINE_WITHOUT_CHECK_DB_NAME = "listing_pipeline_without_check.db"
 NOTE_PIPELINE_EXECUTED = "파이프라인 실행"
 LISTING_DEMO_PRODUCT_ID = "S-0031"  # 지난 반려 1건이 정정 기록으로 금지 표현이 된 상품
+
+# 대량 평가 묶음(evalset). 자료는 모두 지어낸 것이다.
+EVALSET_SEED = 20250401
+EVALSET_DIR = "data/fixtures/evalset"
+EVALSET_DEV_SHARE = 0.3  # 개발용 몫. 나머지가 평가용이고 성적은 평가용만 보고한다.
+EVAL_WATCH_DAYS = 7  # 닫은 뒤 같은 오류 재발을 보는 기간(일)
+EVAL_TRUTHS = ("correct", "wrong", "ambiguous")
+EVAL_PREDICTIONS = ("correct", "wrong", "unknown")
+EVAL_MAX_CONCURRENCY = 4
+EVAL_BUDGET_USD = 2.0
