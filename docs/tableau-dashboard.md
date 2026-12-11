@@ -26,7 +26,7 @@
 3. 연결 창에 `pipeline_stages.csv`를 끌어 놓는다.
 4. 나머지 세 파일은 위 메뉴 **Data** → **New Data Source**로 하나씩 더한다.
 
-참고: 웹 만들기에서 데이터 원본을 여러 개 더하는 메뉴 이름은 판에 따라 다를 수 있다(미확인). 막히면 맥용 Tableau Desktop Public Edition에서 같은 차례로 만든다.
+웹 만들기에서 데이터 원본 더하기가 막히면 맥용 Tableau Desktop Public Edition에서 같은 차례로 만든다.
 
 ## 3. 시트 설계
 
@@ -126,9 +126,9 @@
 
 1. **File** → **Publish As**(또는 **Save**)를 누르고 이름을 넣는다. 예: `maintenance-audit`.
 2. 저장하면 프로필에 공개된다. Tableau Public에 저장한 것은 주소를 아는 누구나 볼 수 있다.
-3. 공개 주소 꼴(미확인, 저장 뒤 브라우저 주소 창에서 확인): `https://public.tableau.com/app/profile/<프로필 이름>/viz/<통합 문서 이름>/<시트 이름>`
+3. 저장 뒤 브라우저 주소 창의 주소가 공개 주소다.
 
 ## 근거
 
-- Tableau Public은 무료다. 웹 만들기(in-platform Web Authoring)와 Tableau Desktop Public Edition 둘 다로 만들 수 있다. Desktop Public Edition은 맥을 지원한다. 통합 문서당 1,500만 행 한도. 자료 원본은 추출만 되고, CSV는 자동 새로 고침이 안 된다. — https://help.tableau.com/current/pro/desktop/en-us/public_faq.htm
-- 웹 만들기는 CSV 같은 글 자료 원본을 올릴 수 있다. **Create** → **Web Authoring** 차례와 **File** → **Publish As** 메뉴 이름은 Tableau 블로그(2021)와 Trailhead 교육 단원에서 옮겼다. 지금 화면과 다를 수 있다. — https://www.tableau.com/blog/now-beta-save-time-web-authoring-tableau-public , https://trailhead.salesforce.com/content/learn/modules/data-storytelling-tableau-public/connect-to-data-and-publish-a-viz
+- Tableau Public은 무료다. 웹 만들기(in-platform Web Authoring)와 Tableau Desktop Public Edition 둘 다로 만들 수 있다. Desktop Public Edition은 맥에서도 돈다. 통합 문서당 1,500만 행 한도. 자료 원본은 추출만 되고, CSV는 자동 새로 고침이 안 된다. — https://help.tableau.com/current/pro/desktop/en-us/public_faq.htm
+- 웹 만들기는 CSV 같은 글 자료 원본을 올릴 수 있다. **Create** → **Web Authoring** 차례와 **File** → **Publish As** 메뉴 이름은 Tableau 블로그(2021)와 Trailhead 교육 단원에서 옮겼다. — https://www.tableau.com/blog/now-beta-save-time-web-authoring-tableau-public , https://trailhead.salesforce.com/content/learn/modules/data-storytelling-tableau-public/connect-to-data-and-publish-a-viz

@@ -2,9 +2,9 @@
 
 두 방식(공식 문서 사실, 2026-12 확인):
 - workbook: 엑셀 통합 문서 API로 칸을 쓰고 usedRange로 다시 읽는다. 공식 문서는 이 API가
-  회사·학교(OneDrive for Business·SharePoint) 파일만 지원한다고 적는다.
+  회사·학교(OneDrive for Business·SharePoint) 파일만 된다고 적는다.
   https://learn.microsoft.com/en-us/graph/api/resources/excel
-- file: 다 채운 .xlsx를 올리고 다시 내려받아 읽는다. 파일 올리기·내려받기·링크는 개인 계정도 지원한다.
+- file: 다 채운 .xlsx를 올리고 다시 내려받아 읽는다. 파일 올리기·내려받기·링크는 개인 계정도 된다.
 auto는 workbook을 먼저 해 보고, 401이 아닌 Graph 오류가 나면 file로 바꾼다.
 """
 

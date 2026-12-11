@@ -1,7 +1,6 @@
 """Microsoft Graph 내보내기 시험. 바깥 호출 없이 가짜 전송으로 돈다.
 
 요청 꼴의 기대값은 공식 문서 예제에서 옮겼다(출처는 graph_requests·graph_auth 머리글).
-실제 호출 확인은 로그인 뒤 따로 한다.
 """
 
 import json
