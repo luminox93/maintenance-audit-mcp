@@ -80,7 +80,8 @@ class Checker:
 
 
 def wait_attribute(checker, name, values, timeout=240):
-    expr = f"document.documentElement.getAttribute({json.dumps(name)})"
+    # 막 이동한 쪽은 아직 문서 뿌리가 없을 수 있다(그때는 null로 읽고 다시 본다)
+    expr = f"document.documentElement && document.documentElement.getAttribute({json.dumps(name)})"
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         value = checker.js(expr)
