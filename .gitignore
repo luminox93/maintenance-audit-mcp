@@ -1,0 +1,7 @@
+.venv/
+*.db
+build/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+scripts/prepublish_check.sh
