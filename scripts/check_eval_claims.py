@@ -23,6 +23,11 @@ def claims(cases, results, s, preds_of):
     wt = norm["wrong_total"]
     jt_recall, jt_false = P(jt["caught"], wt), P(jt["false_alarm"], jt["correct_total"])
     split_cases = s["cases"]
+    lt = j["laya:two_lines"]["overall"]
+    full_kinds = [k for k, r in j["normalized"]["by_kind"].items() if r["wrong_total"] and r["caught"] == r["wrong_total"]]
+    keep = lambda c: c["kind"] != EXCLUDED_KIND  # noqa: E731
+    norm_x = _rates(cases, results, preds_of, "normalized", keep)
+    jt_x = _rates(cases, results, preds_of, "jev:two_lines", keep)
     doc = [
         f"틀린 문구 {P(norm['missed'], wt)}({norm['missed']}/{wt})를 \"맞음\"으로 통과시켰다",
         f"틀린 문구 {jt_recall}를 잡지만 맞는 문구 {jt_false}도 틀렸다고 했다",
@@ -31,10 +36,17 @@ def claims(cases, results, s, preds_of):
         + P(j["jev:two_lines"]["by_kind"]["same_event_split"]["caught"],
             j["jev:two_lines"]["by_kind"]["same_event_split"]["wrong_total"]) + "다",
         f"사람은 {split_cases:,}건 중 {b['human_review']}건({P(b['human_review'], split_cases)})을 본다",
-        f"잡은 비율 {P(jb['caught'], wt)} ↔ {jt_recall}였다",
         "`strict`의 " + P(j["strict"]["by_variant"]["five_separator"]["false_alarm"],
                           j["strict"]["by_variant"]["five_separator"]["correct_total"]) + "는 판단 못 함이 많아서다",
-        f"`normalized`의 잘못 잡음 {P(norm['false_alarm'], norm['correct_total'], 0)}는",
+        f"`normalized`의 잡은 비율 {P(1, 1)}({len(full_kinds)}종)과 잘못 잡음 "
+        f"{P(norm['false_alarm'], norm['correct_total'], 0)}는 그 결과다",
+        f"`normalized` 잡은 비율 {P(norm['caught'], wt)} → {P(norm_x['caught'], norm_x['wrong_total'])}"
+        f"({norm_x['caught']}/{norm_x['wrong_total']})",
+        f"`jev:two_lines` {jt_recall} → {P(jt_x['caught'], jt_x['wrong_total'])}"
+        f"({jt_x['caught']}/{jt_x['wrong_total']})",
+        f"잡은 비율이 {P(jb['caught'], wt)} → {jt_recall}",
+        f"모델만 바꾸면 {P(lt['caught'], wt)} → {jt_recall}였다",
+        f"잘못 잡은 비율도 {P(jb['false_alarm'], jb['correct_total'])} → {jt_false}로 함께 올랐다",
     ]
     readme = [f"틀린 문구 {jt_recall}를 잡았지만 맞는 문구 {jt_false}도 틀렸다고 했다"]
     return doc, readme

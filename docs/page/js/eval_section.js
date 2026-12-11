@@ -18,7 +18,7 @@
     box.textContent = "";
     box.appendChild(D.el("li", "", "평가용 " + count(data.cases) + "건(맞음 " + count(data.truth.correct) + ", 틀림 " +
       count(data.truth.wrong) + ", 애매 " + count(data.truth.ambiguous) + ")에서 혼자 충분한 판정기는 없었다."));
-    box.appendChild(D.el("li", "", "질문 꼴이 모델보다 성적을 더 바꿨다: 같은 Jev가 기본 질문에서 틀린 문구 " +
+    box.appendChild(D.el("li", "", "질문 꼴이 모델만큼 성적을 바꿨다: 같은 Jev가 기본 질문에서 틀린 문구 " +
       jb.recall_text + ", 두 줄 질문에서 " + jt.recall_text + "를 잡았다. 두 줄 질문은 맞는 문구 " +
       jt.false_alarm_rate_text + "도 틀렸다고 했다."));
     box.appendChild(D.el("li", "", "정규화 규칙은 맞는 문구를 틀렸다고 한 것이 " + norm.false_alarm + "건이지만 틀린 문구 " +

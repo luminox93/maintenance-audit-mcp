@@ -27,7 +27,7 @@ def same_event_unclear(rng, ids):
                                      rng.choice(PARAPHRASES[record["symptom"]])))
     text = free_sentence(facts_of(record), rng, claims=[no_recurrence_claim(rng, record["watch_days"])])
     return make_case(record, context, text, AMBIGUOUS, "same_event_unclear", "free_claim", "hard",
-                     "몇 분 뒤 다른 발생 시각, 다른 원인 문장")
+                     "몇 분 뒤 다른 발생 시각, 같은 원인을 다른 낱말로 쓴 문장")
 
 
 def source_conflict(rng, ids):

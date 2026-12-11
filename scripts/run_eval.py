@@ -2,7 +2,7 @@
 
 사용:
   python scripts/run_eval.py rules                      # results_strict.json, results_normalized.json
-  python scripts/run_eval.py estimate --judge jev       # 요청 수·입력 글자 수(비용 어림 바탕)
+  python scripts/run_eval.py estimate --model typesafe/jev-1.14   # 요청 수·입력 글자 수(비용 어림 바탕)
   python scripts/run_eval.py model --judge laya --base-url http://localhost:8009 \
       --server-package laya --server-version 0.6.0
   python scripts/run_eval.py model --judge jev --base-url https://openrouter.ai/api \
