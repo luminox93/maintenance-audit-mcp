@@ -27,7 +27,7 @@ python -m maintenance_audit.listing.generate
 pytest
 ```
 
-성공 표시: `117 passed, 1 deselected`. 빠진 1개는 헤드리스 크롬과 인터넷이 필요한 데모 페이지 확인이다. 따로 돌리려면 `pytest -m browser`를 쓴다.
+성공 표시: `161 passed, 1 deselected`. 빠진 1개는 헤드리스 크롬과 인터넷이 필요한 데모 페이지 확인이다. 따로 돌리려면 `pytest -m browser`를 쓴다.
 
 ## 4. 시연
 
@@ -63,7 +63,7 @@ python scripts/build_demo_page.py
 python scripts/check_demo_page.py
 ```
 
-성공 표시: 두 번째 명령의 끝 줄이 `끝에서 끝 확인: 통과 89, 실패 0`이다. 헤드리스 크롬이 없으면 환경 변수 `CHROME_PATH`에 크롬 실행 파일 경로를 넣는다.
+성공 표시: 두 번째 명령의 끝 줄이 `끝에서 끝 확인: 통과 110, 실패 0`이다. 헤드리스 크롬이 없으면 환경 변수 `CHROME_PATH`에 크롬 실행 파일 경로를 넣는다.
 
 ## 5. MCP 클라이언트에 붙이기
 

@@ -2,7 +2,7 @@
 
 사용: python scripts/record_demo.py [--out docs/media/demo.gif] [--keep-frames 폴더]
 차례: 실행 환경 켜기 → 도구 입력 바꿔 실행 → 틀린 입력 오류 → 검사기에서 한 칸 고쳐 걸림·통과
-→ 파이프라인 실행 → 상품 정보 검수로 바꿔 파이프라인 한 번.
+→ 파이프라인 실행 → 평가 절 표와 표본 보기 → 상품 정보 검수로 바꿔 파이프라인 한 번.
 낱장은 페이지 영역만 찍는다(주소 표시줄 없음). ffmpeg와 인터넷(고정한 Pyodide 주소)이 필요하다.
 """
 
@@ -117,6 +117,17 @@ def record_pipeline(r):
     r.shot(2.5)
 
 
+def record_eval(r):
+    r.scroll_to("#evaluation")
+    r.shot(2.5)
+    r.scroll_to("#eval-judges", gap=TOP_GAP + 40)
+    r.shot(2.2)
+    r.scroll_to("#eval-kind", gap=TOP_GAP + 40)
+    r.focus_click("#eval-kind", seconds=0.6)
+    r.js("window.__check.set('#eval-kind', 'recurrence_missed_paraphrase'); true")
+    r.shot(3.0)
+
+
 def record_listing(r):
     r.scroll_to("#domain")
     r.shot(0.6)
@@ -163,7 +174,7 @@ def main(argv=None):
         r = Recorder(chrome, session, work)
         wait_attribute(r.c, "data-ready", ("yes",), 30)
         r.js(HELPERS)
-        for step in (record_boot, record_tool, record_close, record_pipeline, record_listing):
+        for step in (record_boot, record_tool, record_close, record_pipeline, record_eval, record_listing):
             step(r)
         errors = chrome.errors(session)
     finally:
