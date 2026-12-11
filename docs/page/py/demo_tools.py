@@ -1,4 +1,4 @@
-"""도구 실험대: MCP 도구 함수 6개를 입력 글 그대로 부른다.
+"""도구 실험대: MCP 도구 함수 12개(분야마다 6개)를 입력 글 그대로 부른다.
 
 MCP 프로토콜(stdio 서버)은 띄우지 않는다. 서버가 등록하는 같은 함수를 직접 부른다.
 빈 칸이고 기본값이 있으면 기본값을 쓴다. 정수 칸은 숫자 글만 정수로 바꾸고,
@@ -10,9 +10,10 @@ import json
 import re
 
 from demo_runtime import describe_error, to_json
+from maintenance_audit.listing.tools import LISTING_TOOLS
 from maintenance_audit.tools import ALL_TOOLS
 
-_TOOLS = {tool.__name__: tool for tool in ALL_TOOLS}
+_TOOLS = {tool.__name__: tool for tool in ALL_TOOLS + LISTING_TOOLS}
 _INTEGER_TEXT = re.compile(r"-?\d+")
 
 

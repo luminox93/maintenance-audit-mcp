@@ -44,7 +44,8 @@ var Demo = window.Demo = window.Demo || {};
     if (typeof value === "number") return { text: String(value), cls: "num" };
     var text = String(value);
     if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(text)) return { text: text.replace("T", " "), cls: "" };
-    if (D.VALUE_LABELS[text]) return { text: D.VALUE_LABELS[text] + " (" + text + ")", cls: "" };
+    var named = D.valueLabel(text);
+    if (named) return { text: named + " (" + text + ")", cls: "" };
     return { text: text, cls: "" };
   };
 
@@ -72,7 +73,7 @@ var Demo = window.Demo = window.Demo || {};
     var wrap = D.el("div", "scroll");
     var table = D.el("table");
     table.setAttribute("aria-label", label);
-    D.buildTable(table, keys.map(function (k) { return { label: D.COLUMN_LABELS[k] || k, key: k }; }),
+    D.buildTable(table, keys.map(function (k) { return { label: D.label(k), key: k }; }),
       valueRows.map(function (r) { return r.map(D.formatValue); }));
     wrap.appendChild(table);
     return wrap;

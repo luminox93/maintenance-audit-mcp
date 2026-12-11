@@ -1,5 +1,7 @@
 """SQL 실험대: 저장소의 읽기 전용 연결 또는 쓰기 가능한 연습 복사본에서 SQL 한 문장을 돌린다.
 
+분야(maintenance 정비 기록, listing 상품 정보 검수)마다 데이터베이스와 연습 복사본이 따로 있다.
+
 읽기 전용 연결은 도구가 쓰는 connect_readonly 그대로다(파일 모드 ro + query_only).
 연습 복사본은 원본을 복사한 파일에 connect_writable로 붙는다. 불변 트리거는 그대로 살아 있다.
 모두 사용자 브라우저 메모리 안 파일이다.
@@ -14,7 +16,8 @@ from demo_runtime import describe_error, paths, to_json
 from maintenance_audit.db import connect_readonly, connect_writable
 
 ROW_LIMIT = 200
-PRACTICE_DB_NAME = "practice.db"
+# 분야 → (setup이 둔 원본 경로 키, 연습 복사본 파일 이름)
+DOMAINS = {"maintenance": ("db", "practice.db"), "listing": ("listing_db", "listing_practice.db")}
 TARGET_READONLY = "readonly"
 TARGET_PRACTICE = "practice"
 _INTEGER_TEXT = re.compile(r"-?\d+")
@@ -33,33 +36,43 @@ def _params(params_json):
     return params
 
 
-def practice_path():
-    return paths()["build"] / PRACTICE_DB_NAME
+def source_path(domain):
+    return paths()[DOMAINS[domain][0]]
 
 
-def _practice_connection():
-    path = practice_path()
+def practice_path(domain):
+    return paths()["build"] / DOMAINS[domain][1]
+
+
+def _practice_connection(domain):
+    path = practice_path(domain)
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(paths()["db"], path)
+        shutil.copyfile(source_path(domain), path)
     return connect_writable(path)
 
 
-def reset_practice():
-    path = practice_path()
+def _connection(target, domain):
+    if target == TARGET_PRACTICE:
+        return _practice_connection(domain)
+    return connect_readonly(source_path(domain))
+
+
+def reset_practice(domain):
+    path = practice_path(domain)
     existed = path.exists()
     if existed:
         path.unlink()
     return to_json({"removed": existed})
 
 
-def run_sql(sql, params_json, target):
-    """돌려줌: {target, columns, rows(목록의 목록), count, truncated, row_limit, elapsed_ms}
-    또는 {target, raised, elapsed_ms}."""
+def run_sql(sql, params_json, target, domain):
+    """돌려줌: {target, domain, columns, rows(목록의 목록), count, truncated, row_limit, elapsed_ms}
+    또는 {target, domain, raised, elapsed_ms}."""
     started = time.perf_counter()
-    reply = {"target": target, "row_limit": ROW_LIMIT}
+    reply = {"target": target, "domain": domain, "row_limit": ROW_LIMIT}
     try:
-        conn = _practice_connection() if target == TARGET_PRACTICE else connect_readonly()
+        conn = _connection(target, domain)
     except Exception as exc:
         reply.update(raised=describe_error(exc), elapsed_ms=0.0)
         return to_json(reply)

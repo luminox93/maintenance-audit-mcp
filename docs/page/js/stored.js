@@ -1,25 +1,29 @@
-// 저장된 결과 보기: 페이지 안에 넣은 demo_results.json을 그린다. Pyodide 없이도 바로 읽힌다.
+// 저장된 결과 보기: 페이지 안에 넣은 두 분야의 demo_results.json을 그린다. Pyodide 없이도 바로 읽힌다.
 (function (D) {
   "use strict";
 
-  var TRANSFER_ROWS = [
+  // 두 분야가 같은 틀로 짜여 있음을 보이는 대응 표. 두 열 모두 저장소에 있는 실제 코드다.
+  var PAIR_ROWS = [
     ["장비", "상품"],
-    ["정비 요청", "상품 등록·검수 요청"],
-    ["정비 기록(고치지 않고 정정 행을 더함)", "검수 이력(고치지 않고 정정 행을 더함)"],
-    ["정비 시트와 정비 요청 어긋남 찾기", "운영 시트와 등록 시스템 값 어긋남 찾기"],
-    ["부품 신청 대기 날 수", "보완 자료 요청 대기 날 수"],
-    ["같은 증상 재발 찾기", "같은 상품·같은 반려 사유 반복 찾기"],
+    ["정비 요청", "검수 요청"],
+    ["정비 기록·정정(고치지 않고 정정 행을 더함)", "검수 기록·정정(고치지 않고 정정 행을 더함)"],
+    ["정비 시트 ↔ 정비 요청 어긋남 4종", "운영 시트 ↔ 검수 요청 어긋남 4종"],
+    ["부품 신청 대기 날 수", "보완 서류 대기 날 수"],
+    ["같은 장비·같은 증상 재발", "같은 공급사·같은 반려 사유 반복"],
     ["닫는 문구 초안", "승인·반려 사유 문구 초안"],
-    ["판정(닫음·보류)", "판정(승인·반려·보류)"],
-    ["독립 검사: 문구 속 날짜·장비·부품·증상·조치를 원자료와 대조",
-     "독립 검사: 문구 속 상품 이름·속성·표시 문구를 상품 원자료와 대조"],
-    ["사후 검사: 실행 뒤 저장된 값을 다시 읽음", "사후 검사: 등록 뒤 저장된 값을 다시 읽음"],
-    ["읽기 전용 MCP 도구", "검수 담당자가 묻는 읽기 전용 MCP 도구"]
+    ["판정: 닫음·보류", "판정: 승인·반려·보류"],
+    ["독립 검사: 문구의 장비·증상·조치·부품·날짜를 원자료와 대조",
+     "독립 검사: 문구의 상품·품목군·결정·사유·서류를 상품·규칙표·서류 원자료와 대조"],
+    ["사후 검사: 실행 뒤 저장된 값을 다시 읽음", "사후 검사: 실행 뒤 저장된 값을 다시 읽음"],
+    ["읽기 전용 MCP 도구 6개", "읽기 전용 MCP 도구 6개(같은 서버)"]
   ];
 
-  function bindNumbers(data) {
+  // data-bind="경로" 는 정비 기록, data-bind="listing:경로" 는 상품 정보 검수 결과 요약에서 읽는다.
+  function bindNumbers() {
     document.querySelectorAll("[data-bind]").forEach(function (node) {
-      var value = D.pick(data, node.getAttribute("data-bind"));
+      var spec = node.getAttribute("data-bind").split(":");
+      var data = D.domainData(spec.length > 1 ? spec[0] : "maintenance");
+      var value = D.pick(data, spec[spec.length - 1]);
       node.textContent = value === undefined ? "?" : String(value);
     });
   }
@@ -43,6 +47,7 @@
 
   function renderQuestions(data) {
     var list = D.byId("question-list");
+    list.textContent = "";
     var initial = (location.hash || "").replace("#", "");
     if (!data.questions.some(function (q) { return q.id === initial; })) initial = data.questions[0].id;
     data.questions.forEach(function (q) {
@@ -74,12 +79,15 @@
 
   // 저장된 요약과 브라우저 실행 요약이 같은 꼴이라 둘 다 이 함수로 그린다.
   D.renderPipelineSummary = function (p, ids) {
+    var cfg = D.current();
+    var words = cfg.pipeline;
     var flow = D.byId(ids.flow);
     flow.textContent = "";
-    flow.appendChild(flowItem("초안", "닫는 문구 초안 " + p.drafts + "건"));
-    flow.appendChild(flowItem("판정", "닫음 " + p.judge.close + "건, 보류 " + p.judge.hold + "건(보류는 실행 대상에서 빠짐)"));
-    flow.appendChild(flowItem("독립 검사", "닫음 판정 " + (p.check.passed + p.check.failed) + "건 중 통과 " + p.check.passed + "건, 걸림 " + p.check.failed + "건"));
-    flow.appendChild(flowItem("실행", "통과한 " + p.executed + "건만 복사본 데이터베이스에서 닫음"));
+    flow.appendChild(flowItem("초안", words.draftWord + " " + p.drafts + "건"));
+    flow.appendChild(flowItem("판정", words.judgeText(p.judge)));
+    flow.appendChild(flowItem("독립 검사", words.checkSubject + " " + (p.check.passed + p.check.failed) +
+      "건 중 통과 " + p.check.passed + "건, 걸림 " + p.check.failed + "건"));
+    flow.appendChild(flowItem("실행", "통과한 " + p.executed + "건만 " + words.executeText));
     flow.appendChild(flowItem("사후 검사", "실행 뒤 저장된 값을 다시 읽어 틀린 실행 " + p.post_check.wrong_executions + "건"));
 
     D.buildTable(D.byId(ids.compare),
@@ -90,26 +98,28 @@
     if (!ids.failures) return;
     var kinds = Object.keys(p.check.failures_by_kind);
     D.buildTable(D.byId(ids.failures),
-      [{ label: "틀린 칸" }, { label: "종류 코드" }, { label: "걸린 건수" }],
+      [{ label: "틀린 곳" }, { label: "종류 코드" }, { label: "걸린 건수" }],
       kinds.map(function (k) {
-        return [{ text: D.FAILURE_LABELS[k] || k }, { text: k }, { text: String(p.check.failures_by_kind[k]), cls: "num" }];
+        return [{ text: cfg.failureLabels[k] || k }, { text: k }, { text: String(p.check.failures_by_kind[k]), cls: "num" }];
       }));
   };
 
-  function renderTransfer() {
-    D.buildTable(D.byId("transfer-table"),
-      [{ label: "정비 기록 감사 저장소" }, { label: "상품 정보 검수(추정)" }],
-      TRANSFER_ROWS.map(function (r) { return [{ text: r[0], cls: "wrap" }, { text: r[1], cls: "wrap" }]; }));
+  function renderPairs() {
+    D.buildTable(D.byId("pair-table"),
+      [{ label: "정비 기록" }, { label: "상품 정보 검수" }],
+      PAIR_ROWS.map(function (r) { return [{ text: r[0], cls: "wrap" }, { text: r[1], cls: "wrap" }]; }));
   }
 
-  D.initStored = function () {
-    var data = JSON.parse(D.byId("demo-data").textContent);
-    D.stored = data;
-    bindNumbers(data);
+  function renderDomain() {
+    var data = D.domainData();
     renderQuestions(data);
     D.renderPipelineSummary(data.pipeline,
       { flow: "pipeline-flow", compare: "pipeline-compare", failures: "pipeline-failures" });
-    renderTransfer();
-    return data;
+  }
+
+  D.initStored = function () {
+    bindNumbers();
+    renderPairs();
+    D.onDomain(renderDomain);
   };
 })(Demo);

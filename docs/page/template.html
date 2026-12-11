@@ -14,11 +14,11 @@
 <header>
   <p class="kicker">포트폴리오 데모 · 정적 페이지 · 브라우저 안 실행</p>
   <h1>정비 기록 감사 MCP</h1>
-  <p class="notice" role="note"><strong>가짜 데이터 예제.</strong> 장비·부품·요청·날짜는 모두 seed 값 <span data-bind="seed"></span>으로 만든 가짜 자료다. 실제 현장 자료가 아니다.</p>
+  <p class="notice" role="note"><strong>가짜 데이터 예제.</strong> 두 분야의 장비·상품·요청·날짜는 모두 seed 값 <span data-bind="seed"></span>으로 만든 가짜 자료다. 실제 현장 자료가 아니다.</p>
   <ol class="summary">
-    <li>가짜 정비 자료(장비 <span data-bind="counts.equipment"></span>대, 정비 요청 <span data-bind="counts.maintenance_request"></span>건, 정비 기록 <span data-bind="counts.maintenance_record"></span>건)를 SQLite에 넣고, 읽기 전용 MCP 도구 <span data-bind="questions.length"></span>개로 질문에 답한다.</li>
-    <li>닫는 문구 초안 <span data-bind="pipeline.drafts"></span>건을 판정 → 독립 검사 → 실행 → 사후 검사 순서로 처리한다. 독립 검사가 틀린 문구 <span data-bind="pipeline.check.failed"></span>건을 잡았고, 사후 검사에서 틀린 실행은 <span data-bind="pipeline.post_check.wrong_executions"></span>건이다.</li>
-    <li>1절과 5절 위쪽의 저장된 결과는 페이지 안에 넣은 <code>data/fixtures/demo_results.json</code>에서 읽는다. 기준일은 <span data-bind="as_of"></span>이다. 2~5절 실험대는 입력을 바꿔 직접 돌린다.</li>
+    <li>두 분야(정비 기록, 상품 정보 검수)의 가짜 자료를 SQLite에 넣고, 한 MCP 서버의 읽기 전용 도구 12개(분야마다 6개)로 질문에 답한다.</li>
+    <li>정비 기록: 닫는 문구 초안 <span data-bind="pipeline.drafts"></span>건 중 독립 검사가 틀린 문구 <span data-bind="pipeline.check.failed"></span>건을 잡았다. 상품 정보 검수: 판정 문구 초안 <span data-bind="listing:pipeline.drafts"></span>건 중 틀린 판정 <span data-bind="listing:pipeline.check.failed"></span>건을 잡았다. 두 분야 모두 사후 검사에서 틀린 실행은 <span data-bind="pipeline.post_check.wrong_executions"></span>건, <span data-bind="listing:pipeline.post_check.wrong_executions"></span>건이다.</li>
+    <li>1절과 5절 위쪽의 저장된 결과는 페이지 안에 넣은 분야별 <code>demo_results.json</code>에서 읽는다. 기준일은 <span data-bind="as_of"></span>이다. 2~5절 실험대는 입력을 바꿔 직접 돌린다.</li>
   </ol>
 </header>
 
@@ -27,11 +27,24 @@
   <ul class="plain">
     <li>실험대는 브라우저 안 Python(Pyodide)에서 저장소의 같은 Python 코드와 같은 SQL을 실행한다. 저장소 파일은 이 페이지 안에 들어 있다.</li>
     <li>MCP 프로토콜(stdio 서버)은 브라우저에서 띄우지 않는다. 서버가 등록하는 도구 함수를 직접 부른다. 프로토콜까지는 <code>scripts/demo_client.py</code>로 확인한다.</li>
-    <li>바깥 자원은 판 번호를 고정한 Pyodide 하나뿐이다. 받지 못하면 저장된 결과 보기만 쓸 수 있다. 두 번째 판정기는 페이지에서 켜지 않는다.</li>
+    <li>실행에 쓰는 바깥 자원은 판 번호를 고정한 Pyodide 하나뿐이다. 받지 못하면 저장된 결과 보기만 쓸 수 있다.</li>
   </ul>
   <p class="runtime-line"><button type="button" id="runtime-start">실행 환경 켜기</button>
     <span id="runtime-status" role="status" aria-live="polite"></span></p>
 </section>
+
+<section id="domain" aria-labelledby="domain-title">
+  <h2 id="domain-title">분야 고르기</h2>
+  <p class="aside">아래 막대는 화면을 내려도 위에 붙어 있다. 고르면 1~5절이 그 분야의 자료와 코드로 바뀐다.</p>
+  <p id="domain-note" class="aside"></p>
+</section>
+<div class="domain-bar">
+  <fieldset class="picker domain-picker">
+    <legend>분야</legend>
+    <label class="choice"><input type="radio" name="domain" value="maintenance" id="domain-maintenance" checked><span class="qtext">정비 기록</span></label>
+    <label class="choice"><input type="radio" name="domain" value="listing" id="domain-listing"><span class="qtext">상품 정보 검수</span></label>
+  </fieldset>
+</div>
 
 <section id="questions" aria-labelledby="questions-title">
   <h2 id="questions-title">1. 저장된 결과: 질문 → MCP 도구 호출 → 표 답</h2>
@@ -46,9 +59,9 @@
 <section id="tool-lab" aria-labelledby="tool-lab-title">
   <h2 id="tool-lab-title">2. 도구 실험대</h2>
   <p class="aside">도구를 고르고 입력을 바꿔 실행한다. 틀린 입력은 도구 코드가 돌려주는 오류 꼴을 그대로 보인다.</p>
-  <div class="field"><label for="tool-select">도구</label><select id="tool-select"></select></div>
+  <div class="field"><label for="tool-select">도구 (고른 분야의 6개)</label><select id="tool-select"></select></div>
   <div id="tool-params" class="fields"></div>
-  <datalist id="mismatch-kinds"><option value="missing_in_sheet"></option><option value="unknown_request"></option><option value="equipment_mismatch"></option><option value="status_mismatch"></option></datalist>
+  <datalist id="mismatch-kinds"></datalist>
   <p class="actions"><button type="button" id="tool-run">실행</button></p>
   <p class="call-label">예시 채우기(1절 질문 6개)</p>
   <div id="tool-examples" class="examples"></div>
@@ -75,8 +88,8 @@
 
 <section id="close-lab" aria-labelledby="close-lab-title">
   <h2 id="close-lab-title">4. 닫는 문구 검사기</h2>
-  <p class="aside">초안을 고르면 다섯 칸으로 나눠 채운다. 칸을 고쳐 검사하면 파이프라인의 독립 검사와 같은 함수가 원자료와 견준다.</p>
-  <div class="field"><label for="close-draft">닫는 문구 초안</label><select id="close-draft"><option value="">초안 고르기 (고르면 실행 환경을 켠다)</option></select></div>
+  <p class="aside" id="close-lab-aside"></p>
+  <div class="field"><label for="close-draft" id="close-draft-label">닫는 문구 초안</label><select id="close-draft"></select></div>
   <div id="close-fields" class="fields"></div>
   <p class="actions"><button type="button" id="close-run">검사</button> <button type="button" id="close-fill-expected" class="quiet">맞는 값 채우기</button> <button type="button" id="close-restore" class="quiet">원래 초안으로</button></p>
   <div id="close-result" class="result" aria-live="polite" data-state="idle"></div>
@@ -89,7 +102,7 @@
   <h4>검사 없이 실행했다면</h4>
   <p class="aside">같은 원자료 복사본에서 판정이 닫음인 초안을 검사 없이 모두 실행해 비교했다. 두 줄 모두 저장소 실행 결과다.</p>
   <div class="scroll"><table id="pipeline-compare"></table></div>
-  <h4>독립 검사가 잡은 틀린 칸</h4>
+  <h4>독립 검사가 잡은 틀린 곳</h4>
   <div class="scroll"><table id="pipeline-failures"></table></div>
   <h3>브라우저 안에서 돌리기</h3>
   <p class="aside">원본 데이터베이스를 복사한 두 파일(검사 뒤 실행, 검사 없이 실행)에서 돌린다. 원본은 바뀌지 않는다.</p>
@@ -97,30 +110,40 @@
   <div id="pipeline-live" class="result" aria-live="polite" data-state="idle"></div>
 </section>
 
-<section id="transfer" aria-labelledby="transfer-title">
-  <h2 id="transfer-title">6. 상품 정보 검수로 옮기면 (추정)</h2>
-  <p class="aside"><strong>추정.</strong> 대응 표는 같은 구조를 옮길 때의 설계 추정이다. 상품 자료로 시험하지 않았다. 실제 규제·인증 체계 이름은 쓰지 않았다.</p>
-  <div class="scroll"><table id="transfer-table"></table></div>
+<section id="pairs" aria-labelledby="pairs-title">
+  <h2 id="pairs-title">6. 두 분야는 같은 틀</h2>
+  <p class="aside">두 분야 모두 저장소에 있는 실제 코드다. 위 분야 고르기로 바꿔 같은 실험대에서 돌린다. 상품 정보 검수의 품목군별 규칙표는 예제 규칙이며 실제 규제가 아니다.</p>
+  <div class="scroll"><table id="pair-table"></table></div>
 </section>
 
 <section id="second-opinion" aria-labelledby="second-title">
-  <h2 id="second-title">7. 두 번째 판정기 (선택 기능)</h2>
-  <ul class="plain">
-    <li><strong>기본 꺼짐.</strong> 환경 변수 <code>SECOND_OPINION_BASE_URL</code>이 있을 때만 켜진다. 이 페이지에서는 켜지 않는다.</li>
-    <li>켜지면 독립 검사 결과마다 바깥 판정 API에 “문구가 원자료와 맞는가”를 yes/no로 묻고, 규칙 검사와 다르면 사람 확인 표시만 붙인다. 통과·걸림은 바꾸지 않는다.</li>
-    <li>연결 실패나 꼴이 틀린 응답이면 규칙 검사 결과를 그대로 쓴다.</li>
-  </ul>
+  <h2 id="second-title">7. 두 번째 판정기: 로컬 모델 실제 실행 결과</h2>
+  <ul id="opinion-summary" class="plain"></ul>
+  <p class="aside">켜는 법: 환경 변수 <code>SECOND_OPINION_BASE_URL</code>에 판정 서버 주소를 넣는다. 켜지면 독립 검사 결과마다 “문구가 원자료와 맞는가”를 묻고, 규칙 검사와 다르면 사람 확인 표시만 붙인다. 통과·걸림은 바꾸지 않는다. 아래 표는 <code>data/fixtures/second_opinion_results.json</code>의 값 그대로다.</p>
+  <h3>기본 질문 건별 결과 (정비 기록 닫는 문구 초안)</h3>
+  <div class="scroll"><table id="opinion-cases"></table></div>
+  <h3>질문을 바꿔 본 시도</h3>
+  <div class="scroll"><table id="opinion-attempts"></table></div>
+</section>
+
+<section id="record-form" aria-labelledby="form-title">
+  <h2 id="form-title">8. 휴대폰 기록 폼 (Apps Script)</h2>
+  <p>휴대폰 기록 폼은 실제 구글 Apps Script 웹 앱으로 배포해 시험했다. <a href="https://script.google.com/macros/s/AKfycbx17uKeWQpv5cXE3XMu-gQOOyE9j2nZi6fxAuN-b5HHlqjQCgpMewYnTci21-mdzrQr/exec">폼 열기</a>에서 한 줄을 보내면 <a href="https://docs.google.com/spreadsheets/d/1huj5yk9sZvJnyfIDpZOElpm0QVTmQuIIMi3KG2hd25k/edit">기록 시트(보기 전용)</a>의 “기록” 탭에 한 줄이 더해진다.</p>
+  <p class="aside">공개 폼이라 시트 500줄, 하루 200건, 같은 내용 연속 제출을 막는다. 글은 칸마다 500자까지이고, 수식으로 읽힐 글은 글자 그대로 저장한다. 코드는 저장소의 <code>apps-script/</code>에 있다.</p>
 </section>
 
 <section id="run" aria-labelledby="run-title">
-  <h2 id="run-title">8. 내 컴퓨터에서 돌리기</h2>
+  <h2 id="run-title">9. 내 컴퓨터에서 돌리기</h2>
   <pre><code>pip install -e ".[dev]"
 python data/generate.py
+python -m maintenance_audit.listing.generate
 python scripts/demo_client.py</code></pre>
-  <p class="aside">마지막 명령은 실제 MCP 클라이언트로 서버에 붙어 도구 <span data-bind="questions.length"></span>개를 차례로 부르고 표로 찍는다.</p>
+  <p class="aside">마지막 명령은 실제 MCP 클라이언트로 stdio 서버에 붙어 도구 12개(정비 기록 6개, 상품 정보 검수 6개)를 차례로 부르고 표로 찍는다.</p>
 </section>
 </main>
 <script id="demo-data" type="application/json">__DEMO_DATA__</script>
+<script id="demo-data-listing" type="application/json">__LISTING_DATA__</script>
+<script id="second-opinion-data" type="application/json">__SECOND_OPINION_DATA__</script>
 <script id="repo-files" type="application/json">__REPO_FILES__</script>
 <script>
 /*__SCRIPT__*/

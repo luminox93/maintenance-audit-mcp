@@ -2,7 +2,8 @@
 
 사용: python scripts/check_demo_page.py [--shots 폴더]
 확인: 실행 환경 켜기, 도구 6개 예시 = demo_results.json, 틀린 입력 오류 꼴, SQL 쓰기 실패,
-불변 트리거 오류, 닫는 문구 검사기 통과·걸림(planted.json), 파이프라인 수치, 콘솔 오류 0,
+불변 트리거 오류, 닫는 문구 검사기 통과·걸림(planted.json), 파이프라인 수치, 상품 정보 검수 분야의
+같은 확인(check_demo_listing.py), 두 번째 판정기 표, 콘솔 오류 0,
 오프라인일 때 저장된 결과 보기로 내려감. 인터넷(고정한 Pyodide 주소)이 필요하다.
 --shots를 주면 좁은 화면(360px) 밝은·어두운 갈무리를 그 폴더에 둔다.
 """
@@ -16,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cdp_pipe import Chrome, CdpError  # noqa: E402
+from check_demo_listing import check_listing, check_second_opinion  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PAGE_PATH = REPO_ROOT / "docs" / "index.html"
@@ -162,7 +164,8 @@ def shoot(chrome, session, path, dark):
     return path
 
 
-def run_online(chrome, results, planted, shots):
+def run_online(chrome, fixtures, shots):
+    results, planted = fixtures["maintenance"]
     session = chrome.open_page(PAGE_PATH.as_uri())
     c = Checker(chrome, session)
     wait_attribute(c, "data-ready", ("yes",), 30)
@@ -183,7 +186,9 @@ def run_online(chrome, results, planted, shots):
         check_sql(c, results)
         check_close(c, planted)
         check_pipeline(c, results, planted)
+        check_listing(c, *fixtures["listing"])
         c.act([("click", "#pipeline-run")], "#pipeline-live")
+    check_second_opinion(c, fixtures["opinion"])
     errors = chrome.errors(session)
     c.expect("콘솔 오류 0", not errors, "; ".join(errors))
     if shots:
@@ -216,14 +221,16 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--shots", type=Path, help="좁은 화면 갈무리를 둘 폴더")
     args = parser.parse_args(argv)
-    results = json.loads((FIXTURES / "demo_results.json").read_text(encoding="utf-8"))
-    planted = json.loads((FIXTURES / "planted.json").read_text(encoding="utf-8"))
+    read = lambda path: json.loads((FIXTURES / path).read_text(encoding="utf-8"))  # noqa: E731
+    fixtures = {"maintenance": (read("demo_results.json"), read("planted.json")),
+                "listing": (read("listing/demo_results.json"), read("listing/planted.json")),
+                "opinion": read("second_opinion_results.json")}
     if args.shots:
         args.shots.mkdir(parents=True, exist_ok=True)
     print(f"페이지 크기: {PAGE_PATH.stat().st_size} 바이트")
     chrome = Chrome()
     try:
-        checkers = [run_online(chrome, results, planted, args.shots), run_offline(chrome)]
+        checkers = [run_online(chrome, fixtures, args.shots), run_offline(chrome)]
     finally:
         chrome.close()
     passed = sum(len(c.passed) for c in checkers)

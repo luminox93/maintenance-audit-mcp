@@ -1,19 +1,9 @@
-// SQL 실험대: 저장소 질의 5개 원문을 고쳐 돌리거나 자유 SQL 한 문장을 돌린다.
-// 모든 SQL은 사용자 브라우저 메모리 안 데이터베이스에만 닿는다.
+// SQL 실험대: 고른 분야의 저장소 질의 5개 원문을 고쳐 돌리거나 자유 SQL 한 문장을 돌린다.
+// 모든 SQL은 사용자 브라우저 메모리 안 데이터베이스(분야마다 하나)에만 닿는다.
 (function (D) {
   "use strict";
 
-  var QUERY_PREFIX = "sql/queries/";
-  var FREE_SELECT = "SELECT equipment_id, COUNT(*) AS request_count\nFROM maintenance_request\n" +
-    "GROUP BY equipment_id\nORDER BY request_count DESC, equipment_id;";
-  var EXAMPLES = [
-    { id: "delete-readonly", label: "지워 보기: 읽기 전용 연결에서 DELETE", target: "readonly",
-      sql: "DELETE FROM maintenance_record WHERE record_id = 1;" },
-    { id: "update-practice", label: "정비 기록 고쳐 보기: 연습 복사본에서 UPDATE", target: "practice",
-      sql: "UPDATE maintenance_record SET action = '고친 조치' WHERE record_id = 1;" },
-    { id: "free-select", label: "자유 SELECT: 장비별 정비 요청 수", target: "readonly", sql: FREE_SELECT }
-  ];
-
+  var all = null; // 페이지에 넣은 저장소 파일
   var files = {};
   var defaults = {};
 
@@ -84,14 +74,16 @@
     var sql = textArea().value;
     var params = JSON.stringify(currentValues());
     var where = target();
+    var domain = D.domainId;
     D.runInto(D.byId("sql-result"), async function () {
-      return show(await D.callPython("demo_sql", "run_sql", sql, params, where));
+      return show(await D.callPython("demo_sql", "run_sql", sql, params, where, domain));
     });
   }
 
   function resetPractice() {
+    var domain = D.domainId;
     D.runInto(D.byId("sql-result"), async function () {
-      var reply = await D.callPython("demo_sql", "reset_practice");
+      var reply = await D.callPython("demo_sql", "reset_practice", domain);
       return function (box) {
         box.appendChild(D.el("p", "count", reply.removed ? "연습 복사본을 지웠다. 다음 실행 때 원본에서 다시 복사한다."
           : "연습 복사본이 아직 없다. 다음 실행 때 원본에서 복사한다."));
@@ -100,30 +92,44 @@
     });
   }
 
-  D.initSqlLab = function (stored) {
-    var all = JSON.parse(D.byId("repo-files").textContent);
+  function renderDomain(cfg) {
+    files = {};
+    defaults = {};
     Object.keys(all).sort().forEach(function (path) {
-      if (path.indexOf(QUERY_PREFIX) === 0) files[path.slice(QUERY_PREFIX.length)] = all[path];
+      if (path.indexOf(cfg.queryPrefix) === 0) files[path.slice(cfg.queryPrefix.length)] = all[path];
     });
-    stored.questions.forEach(function (q) {
+    D.domainData().questions.forEach(function (q) {
       Object.keys(q.params).forEach(function (k) { defaults[k] = String(q.params[k]); });
     });
     var preset = D.byId("sql-preset");
+    preset.textContent = "";
     Object.keys(files).forEach(function (name) {
-      var option = D.el("option", "", QUERY_PREFIX + name);
+      var option = D.el("option", "", cfg.queryPrefix + name);
       option.value = name;
       preset.appendChild(option);
     });
-    preset.addEventListener("change", function () { load(files[preset.value]); setTarget("readonly"); });
-    textArea().addEventListener("input", renderParams);
+    D.byId("sql-params").textContent = "";
     load(files[preset.value]);
+    setTarget("readonly");
     var box = D.byId("sql-examples");
-    EXAMPLES.forEach(function (ex) {
+    box.textContent = "";
+    cfg.sqlExamples.forEach(function (ex) {
       var b = D.button(ex.label, function () { load(ex.sql); setTarget(ex.target); run(); }, "link-button");
       b.setAttribute("data-example", ex.id);
       box.appendChild(b);
     });
+    var result = D.byId("sql-result");
+    result.textContent = "";
+    D.setState(result, "idle");
+  }
+
+  D.initSqlLab = function () {
+    all = JSON.parse(D.byId("repo-files").textContent);
+    var preset = D.byId("sql-preset");
+    preset.addEventListener("change", function () { load(files[preset.value]); setTarget("readonly"); });
+    textArea().addEventListener("input", renderParams);
     D.byId("sql-run").addEventListener("click", run);
     D.byId("sql-reset").addEventListener("click", resetPractice);
+    D.onDomain(renderDomain);
   };
 })(Demo);

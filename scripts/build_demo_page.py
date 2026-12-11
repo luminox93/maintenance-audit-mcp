@@ -1,8 +1,8 @@
 """데모 페이지 docs/index.html을 만든다.
 
 사용: python scripts/build_demo_page.py
-틀 docs/page/template.html에 CSS 조각, JS 조각, 결과 요약 data/fixtures/demo_results.json,
-그리고 브라우저 안 Python(Pyodide)이 실행할 저장소 파일(REPO_FILES)을 그대로 넣는다.
+틀 docs/page/template.html에 CSS 조각, JS 조각, 두 분야의 결과 요약(demo_results.json),
+두 번째 판정기 실제 실행 결과, 브라우저 안 Python(Pyodide)이 실행할 저장소 파일을 그대로 넣는다.
 `file://`로 열어도, 정적 호스팅에서도 돈다. 같은 입력이면 같은 결과가 나온다.
 """
 
@@ -16,24 +16,31 @@ TEMPLATE_PATH = PAGE_DIR / "template.html"
 STYLE_PATHS = (PAGE_DIR / "style.css", PAGE_DIR / "lab.css")
 # JS 조각은 이 차례로 이어 붙인다(뒤 조각이 앞 조각의 함수를 쓴다).
 SCRIPT_PATHS = tuple(PAGE_DIR / "js" / name for name in (
-    "dom.js", "runtime.js", "stored.js", "lab_tools.js", "lab_sql.js", "lab_close.js",
+    "dom.js", "domains.js", "domain.js", "runtime.js", "stored.js", "second_opinion.js", "lab_tools.js", "lab_sql.js", "lab_close.js",
     "lab_pipeline.js", "main.js"))
 RESULTS_PATH = REPO_ROOT / "data" / "fixtures" / "demo_results.json"
+LISTING_RESULTS_PATH = REPO_ROOT / "data" / "fixtures" / "listing" / "demo_results.json"
+SECOND_OPINION_PATH = REPO_ROOT / "data" / "fixtures" / "second_opinion_results.json"
 OUTPUT_PATH = REPO_ROOT / "docs" / "index.html"
 
 # 페이지 안에 넣을 저장소 파일: 도구·파이프라인·생성기가 쓰는 꾸러미만 넣는다.
 # server.py는 mcp를 import하므로 뺀다(브라우저에서 서버를 띄우지 않음).
+# svg_bars.py는 그림 스크립트만 쓰므로 뺀다. export 꾸러미(Graph·Tableau)는 넣지 않는다.
 PACKAGE_DIR = "src/maintenance_audit"
-SUBPACKAGES = ("pipeline", "sample", "tools")
-EXCLUDED_FILES = ("src/maintenance_audit/server.py",)
-SQL_FILES = ("sql/schema.sql",)
-QUERY_DIR = "sql/queries"
-FIXTURE_FILES = ("data/fixtures/source.json", "data/fixtures/maintenance_sheet.csv")
+SUBPACKAGES = ("pipeline", "sample", "tools",
+               "listing", "listing/pipeline", "listing/sample", "listing/tools")
+EXCLUDED_FILES = ("src/maintenance_audit/server.py", "src/maintenance_audit/svg_bars.py")
+SQL_FILES = ("sql/schema.sql", "sql/listing/schema.sql")
+QUERY_DIRS = ("sql/queries", "sql/listing/queries")
+FIXTURE_FILES = ("data/fixtures/source.json", "data/fixtures/maintenance_sheet.csv",
+                 "data/fixtures/listing/source.json")
 BRIDGE_DIR = "docs/page/py"
 
 STYLE_MARK = "/*__STYLE__*/"
 SCRIPT_MARK = "/*__SCRIPT__*/"
 DATA_MARK = "__DEMO_DATA__"
+LISTING_DATA_MARK = "__LISTING_DATA__"
+OPINION_MARK = "__SECOND_OPINION_DATA__"
 FILES_MARK = "__REPO_FILES__"
 
 
@@ -55,7 +62,8 @@ def repo_file_paths():
     found = list(package.glob("*.py"))
     for name in SUBPACKAGES:
         found += (package / name).glob("*.py")
-    found += (REPO_ROOT / QUERY_DIR).glob("*.sql")
+    for query_dir in QUERY_DIRS:
+        found += (REPO_ROOT / query_dir).glob("*.sql")
     found += (REPO_ROOT / BRIDGE_DIR).glob("*.py")
     relative = {p.relative_to(REPO_ROOT).as_posix() for p in found}
     relative |= set(SQL_FILES) | set(FIXTURE_FILES)
@@ -70,13 +78,17 @@ def _joined(paths):
     return "\n".join(p.read_text(encoding="utf-8").rstrip("\n") for p in paths)
 
 
-def build_page(results=None):
-    if results is None:
-        results = json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
+def _read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def build_page():
     page = TEMPLATE_PATH.read_text(encoding="utf-8")
     page = replace_once(page, STYLE_MARK, _joined(STYLE_PATHS))
     page = replace_once(page, SCRIPT_MARK, _joined(SCRIPT_PATHS))
-    page = replace_once(page, DATA_MARK, embed_json(results))
+    page = replace_once(page, DATA_MARK, embed_json(_read_json(RESULTS_PATH)))
+    page = replace_once(page, LISTING_DATA_MARK, embed_json(_read_json(LISTING_RESULTS_PATH)))
+    page = replace_once(page, OPINION_MARK, embed_json(_read_json(SECOND_OPINION_PATH), indent=None))
     page = replace_once(page, FILES_MARK, embed_json(repo_files(), indent=None))
     return page
 
