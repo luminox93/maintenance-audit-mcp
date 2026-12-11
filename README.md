@@ -125,6 +125,10 @@ V-05                 | banned_phrase        | 3                    | 2025-01-12T
 
 `two_lines`를 기본 질문으로 바꾸지 않았다. 12건에 맞춰 고른 질문이라 다른 자료에서 나을 근거가 없다. 설치·띄우기·돌리는 차례는 `docs/second-opinion.md`에 있다. 같은 질문을 유료 Jev(OpenRouter)로 돌려 견준 결과는 그 문서 6절과 `data/fixtures/second_opinion_results_jev.json`에 있다. 켜는 법: 환경 변수 `SECOND_OPINION_BASE_URL`에 서버 주소를 넣는다.
 
+## 대량 가짜 자료 평가
+
+12건으로는 적어서, 틀림 종류 분류표를 따라 닫는 문구 2,000건(맞음 1,000, 틀림 12종 900, 애매 100)을 정답과 함께 만들고 평가용 1,400건으로 판정기 여섯 가지를 쟀다. 정규화 규칙 검사는 잘못 잡은 것이 0건이지만 다른 자료의 자유 문장에만 있는 틀림 237건을 "맞음"으로 통과시켰다. 유료 Jev(`two_lines` 질문)는 틀린 문구 95.2%를 잡았지만 맞는 문구 38.9%도 틀렸다고 했다. 둘이 갈린 건만 사람에게 보내면 놓친 틀림은 643건 중 5건, 사람 검토는 503건이다. 로컬 Laya는 값이 정답을 거의 가르지 못했다. 가짜 자료라 실제 정확도가 아니다. 표·그림·한계·다시 돌리기는 [docs/evaluation.md](docs/evaluation.md)에 있다.
+
 ## 휴대폰 기록 폼 (Apps Script)
 
 휴대폰 기록 폼은 실제 구글 Apps Script 웹 앱으로 배포해 시험했다. [폼 열기](https://script.google.com/macros/s/AKfycbx17uKeWQpv5cXE3XMu-gQOOyE9j2nZi6fxAuN-b5HHlqjQCgpMewYnTci21-mdzrQr/exec)에서 한 줄을 보내면 [기록 시트(보기 전용)](https://docs.google.com/spreadsheets/d/1huj5yk9sZvJnyfIDpZOElpm0QVTmQuIIMi3KG2hd25k/edit)의 "기록" 탭에 한 줄이 더해진다. 공개 폼이라 시트 500줄, 하루 200건, 같은 내용 연속 제출을 막는다.
