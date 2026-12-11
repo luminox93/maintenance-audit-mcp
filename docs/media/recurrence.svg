@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="284" viewBox="0 0 560 284" font-family="sans-serif" font-size="13">
+<title>증상별 재발 건수 (정비 뒤 10일 안에 같은 장비·같은 증상으로 다시 열린 요청)</title>
+<rect width="560" height="284" fill="#ffffff"/>
+<text x="12" y="24" fill="#222222" font-size="14" font-weight="bold">증상별 재발 건수 (정비 뒤 10일 안에 같은 장비·같은 증상으로 다시 열린 요청)</text>
+<line x1="110" y1="90" x2="520" y2="90" stroke="#dddddd"/>
+<text x="102" y="77" text-anchor="end" fill="#222222">바퀴 소음</text>
+<rect x="110" y="62" width="240" height="22" fill="#2f6f9f"/>
+<text x="358" y="78" fill="#222222">2건</text>
+<line x1="110" y1="124" x2="520" y2="124" stroke="#dddddd"/>
+<text x="102" y="111" text-anchor="end" fill="#222222">충전 실패</text>
+<rect x="110" y="96" width="0" height="22" fill="#2f6f9f"/>
+<text x="118" y="112" fill="#222222">0건</text>
+<line x1="110" y1="158" x2="520" y2="158" stroke="#dddddd"/>
+<text x="102" y="145" text-anchor="end" fill="#222222">센서 오류</text>
+<rect x="110" y="130" width="240" height="22" fill="#2f6f9f"/>
+<text x="358" y="146" fill="#222222">2건</text>
+<line x1="110" y1="192" x2="520" y2="192" stroke="#dddddd"/>
+<text x="102" y="179" text-anchor="end" fill="#222222">벨트 마모</text>
+<rect x="110" y="164" width="0" height="22" fill="#2f6f9f"/>
+<text x="118" y="180" fill="#222222">0건</text>
+<line x1="110" y1="226" x2="520" y2="226" stroke="#dddddd"/>
+<text x="102" y="213" text-anchor="end" fill="#222222">배터리 저하</text>
+<rect x="110" y="198" width="0" height="22" fill="#2f6f9f"/>
+<text x="118" y="214" fill="#222222">0건</text>
+<line x1="110" y1="260" x2="520" y2="260" stroke="#dddddd"/>
+<text x="102" y="247" text-anchor="end" fill="#222222">통신 끊김</text>
+<rect x="110" y="232" width="0" height="22" fill="#2f6f9f"/>
+<text x="118" y="248" fill="#222222">0건</text>
+</svg>
