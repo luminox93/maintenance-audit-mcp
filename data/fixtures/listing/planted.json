@@ -1,0 +1,151 @@
+{
+  "seed": 20250101,
+  "as_of": "2025-03-31",
+  "rules_note": "예제 규칙이며 실제 규제가 아님",
+  "counts": {
+    "category": 5,
+    "category_rule": 33,
+    "vendor": 8,
+    "product": 40,
+    "product_label": 115,
+    "document": 62,
+    "listing_request": 52,
+    "review_record": 39,
+    "review_correction": 2,
+    "supplement_request": 3,
+    "decision_draft": 14,
+    "listing_sheet_row": 52
+  },
+  "mismatches": [
+    {
+      "kind": "missing_in_sheet",
+      "row_no": null,
+      "request_id": "L-0009"
+    },
+    {
+      "kind": "missing_in_sheet",
+      "row_no": null,
+      "request_id": "L-0014"
+    },
+    {
+      "kind": "product_mismatch",
+      "row_no": 1,
+      "request_id": "L-0001"
+    },
+    {
+      "kind": "product_mismatch",
+      "row_no": 21,
+      "request_id": "L-0021"
+    },
+    {
+      "kind": "status_mismatch",
+      "row_no": 7,
+      "request_id": "L-0007"
+    },
+    {
+      "kind": "status_mismatch",
+      "row_no": 26,
+      "request_id": "L-0026"
+    },
+    {
+      "kind": "unknown_request",
+      "row_no": 9,
+      "request_id": "L-0068"
+    },
+    {
+      "kind": "unknown_request",
+      "row_no": 18,
+      "request_id": "L-0090"
+    }
+  ],
+  "wrong_decisions": [
+    {
+      "request_id": "L-0038",
+      "kind": "other_product_document",
+      "failures": [
+        "other_product_document"
+      ]
+    },
+    {
+      "request_id": "L-0040",
+      "kind": "banned_phrase",
+      "failures": [
+        "banned_phrase"
+      ]
+    },
+    {
+      "request_id": "L-0042",
+      "kind": "expired_document",
+      "failures": [
+        "expired_document"
+      ]
+    },
+    {
+      "request_id": "L-0045",
+      "kind": "wrong_category",
+      "failures": [
+        "wrong_category",
+        "missing_document"
+      ]
+    },
+    {
+      "request_id": "L-0046",
+      "kind": "reason_mismatch",
+      "failures": [
+        "reason_mismatch"
+      ]
+    },
+    {
+      "request_id": "L-0052",
+      "kind": "missing_label",
+      "failures": [
+        "missing_label"
+      ]
+    }
+  ],
+  "correct_drafts": [
+    "L-0037",
+    "L-0043",
+    "L-0044",
+    "L-0047",
+    "L-0049",
+    "L-0050"
+  ],
+  "judge_holds": [
+    {
+      "request_id": "L-0039",
+      "reason": "supplement_pending"
+    },
+    {
+      "request_id": "L-0051",
+      "reason": "repeat_rejection"
+    }
+  ],
+  "repeat_rejections": [
+    {
+      "vendor_id": "V-05",
+      "reason_code": "banned_phrase",
+      "reject_count": 3
+    }
+  ],
+  "corrections": [
+    {
+      "record_id": 15,
+      "field": "reason_code"
+    },
+    {
+      "record_id": 34,
+      "field": "reason_code"
+    }
+  ],
+  "correction_dependent_vendor": "V-05",
+  "expired_documents": [
+    "D-0021",
+    "D-0057",
+    "D-0062"
+  ],
+  "supplement_waiting": [
+    "L-0039"
+  ],
+  "foreign_phrase_product": "S-0020"
+}

@@ -1,0 +1,2858 @@
+{
+  "category": [
+    {
+      "category_id": "C-01",
+      "category_name": "주방 용품"
+    },
+    {
+      "category_id": "C-02",
+      "category_name": "세정 용품"
+    },
+    {
+      "category_id": "C-03",
+      "category_name": "가공 식품"
+    },
+    {
+      "category_id": "C-04",
+      "category_name": "반려 용품"
+    },
+    {
+      "category_id": "C-05",
+      "category_name": "어린이 용품"
+    }
+  ],
+  "category_rule": [
+    {
+      "rule_id": 1,
+      "category_id": "C-01",
+      "rule_kind": "required_document",
+      "rule_value": "안전 확인 서류"
+    },
+    {
+      "rule_id": 2,
+      "category_id": "C-01",
+      "rule_kind": "required_label",
+      "rule_value": "제조 국가"
+    },
+    {
+      "rule_id": 3,
+      "category_id": "C-01",
+      "rule_kind": "required_label",
+      "rule_value": "재질"
+    },
+    {
+      "rule_id": 4,
+      "category_id": "C-01",
+      "rule_kind": "required_label",
+      "rule_value": "사용 방법"
+    },
+    {
+      "rule_id": 5,
+      "category_id": "C-01",
+      "rule_kind": "banned_phrase",
+      "rule_value": "무조건 안전"
+    },
+    {
+      "rule_id": 6,
+      "category_id": "C-01",
+      "rule_kind": "banned_phrase",
+      "rule_value": "평생 사용"
+    },
+    {
+      "rule_id": 7,
+      "category_id": "C-02",
+      "rule_kind": "required_document",
+      "rule_value": "안전 확인 서류"
+    },
+    {
+      "rule_id": 8,
+      "category_id": "C-02",
+      "rule_kind": "required_document",
+      "rule_value": "성분표"
+    },
+    {
+      "rule_id": 9,
+      "category_id": "C-02",
+      "rule_kind": "required_label",
+      "rule_value": "제조 국가"
+    },
+    {
+      "rule_id": 10,
+      "category_id": "C-02",
+      "rule_kind": "required_label",
+      "rule_value": "용량"
+    },
+    {
+      "rule_id": 11,
+      "category_id": "C-02",
+      "rule_kind": "required_label",
+      "rule_value": "주의 문구"
+    },
+    {
+      "rule_id": 12,
+      "category_id": "C-02",
+      "rule_kind": "banned_phrase",
+      "rule_value": "완벽 살균"
+    },
+    {
+      "rule_id": 13,
+      "category_id": "C-02",
+      "rule_kind": "banned_phrase",
+      "rule_value": "전혀 해롭지 않음"
+    },
+    {
+      "rule_id": 14,
+      "category_id": "C-03",
+      "rule_kind": "required_document",
+      "rule_value": "성분표"
+    },
+    {
+      "rule_id": 15,
+      "category_id": "C-03",
+      "rule_kind": "required_document",
+      "rule_value": "표시 사항 사진 설명"
+    },
+    {
+      "rule_id": 16,
+      "category_id": "C-03",
+      "rule_kind": "required_label",
+      "rule_value": "제조 국가"
+    },
+    {
+      "rule_id": 17,
+      "category_id": "C-03",
+      "rule_kind": "required_label",
+      "rule_value": "중량"
+    },
+    {
+      "rule_id": 18,
+      "category_id": "C-03",
+      "rule_kind": "required_label",
+      "rule_value": "보관 방법"
+    },
+    {
+      "rule_id": 19,
+      "category_id": "C-03",
+      "rule_kind": "banned_phrase",
+      "rule_value": "만병 예방"
+    },
+    {
+      "rule_id": 20,
+      "category_id": "C-03",
+      "rule_kind": "banned_phrase",
+      "rule_value": "부작용 없음"
+    },
+    {
+      "rule_id": 21,
+      "category_id": "C-04",
+      "rule_kind": "required_document",
+      "rule_value": "성분표"
+    },
+    {
+      "rule_id": 22,
+      "category_id": "C-04",
+      "rule_kind": "required_label",
+      "rule_value": "제조 국가"
+    },
+    {
+      "rule_id": 23,
+      "category_id": "C-04",
+      "rule_kind": "required_label",
+      "rule_value": "중량"
+    },
+    {
+      "rule_id": 24,
+      "category_id": "C-04",
+      "rule_kind": "required_label",
+      "rule_value": "사용 방법"
+    },
+    {
+      "rule_id": 25,
+      "category_id": "C-04",
+      "rule_kind": "banned_phrase",
+      "rule_value": "부작용 없음"
+    },
+    {
+      "rule_id": 26,
+      "category_id": "C-04",
+      "rule_kind": "banned_phrase",
+      "rule_value": "치료 효과"
+    },
+    {
+      "rule_id": 27,
+      "category_id": "C-05",
+      "rule_kind": "required_document",
+      "rule_value": "안전 확인 서류"
+    },
+    {
+      "rule_id": 28,
+      "category_id": "C-05",
+      "rule_kind": "required_document",
+      "rule_value": "시험 성적 요약"
+    },
+    {
+      "rule_id": 29,
+      "category_id": "C-05",
+      "rule_kind": "required_label",
+      "rule_value": "제조 국가"
+    },
+    {
+      "rule_id": 30,
+      "category_id": "C-05",
+      "rule_kind": "required_label",
+      "rule_value": "사용 연령"
+    },
+    {
+      "rule_id": 31,
+      "category_id": "C-05",
+      "rule_kind": "required_label",
+      "rule_value": "주의 문구"
+    },
+    {
+      "rule_id": 32,
+      "category_id": "C-05",
+      "rule_kind": "banned_phrase",
+      "rule_value": "무조건 안전"
+    },
+    {
+      "rule_id": 33,
+      "category_id": "C-05",
+      "rule_kind": "banned_phrase",
+      "rule_value": "최고 효과"
+    }
+  ],
+  "vendor": [
+    {
+      "vendor_id": "V-01",
+      "joined_on": "2024-04-04"
+    },
+    {
+      "vendor_id": "V-02",
+      "joined_on": "2023-09-16"
+    },
+    {
+      "vendor_id": "V-03",
+      "joined_on": "2024-03-19"
+    },
+    {
+      "vendor_id": "V-04",
+      "joined_on": "2024-03-23"
+    },
+    {
+      "vendor_id": "V-05",
+      "joined_on": "2024-07-13"
+    },
+    {
+      "vendor_id": "V-06",
+      "joined_on": "2023-12-10"
+    },
+    {
+      "vendor_id": "V-07",
+      "joined_on": "2024-02-26"
+    },
+    {
+      "vendor_id": "V-08",
+      "joined_on": "2024-04-08"
+    }
+  ],
+  "product": [
+    {
+      "product_id": "S-0001",
+      "vendor_id": "V-01",
+      "category_id": "C-03",
+      "product_name": "곡물 과자",
+      "copy_text": "곡물 과자. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-12T09:00:00"
+    },
+    {
+      "product_id": "S-0002",
+      "vendor_id": "V-03",
+      "category_id": "C-01",
+      "product_name": "집게",
+      "copy_text": "집게. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-01T09:00:00"
+    },
+    {
+      "product_id": "S-0003",
+      "vendor_id": "V-04",
+      "category_id": "C-01",
+      "product_name": "도마",
+      "copy_text": "도마. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-18T09:00:00"
+    },
+    {
+      "product_id": "S-0004",
+      "vendor_id": "V-08",
+      "category_id": "C-04",
+      "product_name": "반려 간식",
+      "copy_text": "반려 간식. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-19T09:00:00"
+    },
+    {
+      "product_id": "S-0005",
+      "vendor_id": "V-04",
+      "category_id": "C-04",
+      "product_name": "배변 패드",
+      "copy_text": "배변 패드. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-02-06T09:00:00"
+    },
+    {
+      "product_id": "S-0006",
+      "vendor_id": "V-02",
+      "category_id": "C-03",
+      "product_name": "견과 혼합",
+      "copy_text": "견과 혼합. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-11T09:00:00"
+    },
+    {
+      "product_id": "S-0007",
+      "vendor_id": "V-04",
+      "category_id": "C-02",
+      "product_name": "주방 세제",
+      "copy_text": "주방 세제. 매일 쓰기 편하게 만든 상품, 완벽 살균",
+      "registered_at": "2025-01-17T09:00:00"
+    },
+    {
+      "product_id": "S-0008",
+      "vendor_id": "V-05",
+      "category_id": "C-02",
+      "product_name": "욕실 세정제",
+      "copy_text": "욕실 세정제. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-10T09:00:00"
+    },
+    {
+      "product_id": "S-0009",
+      "vendor_id": "V-06",
+      "category_id": "C-05",
+      "product_name": "블록 장난감",
+      "copy_text": "블록 장난감. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-13T09:00:00"
+    },
+    {
+      "product_id": "S-0010",
+      "vendor_id": "V-06",
+      "category_id": "C-05",
+      "product_name": "수저 세트",
+      "copy_text": "수저 세트. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-11T09:00:00"
+    },
+    {
+      "product_id": "S-0011",
+      "vendor_id": "V-02",
+      "category_id": "C-01",
+      "product_name": "냄비 받침",
+      "copy_text": "냄비 받침. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-03T09:00:00"
+    },
+    {
+      "product_id": "S-0012",
+      "vendor_id": "V-01",
+      "category_id": "C-05",
+      "product_name": "물병",
+      "copy_text": "물병. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-02-10T09:00:00"
+    },
+    {
+      "product_id": "S-0013",
+      "vendor_id": "V-07",
+      "category_id": "C-03",
+      "product_name": "건조 과일",
+      "copy_text": "건조 과일. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-18T09:00:00"
+    },
+    {
+      "product_id": "S-0014",
+      "vendor_id": "V-07",
+      "category_id": "C-02",
+      "product_name": "섬유 유연제",
+      "copy_text": "섬유 유연제. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-15T09:00:00"
+    },
+    {
+      "product_id": "S-0015",
+      "vendor_id": "V-06",
+      "category_id": "C-02",
+      "product_name": "유리 세정제",
+      "copy_text": "유리 세정제. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-15T09:00:00"
+    },
+    {
+      "product_id": "S-0016",
+      "vendor_id": "V-02",
+      "category_id": "C-05",
+      "product_name": "책 받침",
+      "copy_text": "책 받침. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-09T09:00:00"
+    },
+    {
+      "product_id": "S-0017",
+      "vendor_id": "V-08",
+      "category_id": "C-04",
+      "product_name": "장난감 공",
+      "copy_text": "장난감 공. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-09T09:00:00"
+    },
+    {
+      "product_id": "S-0018",
+      "vendor_id": "V-01",
+      "category_id": "C-02",
+      "product_name": "다목적 세정제",
+      "copy_text": "다목적 세정제. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-07T09:00:00"
+    },
+    {
+      "product_id": "S-0019",
+      "vendor_id": "V-06",
+      "category_id": "C-04",
+      "product_name": "털 빗",
+      "copy_text": "털 빗. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-13T09:00:00"
+    },
+    {
+      "product_id": "S-0020",
+      "vendor_id": "V-03",
+      "category_id": "C-03",
+      "product_name": "김 스낵",
+      "copy_text": "김 스낵. 매일 쓰기 편하게 만든 상품, 최고 효과",
+      "registered_at": "2025-02-09T09:00:00"
+    },
+    {
+      "product_id": "S-0021",
+      "vendor_id": "V-03",
+      "category_id": "C-04",
+      "product_name": "급식 그릇",
+      "copy_text": "급식 그릇. 매일 쓰기 편하게 만든 상품, 치료 효과",
+      "registered_at": "2025-01-17T09:00:00"
+    },
+    {
+      "product_id": "S-0022",
+      "vendor_id": "V-04",
+      "category_id": "C-05",
+      "product_name": "색연필",
+      "copy_text": "색연필. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-08T09:00:00"
+    },
+    {
+      "product_id": "S-0023",
+      "vendor_id": "V-02",
+      "category_id": "C-02",
+      "product_name": "얼룩 제거제",
+      "copy_text": "얼룩 제거제. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-02-06T09:00:00"
+    },
+    {
+      "product_id": "S-0024",
+      "vendor_id": "V-02",
+      "category_id": "C-01",
+      "product_name": "계량컵",
+      "copy_text": "계량컵. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-02-07T09:00:00"
+    },
+    {
+      "product_id": "S-0025",
+      "vendor_id": "V-05",
+      "category_id": "C-01",
+      "product_name": "밀폐 용기",
+      "copy_text": "밀폐 용기. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-07T09:00:00"
+    },
+    {
+      "product_id": "S-0026",
+      "vendor_id": "V-04",
+      "category_id": "C-02",
+      "product_name": "배수구 세정제",
+      "copy_text": "배수구 세정제. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-05T09:00:00"
+    },
+    {
+      "product_id": "S-0027",
+      "vendor_id": "V-03",
+      "category_id": "C-04",
+      "product_name": "탈취제",
+      "copy_text": "탈취제. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-06T09:00:00"
+    },
+    {
+      "product_id": "S-0028",
+      "vendor_id": "V-08",
+      "category_id": "C-01",
+      "product_name": "거품기",
+      "copy_text": "거품기. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-28T09:00:00"
+    },
+    {
+      "product_id": "S-0029",
+      "vendor_id": "V-08",
+      "category_id": "C-05",
+      "product_name": "턱받이",
+      "copy_text": "턱받이. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-20T09:00:00"
+    },
+    {
+      "product_id": "S-0030",
+      "vendor_id": "V-06",
+      "category_id": "C-02",
+      "product_name": "식기 세척 세제",
+      "copy_text": "식기 세척 세제. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-15T09:00:00"
+    },
+    {
+      "product_id": "S-0031",
+      "vendor_id": "V-05",
+      "category_id": "C-02",
+      "product_name": "바닥 세정제",
+      "copy_text": "바닥 세정제. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-12T09:00:00"
+    },
+    {
+      "product_id": "S-0032",
+      "vendor_id": "V-03",
+      "category_id": "C-03",
+      "product_name": "곡물 바",
+      "copy_text": "곡물 바. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-09T09:00:00"
+    },
+    {
+      "product_id": "S-0033",
+      "vendor_id": "V-07",
+      "category_id": "C-04",
+      "product_name": "발 세정제",
+      "copy_text": "발 세정제. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-15T09:00:00"
+    },
+    {
+      "product_id": "S-0034",
+      "vendor_id": "V-01",
+      "category_id": "C-05",
+      "product_name": "목욕 장난감",
+      "copy_text": "목욕 장난감. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-09T09:00:00"
+    },
+    {
+      "product_id": "S-0035",
+      "vendor_id": "V-02",
+      "category_id": "C-03",
+      "product_name": "쌀 과자",
+      "copy_text": "쌀 과자. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-29T09:00:00"
+    },
+    {
+      "product_id": "S-0036",
+      "vendor_id": "V-01",
+      "category_id": "C-01",
+      "product_name": "국자",
+      "copy_text": "국자. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-02T09:00:00"
+    },
+    {
+      "product_id": "S-0037",
+      "vendor_id": "V-08",
+      "category_id": "C-01",
+      "product_name": "채반",
+      "copy_text": "채반. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-06T09:00:00"
+    },
+    {
+      "product_id": "S-0038",
+      "vendor_id": "V-07",
+      "category_id": "C-03",
+      "product_name": "말린 고구마",
+      "copy_text": "말린 고구마. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-12T09:00:00"
+    },
+    {
+      "product_id": "S-0039",
+      "vendor_id": "V-07",
+      "category_id": "C-04",
+      "product_name": "방석",
+      "copy_text": "방석. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-20T09:00:00"
+    },
+    {
+      "product_id": "S-0040",
+      "vendor_id": "V-08",
+      "category_id": "C-03",
+      "product_name": "귀리 시리얼",
+      "copy_text": "귀리 시리얼. 매일 쓰기 편하게 만든 상품",
+      "registered_at": "2025-01-22T09:00:00"
+    }
+  ],
+  "product_label": [
+    {
+      "product_id": "S-0001",
+      "label_field": "제조 국가",
+      "label_value": "국내"
+    },
+    {
+      "product_id": "S-0001",
+      "label_field": "중량",
+      "label_value": "100 g"
+    },
+    {
+      "product_id": "S-0001",
+      "label_field": "보관 방법",
+      "label_value": "서늘한 곳에 보관"
+    },
+    {
+      "product_id": "S-0002",
+      "label_field": "제조 국가",
+      "label_value": "해외"
+    },
+    {
+      "product_id": "S-0002",
+      "label_field": "재질",
+      "label_value": "스테인리스"
+    },
+    {
+      "product_id": "S-0002",
+      "label_field": "사용 방법",
+      "label_value": "설명서를 따라 사용"
+    },
+    {
+      "product_id": "S-0003",
+      "label_field": "제조 국가",
+      "label_value": "국내"
+    },
+    {
+      "product_id": "S-0003",
+      "label_field": "재질",
+      "label_value": "나무"
+    },
+    {
+      "product_id": "S-0003",
+      "label_field": "사용 방법",
+      "label_value": "설명서를 따라 사용"
+    },
+    {
+      "product_id": "S-0004",
+      "label_field": "제조 국가",
+      "label_value": "해외"
+    },
+    {
+      "product_id": "S-0004",
+      "label_field": "중량",
+      "label_value": "100 g"
+    },
+    {
+      "product_id": "S-0004",
+      "label_field": "사용 방법",
+      "label_value": "설명서를 따라 사용"
+    },
+    {
+      "product_id": "S-0005",
+      "label_field": "제조 국가",
+      "label_value": "국내"
+    },
+    {
+      "product_id": "S-0005",
+      "label_field": "중량",
+      "label_value": "200 g"
+    },
+    {
+      "product_id": "S-0005",
+      "label_field": "사용 방법",
+      "label_value": "설명서를 따라 사용"
+    },
+    {
+      "product_id": "S-0006",
+      "label_field": "제조 국가",
+      "label_value": "해외"
+    },
+    {
+      "product_id": "S-0006",
+      "label_field": "중량",
+      "label_value": "100 g"
+    },
+    {
+      "product_id": "S-0006",
+      "label_field": "보관 방법",
+      "label_value": "서늘한 곳에 보관"
+    },
+    {
+      "product_id": "S-0007",
+      "label_field": "제조 국가",
+      "label_value": "국내"
+    },
+    {
+      "product_id": "S-0007",
+      "label_field": "용량",
+      "label_value": "1000 mL"
+    },
+    {
+      "product_id": "S-0007",
+      "label_field": "주의 문구",
+      "label_value": "어린이 손이 닿지 않는 곳에 보관"
+    },
+    {
+      "product_id": "S-0008",
+      "label_field": "제조 국가",
+      "label_value": "해외"
+    },
+    {
+      "product_id": "S-0008",
+      "label_field": "용량",
+      "label_value": "1000 mL"
+    },
+    {
+      "product_id": "S-0008",
+      "label_field": "주의 문구",
+      "label_value": "어린이 손이 닿지 않는 곳에 보관"
+    },
+    {
+      "product_id": "S-0009",
+      "label_field": "제조 국가",
+      "label_value": "국내"
+    },
+    {
+      "product_id": "S-0009",
+      "label_field": "사용 연령",
+      "label_value": "3세 이상"
+    },
+    {
+      "product_id": "S-0009",
+      "label_field": "주의 문구",
+      "label_value": "어린이 손이 닿지 않는 곳에 보관"
+    },
+    {
+      "product_id": "S-0010",
+      "label_field": "제조 국가",
+      "label_value": "국내"
+    },
+    {
+      "product_id": "S-0010",
+      "label_field": "주의 문구",
+      "label_value": "어린이 손이 닿지 않는 곳에 보관"
+    },
+    {
+      "product_id": "S-0011",
+      "label_field": "제조 국가",
+      "label_value": "국내"
+    },
+    {
+      "product_id": "S-0011",
+      "label_field": "재질",
+      "label_value": "플라스틱"
+    },
+    {
+      "product_id": "S-0011",
+      "label_field": "사용 방법",
+      "label_value": "설명서를 따라 사용"
+    },
+    {
+      "product_id": "S-0012",
+      "label_field": "제조 국가",
+      "label_value": "국내"
+    },
+    {
+      "product_id": "S-0012",
+      "label_field": "사용 연령",
+      "label_value": "6세 이상"
+    },
+    {
+      "product_id": "S-0012",
+      "label_field": "주의 문구",
+      "label_value": "어린이 손이 닿지 않는 곳에 보관"
+    },
+    {
+      "product_id": "S-0013",
+      "label_field": "제조 국가",
+      "label_value": "해외"
+    },
+    {
+      "product_id": "S-0013",
+      "label_field": "중량",
+      "label_value": "100 g"
+    },
+    {
+      "product_id": "S-0013",
+      "label_field": "보관 방법",
+      "label_value": "서늘한 곳에 보관"
+    },
+    {
+      "product_id": "S-0014",
+      "label_field": "제조 국가",
+      "label_value": "국내"
+    },
+    {
+      "product_id": "S-0014",
+      "label_field": "용량",
+      "label_value": "1000 mL"
+    },
+    {
+      "product_id": "S-0014",
+      "label_field": "주의 문구",
+      "label_value": "어린이 손이 닿지 않는 곳에 보관"
+    },
+    {
+      "product_id": "S-0015",
+      "label_field": "제조 국가",
+      "label_value": "국내"
+    },
+    {
+      "product_id": "S-0015",
+      "label_field": "용량",
+      "label_value": "500 mL"
+    },
+    {
+      "product_id": "S-0015",
+      "label_field": "주의 문구",
+      "label_value": "어린이 손이 닿지 않는 곳에 보관"
+    },
+    {
+      "product_id": "S-0016",
+      "label_field": "제조 국가",
+      "label_value": "국내"
+    },
+    {
+      "product_id": "S-0016",
+      "label_field": "사용 연령",
+      "label_value": "6세 이상"
+    },
+    {
+      "product_id": "S-0016",
+      "label_field": "주의 문구",
+      "label_value": "어린이 손이 닿지 않는 곳에 보관"
+    },
+    {
+      "product_id": "S-0017",
+      "label_field": "제조 국가",
+      "label_value": "국내"
+    },
+    {
+      "product_id": "S-0017",
+      "label_field": "중량",
+      "label_value": "200 g"
+    },
+    {
+      "product_id": "S-0017",
+      "label_field": "사용 방법",
+      "label_value": "설명서를 따라 사용"
+    },
+    {
+      "product_id": "S-0018",
+      "label_field": "제조 국가",
+      "label_value": "국내"
+    },
+    {
+      "product_id": "S-0018",
+      "label_field": "용량",
+      "label_value": "1000 mL"
+    },
+    {
+      "product_id": "S-0018",
+      "label_field": "주의 문구",
+      "label_value": "어린이 손이 닿지 않는 곳에 보관"
+    },
+    {
+      "product_id": "S-0019",
+      "label_field": "제조 국가",
+      "label_value": "해외"
+    },
+    {
+      "product_id": "S-0019",
+      "label_field": "중량",
+      "label_value": "500 g"
+    },
+    {
+      "product_id": "S-0019",
+      "label_field": "사용 방법",
+      "label_value": "설명서를 따라 사용"
+    },
+    {
+      "product_id": "S-0020",
+      "label_field": "제조 국가",
+      "label_value": "국내"
+    },
+    {
+      "product_id": "S-0020",
+      "label_field": "중량",
+      "label_value": "100 g"
+    },
+    {
+      "product_id": "S-0020",
+      "label_field": "보관 방법",
+      "label_value": "서늘한 곳에 보관"
+    },
+    {
+      "product_id": "S-0021",
+      "label_field": "제조 국가",
+      "label_value": "국내"
+    },
+    {
+      "product_id": "S-0021",
+      "label_field": "중량",
+      "label_value": "500 g"
+    },
+    {
+      "product_id": "S-0021",
+      "label_field": "사용 방법",
+      "label_value": "설명서를 따라 사용"
+    },
+    {
+      "product_id": "S-0022",
+      "label_field": "제조 국가",
+      "label_value": "국내"
+    },
+    {
+      "product_id": "S-0022",
+      "label_field": "사용 연령",
+      "label_value": "3세 이상"
+    },
+    {
+      "product_id": "S-0022",
+      "label_field": "주의 문구",
+      "label_value": "어린이 손이 닿지 않는 곳에 보관"
+    },
+    {
+      "product_id": "S-0023",
+      "label_field": "제조 국가",
+      "label_value": "국내"
+    },
+    {
+      "product_id": "S-0023",
+      "label_field": "용량",
+      "label_value": "250 mL"
+    },
+    {
+      "product_id": "S-0023",
+      "label_field": "주의 문구",
+      "label_value": "어린이 손이 닿지 않는 곳에 보관"
+    },
+    {
+      "product_id": "S-0024",
+      "label_field": "제조 국가",
+      "label_value": "해외"
+    },
+    {
+      "product_id": "S-0024",
+      "label_field": "재질",
+      "label_value": "나무"
+    },
+    {
+      "product_id": "S-0025",
+      "label_field": "제조 국가",
+      "label_value": "국내"
+    },
+    {
+      "product_id": "S-0025",
+      "label_field": "재질",
+      "label_value": "나무"
+    },
+    {
+      "product_id": "S-0025",
+      "label_field": "사용 방법",
+      "label_value": "설명서를 따라 사용"
+    },
+    {
+      "product_id": "S-0026",
+      "label_field": "제조 국가",
+      "label_value": "국내"
+    },
+    {
+      "product_id": "S-0026",
+      "label_field": "용량",
+      "label_value": "250 mL"
+    },
+    {
+      "product_id": "S-0026",
+      "label_field": "주의 문구",
+      "label_value": "어린이 손이 닿지 않는 곳에 보관"
+    },
+    {
+      "product_id": "S-0027",
+      "label_field": "제조 국가",
+      "label_value": "국내"
+    },
+    {
+      "product_id": "S-0027",
+      "label_field": "중량",
+      "label_value": "100 g"
+    },
+    {
+      "product_id": "S-0027",
+      "label_field": "사용 방법",
+      "label_value": "설명서를 따라 사용"
+    },
+    {
+      "product_id": "S-0028",
+      "label_field": "제조 국가",
+      "label_value": "국내"
+    },
+    {
+      "product_id": "S-0028",
+      "label_field": "재질",
+      "label_value": "스테인리스"
+    },
+    {
+      "product_id": "S-0028",
+      "label_field": "사용 방법",
+      "label_value": "설명서를 따라 사용"
+    },
+    {
+      "product_id": "S-0029",
+      "label_field": "제조 국가",
+      "label_value": "해외"
+    },
+    {
+      "product_id": "S-0029",
+      "label_field": "사용 연령",
+      "label_value": "6세 이상"
+    },
+    {
+      "product_id": "S-0029",
+      "label_field": "주의 문구",
+      "label_value": "어린이 손이 닿지 않는 곳에 보관"
+    },
+    {
+      "product_id": "S-0030",
+      "label_field": "제조 국가",
+      "label_value": "해외"
+    },
+    {
+      "product_id": "S-0030",
+      "label_field": "용량",
+      "label_value": "500 mL"
+    },
+    {
+      "product_id": "S-0031",
+      "label_field": "제조 국가",
+      "label_value": "해외"
+    },
+    {
+      "product_id": "S-0031",
+      "label_field": "용량",
+      "label_value": "1000 mL"
+    },
+    {
+      "product_id": "S-0031",
+      "label_field": "주의 문구",
+      "label_value": "어린이 손이 닿지 않는 곳에 보관"
+    },
+    {
+      "product_id": "S-0032",
+      "label_field": "제조 국가",
+      "label_value": "국내"
+    },
+    {
+      "product_id": "S-0032",
+      "label_field": "중량",
+      "label_value": "500 g"
+    },
+    {
+      "product_id": "S-0032",
+      "label_field": "보관 방법",
+      "label_value": "서늘한 곳에 보관"
+    },
+    {
+      "product_id": "S-0033",
+      "label_field": "제조 국가",
+      "label_value": "해외"
+    },
+    {
+      "product_id": "S-0033",
+      "label_field": "중량",
+      "label_value": "100 g"
+    },
+    {
+      "product_id": "S-0033",
+      "label_field": "사용 방법",
+      "label_value": "설명서를 따라 사용"
+    },
+    {
+      "product_id": "S-0034",
+      "label_field": "제조 국가",
+      "label_value": "해외"
+    },
+    {
+      "product_id": "S-0034",
+      "label_field": "사용 연령",
+      "label_value": "6세 이상"
+    },
+    {
+      "product_id": "S-0034",
+      "label_field": "주의 문구",
+      "label_value": "어린이 손이 닿지 않는 곳에 보관"
+    },
+    {
+      "product_id": "S-0035",
+      "label_field": "제조 국가",
+      "label_value": "국내"
+    },
+    {
+      "product_id": "S-0035",
+      "label_field": "중량",
+      "label_value": "500 g"
+    },
+    {
+      "product_id": "S-0036",
+      "label_field": "제조 국가",
+      "label_value": "국내"
+    },
+    {
+      "product_id": "S-0036",
+      "label_field": "재질",
+      "label_value": "플라스틱"
+    },
+    {
+      "product_id": "S-0036",
+      "label_field": "사용 방법",
+      "label_value": "설명서를 따라 사용"
+    },
+    {
+      "product_id": "S-0037",
+      "label_field": "제조 국가",
+      "label_value": "국내"
+    },
+    {
+      "product_id": "S-0037",
+      "label_field": "재질",
+      "label_value": "나무"
+    },
+    {
+      "product_id": "S-0037",
+      "label_field": "사용 방법",
+      "label_value": "설명서를 따라 사용"
+    },
+    {
+      "product_id": "S-0038",
+      "label_field": "제조 국가",
+      "label_value": "해외"
+    },
+    {
+      "product_id": "S-0038",
+      "label_field": "중량",
+      "label_value": "100 g"
+    },
+    {
+      "product_id": "S-0038",
+      "label_field": "보관 방법",
+      "label_value": "서늘한 곳에 보관"
+    },
+    {
+      "product_id": "S-0039",
+      "label_field": "제조 국가",
+      "label_value": "국내"
+    },
+    {
+      "product_id": "S-0039",
+      "label_field": "중량",
+      "label_value": "100 g"
+    },
+    {
+      "product_id": "S-0040",
+      "label_field": "제조 국가",
+      "label_value": "국내"
+    },
+    {
+      "product_id": "S-0040",
+      "label_field": "중량",
+      "label_value": "100 g"
+    },
+    {
+      "product_id": "S-0040",
+      "label_field": "보관 방법",
+      "label_value": "서늘한 곳에 보관"
+    }
+  ],
+  "document": [
+    {
+      "document_id": "D-0001",
+      "product_id": "S-0001",
+      "doc_type": "성분표",
+      "issued_on": "2024-10-04",
+      "valid_until": "2025-07-07"
+    },
+    {
+      "document_id": "D-0002",
+      "product_id": "S-0001",
+      "doc_type": "표시 사항 사진 설명",
+      "issued_on": "2024-11-13",
+      "valid_until": "2026-03-17"
+    },
+    {
+      "document_id": "D-0003",
+      "product_id": "S-0002",
+      "doc_type": "안전 확인 서류",
+      "issued_on": "2024-06-27",
+      "valid_until": "2026-03-25"
+    },
+    {
+      "document_id": "D-0004",
+      "product_id": "S-0003",
+      "doc_type": "안전 확인 서류",
+      "issued_on": "2024-09-09",
+      "valid_until": "2025-08-10"
+    },
+    {
+      "document_id": "D-0005",
+      "product_id": "S-0004",
+      "doc_type": "성분표",
+      "issued_on": "2024-06-05",
+      "valid_until": "2026-04-12"
+    },
+    {
+      "document_id": "D-0006",
+      "product_id": "S-0005",
+      "doc_type": "성분표",
+      "issued_on": "2024-09-20",
+      "valid_until": "2025-12-27"
+    },
+    {
+      "document_id": "D-0007",
+      "product_id": "S-0006",
+      "doc_type": "성분표",
+      "issued_on": "2024-11-04",
+      "valid_until": "2025-10-21"
+    },
+    {
+      "document_id": "D-0008",
+      "product_id": "S-0006",
+      "doc_type": "표시 사항 사진 설명",
+      "issued_on": "2024-06-30",
+      "valid_until": "2026-03-15"
+    },
+    {
+      "document_id": "D-0009",
+      "product_id": "S-0007",
+      "doc_type": "안전 확인 서류",
+      "issued_on": "2024-08-09",
+      "valid_until": "2026-02-19"
+    },
+    {
+      "document_id": "D-0010",
+      "product_id": "S-0007",
+      "doc_type": "성분표",
+      "issued_on": "2024-03-28",
+      "valid_until": "2025-08-31"
+    },
+    {
+      "document_id": "D-0011",
+      "product_id": "S-0008",
+      "doc_type": "안전 확인 서류",
+      "issued_on": "2024-05-26",
+      "valid_until": "2025-08-17"
+    },
+    {
+      "document_id": "D-0012",
+      "product_id": "S-0008",
+      "doc_type": "성분표",
+      "issued_on": "2024-11-09",
+      "valid_until": "2025-05-25"
+    },
+    {
+      "document_id": "D-0013",
+      "product_id": "S-0009",
+      "doc_type": "안전 확인 서류",
+      "issued_on": "2024-05-15",
+      "valid_until": "2025-10-26"
+    },
+    {
+      "document_id": "D-0014",
+      "product_id": "S-0009",
+      "doc_type": "시험 성적 요약",
+      "issued_on": "2024-12-03",
+      "valid_until": "2025-05-15"
+    },
+    {
+      "document_id": "D-0015",
+      "product_id": "S-0010",
+      "doc_type": "안전 확인 서류",
+      "issued_on": "2024-07-27",
+      "valid_until": "2025-07-03"
+    },
+    {
+      "document_id": "D-0016",
+      "product_id": "S-0010",
+      "doc_type": "시험 성적 요약",
+      "issued_on": "2024-10-27",
+      "valid_until": "2025-09-12"
+    },
+    {
+      "document_id": "D-0017",
+      "product_id": "S-0011",
+      "doc_type": "안전 확인 서류",
+      "issued_on": "2024-03-20",
+      "valid_until": "2025-11-25"
+    },
+    {
+      "document_id": "D-0018",
+      "product_id": "S-0012",
+      "doc_type": "안전 확인 서류",
+      "issued_on": "2024-10-17",
+      "valid_until": "2026-04-19"
+    },
+    {
+      "document_id": "D-0019",
+      "product_id": "S-0012",
+      "doc_type": "시험 성적 요약",
+      "issued_on": "2024-11-04",
+      "valid_until": "2025-08-07"
+    },
+    {
+      "document_id": "D-0020",
+      "product_id": "S-0013",
+      "doc_type": "성분표",
+      "issued_on": "2024-04-05",
+      "valid_until": "2025-08-24"
+    },
+    {
+      "document_id": "D-0021",
+      "product_id": "S-0013",
+      "doc_type": "표시 사항 사진 설명",
+      "issued_on": "2024-11-20",
+      "valid_until": "2025-03-26"
+    },
+    {
+      "document_id": "D-0022",
+      "product_id": "S-0014",
+      "doc_type": "안전 확인 서류",
+      "issued_on": "2024-04-29",
+      "valid_until": "2025-06-07"
+    },
+    {
+      "document_id": "D-0023",
+      "product_id": "S-0014",
+      "doc_type": "성분표",
+      "issued_on": "2024-04-12",
+      "valid_until": "2026-01-29"
+    },
+    {
+      "document_id": "D-0024",
+      "product_id": "S-0015",
+      "doc_type": "안전 확인 서류",
+      "issued_on": "2024-06-26",
+      "valid_until": "2026-04-21"
+    },
+    {
+      "document_id": "D-0025",
+      "product_id": "S-0015",
+      "doc_type": "성분표",
+      "issued_on": "2024-07-01",
+      "valid_until": "2025-06-29"
+    },
+    {
+      "document_id": "D-0026",
+      "product_id": "S-0016",
+      "doc_type": "안전 확인 서류",
+      "issued_on": "2024-07-24",
+      "valid_until": "2026-03-12"
+    },
+    {
+      "document_id": "D-0027",
+      "product_id": "S-0016",
+      "doc_type": "시험 성적 요약",
+      "issued_on": "2024-06-22",
+      "valid_until": "2025-10-14"
+    },
+    {
+      "document_id": "D-0028",
+      "product_id": "S-0017",
+      "doc_type": "성분표",
+      "issued_on": "2024-09-20",
+      "valid_until": "2025-06-30"
+    },
+    {
+      "document_id": "D-0029",
+      "product_id": "S-0018",
+      "doc_type": "안전 확인 서류",
+      "issued_on": "2024-04-15",
+      "valid_until": "2026-02-19"
+    },
+    {
+      "document_id": "D-0030",
+      "product_id": "S-0018",
+      "doc_type": "성분표",
+      "issued_on": "2024-09-08",
+      "valid_until": "2025-10-01"
+    },
+    {
+      "document_id": "D-0031",
+      "product_id": "S-0019",
+      "doc_type": "성분표",
+      "issued_on": "2024-07-18",
+      "valid_until": "2025-09-07"
+    },
+    {
+      "document_id": "D-0032",
+      "product_id": "S-0020",
+      "doc_type": "성분표",
+      "issued_on": "2024-10-12",
+      "valid_until": "2025-12-07"
+    },
+    {
+      "document_id": "D-0033",
+      "product_id": "S-0020",
+      "doc_type": "표시 사항 사진 설명",
+      "issued_on": "2025-01-07",
+      "valid_until": "2025-08-04"
+    },
+    {
+      "document_id": "D-0034",
+      "product_id": "S-0021",
+      "doc_type": "성분표",
+      "issued_on": "2024-05-30",
+      "valid_until": "2025-09-01"
+    },
+    {
+      "document_id": "D-0035",
+      "product_id": "S-0022",
+      "doc_type": "안전 확인 서류",
+      "issued_on": "2024-07-05",
+      "valid_until": "2025-07-29"
+    },
+    {
+      "document_id": "D-0036",
+      "product_id": "S-0023",
+      "doc_type": "안전 확인 서류",
+      "issued_on": "2024-09-13",
+      "valid_until": "2026-04-02"
+    },
+    {
+      "document_id": "D-0037",
+      "product_id": "S-0023",
+      "doc_type": "성분표",
+      "issued_on": "2024-09-27",
+      "valid_until": "2025-11-26"
+    },
+    {
+      "document_id": "D-0038",
+      "product_id": "S-0024",
+      "doc_type": "안전 확인 서류",
+      "issued_on": "2024-09-12",
+      "valid_until": "2025-10-01"
+    },
+    {
+      "document_id": "D-0039",
+      "product_id": "S-0025",
+      "doc_type": "안전 확인 서류",
+      "issued_on": "2024-03-27",
+      "valid_until": "2025-11-19"
+    },
+    {
+      "document_id": "D-0040",
+      "product_id": "S-0026",
+      "doc_type": "안전 확인 서류",
+      "issued_on": "2024-07-27",
+      "valid_until": "2026-02-08"
+    },
+    {
+      "document_id": "D-0041",
+      "product_id": "S-0026",
+      "doc_type": "성분표",
+      "issued_on": "2024-07-12",
+      "valid_until": "2025-09-29"
+    },
+    {
+      "document_id": "D-0042",
+      "product_id": "S-0027",
+      "doc_type": "성분표",
+      "issued_on": "2024-09-22",
+      "valid_until": "2025-06-07"
+    },
+    {
+      "document_id": "D-0043",
+      "product_id": "S-0028",
+      "doc_type": "안전 확인 서류",
+      "issued_on": "2024-06-06",
+      "valid_until": "2025-10-02"
+    },
+    {
+      "document_id": "D-0044",
+      "product_id": "S-0029",
+      "doc_type": "안전 확인 서류",
+      "issued_on": "2024-12-12",
+      "valid_until": "2025-12-10"
+    },
+    {
+      "document_id": "D-0045",
+      "product_id": "S-0029",
+      "doc_type": "시험 성적 요약",
+      "issued_on": "2024-09-09",
+      "valid_until": "2025-05-17"
+    },
+    {
+      "document_id": "D-0046",
+      "product_id": "S-0030",
+      "doc_type": "안전 확인 서류",
+      "issued_on": "2024-06-24",
+      "valid_until": "2026-04-05"
+    },
+    {
+      "document_id": "D-0047",
+      "product_id": "S-0030",
+      "doc_type": "성분표",
+      "issued_on": "2024-04-11",
+      "valid_until": "2026-02-25"
+    },
+    {
+      "document_id": "D-0048",
+      "product_id": "S-0031",
+      "doc_type": "안전 확인 서류",
+      "issued_on": "2024-07-27",
+      "valid_until": "2025-08-18"
+    },
+    {
+      "document_id": "D-0049",
+      "product_id": "S-0031",
+      "doc_type": "성분표",
+      "issued_on": "2024-05-31",
+      "valid_until": "2025-05-22"
+    },
+    {
+      "document_id": "D-0050",
+      "product_id": "S-0032",
+      "doc_type": "성분표",
+      "issued_on": "2024-07-13",
+      "valid_until": "2025-05-16"
+    },
+    {
+      "document_id": "D-0051",
+      "product_id": "S-0032",
+      "doc_type": "표시 사항 사진 설명",
+      "issued_on": "2024-08-09",
+      "valid_until": "2026-03-20"
+    },
+    {
+      "document_id": "D-0052",
+      "product_id": "S-0034",
+      "doc_type": "안전 확인 서류",
+      "issued_on": "2024-04-02",
+      "valid_until": "2025-10-28"
+    },
+    {
+      "document_id": "D-0053",
+      "product_id": "S-0034",
+      "doc_type": "시험 성적 요약",
+      "issued_on": "2024-05-25",
+      "valid_until": "2025-09-23"
+    },
+    {
+      "document_id": "D-0054",
+      "product_id": "S-0035",
+      "doc_type": "성분표",
+      "issued_on": "2024-10-21",
+      "valid_until": "2026-03-26"
+    },
+    {
+      "document_id": "D-0055",
+      "product_id": "S-0035",
+      "doc_type": "표시 사항 사진 설명",
+      "issued_on": "2024-04-27",
+      "valid_until": "2026-03-03"
+    },
+    {
+      "document_id": "D-0056",
+      "product_id": "S-0036",
+      "doc_type": "안전 확인 서류",
+      "issued_on": "2024-04-05",
+      "valid_until": "2025-11-22"
+    },
+    {
+      "document_id": "D-0057",
+      "product_id": "S-0037",
+      "doc_type": "안전 확인 서류",
+      "issued_on": "2024-05-20",
+      "valid_until": "2025-03-09"
+    },
+    {
+      "document_id": "D-0058",
+      "product_id": "S-0038",
+      "doc_type": "성분표",
+      "issued_on": "2024-06-30",
+      "valid_until": "2026-01-24"
+    },
+    {
+      "document_id": "D-0059",
+      "product_id": "S-0038",
+      "doc_type": "표시 사항 사진 설명",
+      "issued_on": "2024-06-05",
+      "valid_until": "2026-05-05"
+    },
+    {
+      "document_id": "D-0060",
+      "product_id": "S-0039",
+      "doc_type": "성분표",
+      "issued_on": "2024-08-04",
+      "valid_until": "2026-04-28"
+    },
+    {
+      "document_id": "D-0061",
+      "product_id": "S-0040",
+      "doc_type": "성분표",
+      "issued_on": "2024-06-10",
+      "valid_until": "2026-02-27"
+    },
+    {
+      "document_id": "D-0062",
+      "product_id": "S-0040",
+      "doc_type": "표시 사항 사진 설명",
+      "issued_on": "2024-05-09",
+      "valid_until": "2025-02-25"
+    }
+  ],
+  "listing_request": [
+    {
+      "request_id": "L-0001",
+      "product_id": "S-0002",
+      "requested_at": "2025-01-02T09:00:00",
+      "status": "approved",
+      "decided_at": "2025-01-04T10:10:00",
+      "decision_text": "S-0002 | C-01 | 승인 | 없음 | D-0003"
+    },
+    {
+      "request_id": "L-0002",
+      "product_id": "S-0036",
+      "requested_at": "2025-01-03T10:04:00",
+      "status": "rejected",
+      "decided_at": "2025-01-05T10:05:00",
+      "decision_text": "S-0036 | C-01 | 반려 | 필수 서류 없음 | D-0056"
+    },
+    {
+      "request_id": "L-0003",
+      "product_id": "S-0026",
+      "requested_at": "2025-01-06T11:07:00",
+      "status": "rejected",
+      "decided_at": "2025-01-07T17:30:00",
+      "decision_text": "S-0026 | C-02 | 반려 | 서류 유효 기간 지남 | D-0040,D-0041"
+    },
+    {
+      "request_id": "L-0004",
+      "product_id": "S-0011",
+      "requested_at": "2025-01-06T16:02:00",
+      "status": "rejected",
+      "decided_at": "2025-01-09T09:13:00",
+      "decision_text": "S-0011 | C-01 | 반려 | 서류 유효 기간 지남 | D-0017"
+    },
+    {
+      "request_id": "L-0005",
+      "product_id": "S-0027",
+      "requested_at": "2025-01-08T17:33:00",
+      "status": "rejected",
+      "decided_at": "2025-01-09T12:55:00",
+      "decision_text": "S-0027 | C-04 | 반려 | 금지 표현 | D-0042"
+    },
+    {
+      "request_id": "L-0006",
+      "product_id": "S-0025",
+      "requested_at": "2025-01-09T17:45:00",
+      "status": "rejected",
+      "decided_at": "2025-01-12T09:17:00",
+      "decision_text": "S-0025 | C-01 | 반려 | 금지 표현 | D-0039"
+    },
+    {
+      "request_id": "L-0007",
+      "product_id": "S-0016",
+      "requested_at": "2025-01-10T13:07:00",
+      "status": "approved",
+      "decided_at": "2025-01-12T11:41:00",
+      "decision_text": "S-0016 | C-05 | 승인 | 없음 | D-0026,D-0027"
+    },
+    {
+      "request_id": "L-0008",
+      "product_id": "S-0026",
+      "requested_at": "2025-01-12T09:25:00",
+      "status": "approved",
+      "decided_at": "2025-01-13T14:45:00",
+      "decision_text": "S-0026 | C-02 | 승인 | 없음 | D-0040,D-0041"
+    },
+    {
+      "request_id": "L-0009",
+      "product_id": "S-0017",
+      "requested_at": "2025-01-12T10:10:00",
+      "status": "approved",
+      "decided_at": "2025-01-15T12:40:00",
+      "decision_text": "S-0017 | C-04 | 승인 | 없음 | D-0028"
+    },
+    {
+      "request_id": "L-0010",
+      "product_id": "S-0032",
+      "requested_at": "2025-01-12T12:20:00",
+      "status": "rejected",
+      "decided_at": "2025-01-14T17:56:00",
+      "decision_text": "S-0032 | C-03 | 반려 | 금지 표현 | D-0050,D-0051"
+    },
+    {
+      "request_id": "L-0011",
+      "product_id": "S-0034",
+      "requested_at": "2025-01-12T17:43:00",
+      "status": "approved",
+      "decided_at": "2025-01-14T15:04:00",
+      "decision_text": "S-0034 | C-05 | 승인 | 없음 | D-0052,D-0053"
+    },
+    {
+      "request_id": "L-0012",
+      "product_id": "S-0001",
+      "requested_at": "2025-01-13T12:07:00",
+      "status": "rejected",
+      "decided_at": "2025-01-14T16:35:00",
+      "decision_text": "S-0001 | C-03 | 반려 | 필수 서류 없음 | D-0001,D-0002"
+    },
+    {
+      "request_id": "L-0013",
+      "product_id": "S-0008",
+      "requested_at": "2025-01-14T10:53:00",
+      "status": "rejected",
+      "decided_at": "2025-01-17T10:05:00",
+      "decision_text": "S-0008 | C-02 | 반려 | 금지 표현 | D-0011,D-0012"
+    },
+    {
+      "request_id": "L-0014",
+      "product_id": "S-0027",
+      "requested_at": "2025-01-14T15:22:00",
+      "status": "approved",
+      "decided_at": "2025-01-17T12:13:00",
+      "decision_text": "S-0027 | C-04 | 승인 | 없음 | D-0042"
+    },
+    {
+      "request_id": "L-0015",
+      "product_id": "S-0010",
+      "requested_at": "2025-01-15T12:32:00",
+      "status": "rejected",
+      "decided_at": "2025-01-17T14:24:00",
+      "decision_text": "S-0010 | C-05 | 반려 | 필수 표시 칸 빠짐 | D-0015,D-0016"
+    },
+    {
+      "request_id": "L-0016",
+      "product_id": "S-0038",
+      "requested_at": "2025-01-16T10:45:00",
+      "status": "rejected",
+      "decided_at": "2025-01-18T10:24:00",
+      "decision_text": "S-0038 | C-03 | 반려 | 필수 서류 없음 | D-0058,D-0059"
+    },
+    {
+      "request_id": "L-0017",
+      "product_id": "S-0011",
+      "requested_at": "2025-01-16T11:38:00",
+      "status": "approved",
+      "decided_at": "2025-01-20T16:09:00",
+      "decision_text": "S-0011 | C-01 | 승인 | 없음 | D-0017"
+    },
+    {
+      "request_id": "L-0018",
+      "product_id": "S-0009",
+      "requested_at": "2025-01-16T16:13:00",
+      "status": "rejected",
+      "decided_at": "2025-01-19T12:44:00",
+      "decision_text": "S-0009 | C-05 | 반려 | 필수 표시 칸 빠짐 | D-0013,D-0014"
+    },
+    {
+      "request_id": "L-0019",
+      "product_id": "S-0031",
+      "requested_at": "2025-01-16T16:15:00",
+      "status": "rejected",
+      "decided_at": "2025-01-17T12:22:00",
+      "decision_text": "S-0031 | C-02 | 반려 | 필수 표시 칸 빠짐 | D-0048,D-0049"
+    },
+    {
+      "request_id": "L-0020",
+      "product_id": "S-0019",
+      "requested_at": "2025-01-17T11:59:00",
+      "status": "approved",
+      "decided_at": "2025-01-18T13:03:00",
+      "decision_text": "S-0019 | C-04 | 승인 | 없음 | D-0031"
+    },
+    {
+      "request_id": "L-0021",
+      "product_id": "S-0015",
+      "requested_at": "2025-01-18T12:00:00",
+      "status": "approved",
+      "decided_at": "2025-01-20T12:46:00",
+      "decision_text": "S-0015 | C-02 | 승인 | 없음 | D-0024,D-0025"
+    },
+    {
+      "request_id": "L-0022",
+      "product_id": "S-0014",
+      "requested_at": "2025-01-18T14:10:00",
+      "status": "approved",
+      "decided_at": "2025-01-20T17:30:00",
+      "decision_text": "S-0014 | C-02 | 승인 | 없음 | D-0022,D-0023"
+    },
+    {
+      "request_id": "L-0023",
+      "product_id": "S-0025",
+      "requested_at": "2025-01-18T14:37:00",
+      "status": "approved",
+      "decided_at": "2025-01-19T13:33:00",
+      "decision_text": "S-0025 | C-01 | 승인 | 없음 | D-0039"
+    },
+    {
+      "request_id": "L-0024",
+      "product_id": "S-0031",
+      "requested_at": "2025-01-20T11:55:00",
+      "status": "approved",
+      "decided_at": "2025-01-24T14:26:00",
+      "decision_text": "S-0031 | C-02 | 승인 | 없음 | D-0048,D-0049"
+    },
+    {
+      "request_id": "L-0025",
+      "product_id": "S-0029",
+      "requested_at": "2025-01-21T17:49:00",
+      "status": "approved",
+      "decided_at": "2025-01-25T13:23:00",
+      "decision_text": "S-0029 | C-05 | 승인 | 없음 | D-0044,D-0045"
+    },
+    {
+      "request_id": "L-0026",
+      "product_id": "S-0003",
+      "requested_at": "2025-01-22T09:24:00",
+      "status": "approved",
+      "decided_at": "2025-01-24T14:10:00",
+      "decision_text": "S-0003 | C-01 | 승인 | 없음 | D-0004"
+    },
+    {
+      "request_id": "L-0027",
+      "product_id": "S-0001",
+      "requested_at": "2025-01-22T09:35:00",
+      "status": "approved",
+      "decided_at": "2025-01-24T10:05:00",
+      "decision_text": "S-0001 | C-03 | 승인 | 없음 | D-0001,D-0002"
+    },
+    {
+      "request_id": "L-0028",
+      "product_id": "S-0038",
+      "requested_at": "2025-01-22T09:39:00",
+      "status": "approved",
+      "decided_at": "2025-01-23T17:07:00",
+      "decision_text": "S-0038 | C-03 | 승인 | 없음 | D-0058,D-0059"
+    },
+    {
+      "request_id": "L-0029",
+      "product_id": "S-0007",
+      "requested_at": "2025-01-22T12:09:00",
+      "status": "rejected",
+      "decided_at": "2025-01-24T10:57:00",
+      "decision_text": "S-0007 | C-02 | 반려 | 금지 표현 | D-0009,D-0010"
+    },
+    {
+      "request_id": "L-0030",
+      "product_id": "S-0004",
+      "requested_at": "2025-01-23T11:10:00",
+      "status": "approved",
+      "decided_at": "2025-01-27T11:10:00",
+      "decision_text": "S-0004 | C-04 | 승인 | 없음 | D-0005"
+    },
+    {
+      "request_id": "L-0031",
+      "product_id": "S-0040",
+      "requested_at": "2025-01-24T11:12:00",
+      "status": "rejected",
+      "decided_at": "2025-01-28T15:38:00",
+      "decision_text": "S-0040 | C-03 | 반려 | 필수 표시 칸 빠짐 | D-0061,D-0062"
+    },
+    {
+      "request_id": "L-0032",
+      "product_id": "S-0039",
+      "requested_at": "2025-01-24T12:14:00",
+      "status": "rejected",
+      "decided_at": "2025-01-25T17:09:00",
+      "decision_text": "S-0039 | C-04 | 반려 | 필수 표시 칸 빠짐 | D-0060"
+    },
+    {
+      "request_id": "L-0033",
+      "product_id": "S-0009",
+      "requested_at": "2025-01-24T13:35:00",
+      "status": "approved",
+      "decided_at": "2025-01-26T11:58:00",
+      "decision_text": "S-0009 | C-05 | 승인 | 없음 | D-0013,D-0014"
+    },
+    {
+      "request_id": "L-0034",
+      "product_id": "S-0012",
+      "requested_at": "2025-02-11T13:10:00",
+      "status": "approved",
+      "decided_at": "2025-02-18T13:10:00",
+      "decision_text": "S-0012 | C-05 | 승인 | 없음 | D-0018,D-0019"
+    },
+    {
+      "request_id": "L-0035",
+      "product_id": "S-0024",
+      "requested_at": "2025-02-12T14:25:00",
+      "status": "rejected",
+      "decided_at": "2025-02-15T11:38:00",
+      "decision_text": "S-0024 | C-01 | 반려 | 필수 표시 칸 빠짐 | D-0038"
+    },
+    {
+      "request_id": "L-0036",
+      "product_id": "S-0020",
+      "requested_at": "2025-02-13T12:35:00",
+      "status": "approved",
+      "decided_at": "2025-02-17T15:43:00",
+      "decision_text": "S-0020 | C-03 | 승인 | 없음 | D-0032,D-0033"
+    },
+    {
+      "request_id": "L-0037",
+      "product_id": "S-0032",
+      "requested_at": "2025-03-16T13:23:00",
+      "status": "pending",
+      "decided_at": null,
+      "decision_text": null
+    },
+    {
+      "request_id": "L-0038",
+      "product_id": "S-0018",
+      "requested_at": "2025-03-16T17:00:00",
+      "status": "pending",
+      "decided_at": null,
+      "decision_text": null
+    },
+    {
+      "request_id": "L-0039",
+      "product_id": "S-0033",
+      "requested_at": "2025-03-18T09:11:00",
+      "status": "pending",
+      "decided_at": null,
+      "decision_text": null
+    },
+    {
+      "request_id": "L-0040",
+      "product_id": "S-0021",
+      "requested_at": "2025-03-18T09:22:00",
+      "status": "pending",
+      "decided_at": null,
+      "decision_text": null
+    },
+    {
+      "request_id": "L-0041",
+      "product_id": "S-0006",
+      "requested_at": "2025-03-19T16:56:00",
+      "status": "pending",
+      "decided_at": null,
+      "decision_text": null
+    },
+    {
+      "request_id": "L-0042",
+      "product_id": "S-0037",
+      "requested_at": "2025-03-20T11:40:00",
+      "status": "pending",
+      "decided_at": null,
+      "decision_text": null
+    },
+    {
+      "request_id": "L-0043",
+      "product_id": "S-0036",
+      "requested_at": "2025-03-21T11:56:00",
+      "status": "pending",
+      "decided_at": null,
+      "decision_text": null
+    },
+    {
+      "request_id": "L-0044",
+      "product_id": "S-0030",
+      "requested_at": "2025-03-21T16:19:00",
+      "status": "pending",
+      "decided_at": null,
+      "decision_text": null
+    },
+    {
+      "request_id": "L-0045",
+      "product_id": "S-0022",
+      "requested_at": "2025-03-21T17:01:00",
+      "status": "pending",
+      "decided_at": null,
+      "decision_text": null
+    },
+    {
+      "request_id": "L-0046",
+      "product_id": "S-0010",
+      "requested_at": "2025-03-22T10:19:00",
+      "status": "pending",
+      "decided_at": null,
+      "decision_text": null
+    },
+    {
+      "request_id": "L-0047",
+      "product_id": "S-0013",
+      "requested_at": "2025-03-23T13:33:00",
+      "status": "pending",
+      "decided_at": null,
+      "decision_text": null
+    },
+    {
+      "request_id": "L-0048",
+      "product_id": "S-0028",
+      "requested_at": "2025-03-23T15:01:00",
+      "status": "pending",
+      "decided_at": null,
+      "decision_text": null
+    },
+    {
+      "request_id": "L-0049",
+      "product_id": "S-0005",
+      "requested_at": "2025-03-23T16:27:00",
+      "status": "pending",
+      "decided_at": null,
+      "decision_text": null
+    },
+    {
+      "request_id": "L-0050",
+      "product_id": "S-0023",
+      "requested_at": "2025-03-23T17:10:00",
+      "status": "pending",
+      "decided_at": null,
+      "decision_text": null
+    },
+    {
+      "request_id": "L-0051",
+      "product_id": "S-0008",
+      "requested_at": "2025-03-24T09:55:00",
+      "status": "pending",
+      "decided_at": null,
+      "decision_text": null
+    },
+    {
+      "request_id": "L-0052",
+      "product_id": "S-0035",
+      "requested_at": "2025-03-25T14:06:00",
+      "status": "pending",
+      "decided_at": null,
+      "decision_text": null
+    }
+  ],
+  "review_record": [
+    {
+      "record_id": 1,
+      "request_id": "L-0001",
+      "reviewed_at": "2025-01-04T10:10:00",
+      "outcome": "approved",
+      "reason_code": null,
+      "note": "검수 통과"
+    },
+    {
+      "record_id": 2,
+      "request_id": "L-0002",
+      "reviewed_at": "2025-01-05T10:05:00",
+      "outcome": "rejected",
+      "reason_code": "missing_document",
+      "note": "반려 사유 안내"
+    },
+    {
+      "record_id": 3,
+      "request_id": "L-0003",
+      "reviewed_at": "2025-01-07T17:30:00",
+      "outcome": "rejected",
+      "reason_code": "expired_document",
+      "note": "반려 사유 안내"
+    },
+    {
+      "record_id": 4,
+      "request_id": "L-0004",
+      "reviewed_at": "2025-01-09T09:13:00",
+      "outcome": "rejected",
+      "reason_code": "expired_document",
+      "note": "반려 사유 안내"
+    },
+    {
+      "record_id": 5,
+      "request_id": "L-0005",
+      "reviewed_at": "2025-01-09T12:55:00",
+      "outcome": "rejected",
+      "reason_code": "banned_phrase",
+      "note": "반려 사유 안내"
+    },
+    {
+      "record_id": 6,
+      "request_id": "L-0006",
+      "reviewed_at": "2025-01-12T09:17:00",
+      "outcome": "rejected",
+      "reason_code": "banned_phrase",
+      "note": "반려 사유 안내"
+    },
+    {
+      "record_id": 7,
+      "request_id": "L-0007",
+      "reviewed_at": "2025-01-12T11:41:00",
+      "outcome": "approved",
+      "reason_code": null,
+      "note": "검수 통과"
+    },
+    {
+      "record_id": 8,
+      "request_id": "L-0008",
+      "reviewed_at": "2025-01-13T14:45:00",
+      "outcome": "approved",
+      "reason_code": null,
+      "note": "검수 통과"
+    },
+    {
+      "record_id": 9,
+      "request_id": "L-0011",
+      "reviewed_at": "2025-01-14T15:04:00",
+      "outcome": "approved",
+      "reason_code": null,
+      "note": "검수 통과"
+    },
+    {
+      "record_id": 10,
+      "request_id": "L-0012",
+      "reviewed_at": "2025-01-14T16:35:00",
+      "outcome": "rejected",
+      "reason_code": "missing_document",
+      "note": "반려 사유 안내"
+    },
+    {
+      "record_id": 11,
+      "request_id": "L-0010",
+      "reviewed_at": "2025-01-14T17:56:00",
+      "outcome": "rejected",
+      "reason_code": "banned_phrase",
+      "note": "반려 사유 안내"
+    },
+    {
+      "record_id": 12,
+      "request_id": "L-0009",
+      "reviewed_at": "2025-01-15T12:40:00",
+      "outcome": "approved",
+      "reason_code": null,
+      "note": "검수 통과"
+    },
+    {
+      "record_id": 13,
+      "request_id": "L-0013",
+      "reviewed_at": "2025-01-17T10:05:00",
+      "outcome": "rejected",
+      "reason_code": "banned_phrase",
+      "note": "반려 사유 안내"
+    },
+    {
+      "record_id": 14,
+      "request_id": "L-0014",
+      "reviewed_at": "2025-01-17T12:13:00",
+      "outcome": "approved",
+      "reason_code": null,
+      "note": "검수 통과"
+    },
+    {
+      "record_id": 15,
+      "request_id": "L-0019",
+      "reviewed_at": "2025-01-17T12:22:00",
+      "outcome": "rejected",
+      "reason_code": "missing_label",
+      "note": "반려 사유 안내"
+    },
+    {
+      "record_id": 16,
+      "request_id": "L-0015",
+      "reviewed_at": "2025-01-17T14:24:00",
+      "outcome": "rejected",
+      "reason_code": "missing_label",
+      "note": "반려 사유 안내"
+    },
+    {
+      "record_id": 17,
+      "request_id": "L-0016",
+      "reviewed_at": "2025-01-18T10:24:00",
+      "outcome": "rejected",
+      "reason_code": "missing_document",
+      "note": "반려 사유 안내"
+    },
+    {
+      "record_id": 18,
+      "request_id": "L-0020",
+      "reviewed_at": "2025-01-18T13:03:00",
+      "outcome": "approved",
+      "reason_code": null,
+      "note": "검수 통과"
+    },
+    {
+      "record_id": 19,
+      "request_id": "L-0018",
+      "reviewed_at": "2025-01-19T12:44:00",
+      "outcome": "rejected",
+      "reason_code": "missing_label",
+      "note": "반려 사유 안내"
+    },
+    {
+      "record_id": 20,
+      "request_id": "L-0023",
+      "reviewed_at": "2025-01-19T13:33:00",
+      "outcome": "approved",
+      "reason_code": null,
+      "note": "검수 통과"
+    },
+    {
+      "record_id": 21,
+      "request_id": "L-0021",
+      "reviewed_at": "2025-01-20T12:46:00",
+      "outcome": "approved",
+      "reason_code": null,
+      "note": "검수 통과"
+    },
+    {
+      "record_id": 22,
+      "request_id": "L-0017",
+      "reviewed_at": "2025-01-20T16:09:00",
+      "outcome": "approved",
+      "reason_code": null,
+      "note": "검수 통과"
+    },
+    {
+      "record_id": 23,
+      "request_id": "L-0022",
+      "reviewed_at": "2025-01-20T17:30:00",
+      "outcome": "approved",
+      "reason_code": null,
+      "note": "검수 통과"
+    },
+    {
+      "record_id": 24,
+      "request_id": "L-0028",
+      "reviewed_at": "2025-01-23T17:07:00",
+      "outcome": "approved",
+      "reason_code": null,
+      "note": "검수 통과"
+    },
+    {
+      "record_id": 25,
+      "request_id": "L-0027",
+      "reviewed_at": "2025-01-24T10:05:00",
+      "outcome": "approved",
+      "reason_code": null,
+      "note": "검수 통과"
+    },
+    {
+      "record_id": 26,
+      "request_id": "L-0029",
+      "reviewed_at": "2025-01-24T10:57:00",
+      "outcome": "rejected",
+      "reason_code": "banned_phrase",
+      "note": "반려 사유 안내"
+    },
+    {
+      "record_id": 27,
+      "request_id": "L-0030",
+      "reviewed_at": "2025-01-24T11:10:00",
+      "outcome": "supplement_requested",
+      "reason_code": null,
+      "note": "보완 서류 요청"
+    },
+    {
+      "record_id": 28,
+      "request_id": "L-0026",
+      "reviewed_at": "2025-01-24T14:10:00",
+      "outcome": "approved",
+      "reason_code": null,
+      "note": "검수 통과"
+    },
+    {
+      "record_id": 29,
+      "request_id": "L-0024",
+      "reviewed_at": "2025-01-24T14:26:00",
+      "outcome": "approved",
+      "reason_code": null,
+      "note": "검수 통과"
+    },
+    {
+      "record_id": 30,
+      "request_id": "L-0025",
+      "reviewed_at": "2025-01-25T13:23:00",
+      "outcome": "approved",
+      "reason_code": null,
+      "note": "검수 통과"
+    },
+    {
+      "record_id": 31,
+      "request_id": "L-0032",
+      "reviewed_at": "2025-01-25T17:09:00",
+      "outcome": "rejected",
+      "reason_code": "missing_label",
+      "note": "반려 사유 안내"
+    },
+    {
+      "record_id": 32,
+      "request_id": "L-0033",
+      "reviewed_at": "2025-01-26T11:58:00",
+      "outcome": "approved",
+      "reason_code": null,
+      "note": "검수 통과"
+    },
+    {
+      "record_id": 33,
+      "request_id": "L-0030",
+      "reviewed_at": "2025-01-27T11:10:00",
+      "outcome": "approved",
+      "reason_code": null,
+      "note": "검수 통과"
+    },
+    {
+      "record_id": 34,
+      "request_id": "L-0031",
+      "reviewed_at": "2025-01-28T15:38:00",
+      "outcome": "rejected",
+      "reason_code": "missing_label",
+      "note": "반려 사유 안내"
+    },
+    {
+      "record_id": 35,
+      "request_id": "L-0034",
+      "reviewed_at": "2025-02-12T13:10:00",
+      "outcome": "supplement_requested",
+      "reason_code": null,
+      "note": "보완 서류 요청"
+    },
+    {
+      "record_id": 36,
+      "request_id": "L-0035",
+      "reviewed_at": "2025-02-15T11:38:00",
+      "outcome": "rejected",
+      "reason_code": "missing_label",
+      "note": "반려 사유 안내"
+    },
+    {
+      "record_id": 37,
+      "request_id": "L-0036",
+      "reviewed_at": "2025-02-17T15:43:00",
+      "outcome": "approved",
+      "reason_code": null,
+      "note": "검수 통과"
+    },
+    {
+      "record_id": 38,
+      "request_id": "L-0034",
+      "reviewed_at": "2025-02-18T13:10:00",
+      "outcome": "approved",
+      "reason_code": null,
+      "note": "검수 통과"
+    },
+    {
+      "record_id": 39,
+      "request_id": "L-0039",
+      "reviewed_at": "2025-03-19T09:11:00",
+      "outcome": "supplement_requested",
+      "reason_code": null,
+      "note": "보완 서류 요청"
+    }
+  ],
+  "review_correction": [
+    {
+      "correction_id": 1,
+      "record_id": 15,
+      "field": "reason_code",
+      "old_value": "missing_label",
+      "new_value": "banned_phrase",
+      "reason": "사유 코드 잘못 입력",
+      "corrected_at": "2025-01-18T12:22:00"
+    },
+    {
+      "correction_id": 2,
+      "record_id": 34,
+      "field": "reason_code",
+      "old_value": "missing_label",
+      "new_value": "expired_document",
+      "reason": "사유 코드 잘못 입력",
+      "corrected_at": "2025-01-29T15:38:00"
+    }
+  ],
+  "supplement_request": [
+    {
+      "supplement_id": 1,
+      "request_id": "L-0030",
+      "doc_type": "성분표",
+      "requested_at": "2025-01-24T11:10:00",
+      "received_at": "2025-01-26T11:10:00"
+    },
+    {
+      "supplement_id": 2,
+      "request_id": "L-0034",
+      "doc_type": "안전 확인 서류",
+      "requested_at": "2025-02-12T13:10:00",
+      "received_at": "2025-02-17T13:10:00"
+    },
+    {
+      "supplement_id": 3,
+      "request_id": "L-0039",
+      "doc_type": "성분표",
+      "requested_at": "2025-03-19T09:11:00",
+      "received_at": null
+    }
+  ],
+  "decision_draft": [
+    {
+      "request_id": "L-0037",
+      "draft_text": "S-0032 | C-03 | 승인 | 없음 | D-0050,D-0051",
+      "drafted_at": "2025-03-28T10:00:00"
+    },
+    {
+      "request_id": "L-0038",
+      "draft_text": "S-0018 | C-02 | 승인 | 없음 | D-0003,D-0030",
+      "drafted_at": "2025-03-29T09:00:00"
+    },
+    {
+      "request_id": "L-0039",
+      "draft_text": "S-0033 | C-04 | 승인 | 없음 | 없음",
+      "drafted_at": "2025-03-29T14:00:00"
+    },
+    {
+      "request_id": "L-0040",
+      "draft_text": "S-0021 | C-04 | 승인 | 없음 | D-0034",
+      "drafted_at": "2025-03-28T11:00:00"
+    },
+    {
+      "request_id": "L-0042",
+      "draft_text": "S-0037 | C-01 | 승인 | 없음 | D-0057",
+      "drafted_at": "2025-03-30T09:00:00"
+    },
+    {
+      "request_id": "L-0043",
+      "draft_text": "S-0036 | C-01 | 승인 | 없음 | D-0056",
+      "drafted_at": "2025-03-30T13:00:00"
+    },
+    {
+      "request_id": "L-0044",
+      "draft_text": "S-0030 | C-02 | 반려 | 필수 표시 칸 빠짐 | D-0046,D-0047",
+      "drafted_at": "2025-03-29T13:00:00"
+    },
+    {
+      "request_id": "L-0045",
+      "draft_text": "S-0022 | C-01 | 승인 | 없음 | D-0035",
+      "drafted_at": "2025-03-29T13:00:00"
+    },
+    {
+      "request_id": "L-0046",
+      "draft_text": "S-0010 | C-05 | 반려 | 금지 표현 | D-0015,D-0016",
+      "drafted_at": "2025-03-30T11:00:00"
+    },
+    {
+      "request_id": "L-0047",
+      "draft_text": "S-0013 | C-03 | 반려 | 서류 유효 기간 지남 | D-0020,D-0021",
+      "drafted_at": "2025-03-29T10:00:00"
+    },
+    {
+      "request_id": "L-0049",
+      "draft_text": "S-0005 | C-04 | 승인 | 없음 | D-0006",
+      "drafted_at": "2025-03-29T11:00:00"
+    },
+    {
+      "request_id": "L-0050",
+      "draft_text": "S-0023 | C-02 | 승인 | 없음 | D-0036,D-0037",
+      "drafted_at": "2025-03-28T13:00:00"
+    },
+    {
+      "request_id": "L-0051",
+      "draft_text": "S-0008 | C-02 | 승인 | 없음 | D-0011,D-0012",
+      "drafted_at": "2025-03-28T15:00:00"
+    },
+    {
+      "request_id": "L-0052",
+      "draft_text": "S-0035 | C-03 | 승인 | 없음 | D-0054,D-0055",
+      "drafted_at": "2025-03-29T10:00:00"
+    }
+  ],
+  "listing_sheet_row": [
+    {
+      "row_no": 1,
+      "sheet_date": "2025-01-02",
+      "request_id": "L-0001",
+      "product_id": "S-0013",
+      "vendor_id": "V-03",
+      "status": "approved"
+    },
+    {
+      "row_no": 2,
+      "sheet_date": "2025-01-03",
+      "request_id": "L-0002",
+      "product_id": "S-0036",
+      "vendor_id": "V-01",
+      "status": "rejected"
+    },
+    {
+      "row_no": 3,
+      "sheet_date": "2025-01-06",
+      "request_id": "L-0003",
+      "product_id": "S-0026",
+      "vendor_id": "V-04",
+      "status": "rejected"
+    },
+    {
+      "row_no": 4,
+      "sheet_date": "2025-01-06",
+      "request_id": "L-0004",
+      "product_id": "S-0011",
+      "vendor_id": "V-02",
+      "status": "rejected"
+    },
+    {
+      "row_no": 5,
+      "sheet_date": "2025-01-08",
+      "request_id": "L-0005",
+      "product_id": "S-0027",
+      "vendor_id": "V-03",
+      "status": "rejected"
+    },
+    {
+      "row_no": 6,
+      "sheet_date": "2025-01-09",
+      "request_id": "L-0006",
+      "product_id": "S-0025",
+      "vendor_id": "V-05",
+      "status": "rejected"
+    },
+    {
+      "row_no": 7,
+      "sheet_date": "2025-01-10",
+      "request_id": "L-0007",
+      "product_id": "S-0016",
+      "vendor_id": "V-02",
+      "status": "pending"
+    },
+    {
+      "row_no": 8,
+      "sheet_date": "2025-01-12",
+      "request_id": "L-0008",
+      "product_id": "S-0026",
+      "vendor_id": "V-04",
+      "status": "approved"
+    },
+    {
+      "row_no": 9,
+      "sheet_date": "2025-01-24",
+      "request_id": "L-0068",
+      "product_id": "S-0039",
+      "vendor_id": "V-07",
+      "status": "pending"
+    },
+    {
+      "row_no": 10,
+      "sheet_date": "2025-01-12",
+      "request_id": "L-0010",
+      "product_id": "S-0032",
+      "vendor_id": "V-03",
+      "status": "rejected"
+    },
+    {
+      "row_no": 11,
+      "sheet_date": "2025-01-12",
+      "request_id": "L-0011",
+      "product_id": "S-0034",
+      "vendor_id": "V-01",
+      "status": "approved"
+    },
+    {
+      "row_no": 12,
+      "sheet_date": "2025-01-13",
+      "request_id": "L-0012",
+      "product_id": "S-0001",
+      "vendor_id": "V-01",
+      "status": "rejected"
+    },
+    {
+      "row_no": 13,
+      "sheet_date": "2025-01-14",
+      "request_id": "L-0013",
+      "product_id": "S-0008",
+      "vendor_id": "V-05",
+      "status": "rejected"
+    },
+    {
+      "row_no": 14,
+      "sheet_date": "2025-01-15",
+      "request_id": "L-0015",
+      "product_id": "S-0010",
+      "vendor_id": "V-06",
+      "status": "rejected"
+    },
+    {
+      "row_no": 15,
+      "sheet_date": "2025-01-16",
+      "request_id": "L-0016",
+      "product_id": "S-0038",
+      "vendor_id": "V-07",
+      "status": "rejected"
+    },
+    {
+      "row_no": 16,
+      "sheet_date": "2025-01-16",
+      "request_id": "L-0017",
+      "product_id": "S-0011",
+      "vendor_id": "V-02",
+      "status": "approved"
+    },
+    {
+      "row_no": 17,
+      "sheet_date": "2025-01-16",
+      "request_id": "L-0018",
+      "product_id": "S-0009",
+      "vendor_id": "V-06",
+      "status": "rejected"
+    },
+    {
+      "row_no": 18,
+      "sheet_date": "2025-03-22",
+      "request_id": "L-0090",
+      "product_id": "S-0010",
+      "vendor_id": "V-06",
+      "status": "pending"
+    },
+    {
+      "row_no": 19,
+      "sheet_date": "2025-01-16",
+      "request_id": "L-0019",
+      "product_id": "S-0031",
+      "vendor_id": "V-05",
+      "status": "rejected"
+    },
+    {
+      "row_no": 20,
+      "sheet_date": "2025-01-17",
+      "request_id": "L-0020",
+      "product_id": "S-0019",
+      "vendor_id": "V-06",
+      "status": "approved"
+    },
+    {
+      "row_no": 21,
+      "sheet_date": "2025-01-18",
+      "request_id": "L-0021",
+      "product_id": "S-0022",
+      "vendor_id": "V-06",
+      "status": "approved"
+    },
+    {
+      "row_no": 22,
+      "sheet_date": "2025-01-18",
+      "request_id": "L-0022",
+      "product_id": "S-0014",
+      "vendor_id": "V-07",
+      "status": "approved"
+    },
+    {
+      "row_no": 23,
+      "sheet_date": "2025-01-18",
+      "request_id": "L-0023",
+      "product_id": "S-0025",
+      "vendor_id": "V-05",
+      "status": "approved"
+    },
+    {
+      "row_no": 24,
+      "sheet_date": "2025-01-20",
+      "request_id": "L-0024",
+      "product_id": "S-0031",
+      "vendor_id": "V-05",
+      "status": "approved"
+    },
+    {
+      "row_no": 25,
+      "sheet_date": "2025-01-21",
+      "request_id": "L-0025",
+      "product_id": "S-0029",
+      "vendor_id": "V-08",
+      "status": "approved"
+    },
+    {
+      "row_no": 26,
+      "sheet_date": "2025-01-22",
+      "request_id": "L-0026",
+      "product_id": "S-0003",
+      "vendor_id": "V-04",
+      "status": "pending"
+    },
+    {
+      "row_no": 27,
+      "sheet_date": "2025-01-22",
+      "request_id": "L-0027",
+      "product_id": "S-0001",
+      "vendor_id": "V-01",
+      "status": "approved"
+    },
+    {
+      "row_no": 28,
+      "sheet_date": "2025-01-22",
+      "request_id": "L-0028",
+      "product_id": "S-0038",
+      "vendor_id": "V-07",
+      "status": "approved"
+    },
+    {
+      "row_no": 29,
+      "sheet_date": "2025-01-22",
+      "request_id": "L-0029",
+      "product_id": "S-0007",
+      "vendor_id": "V-04",
+      "status": "rejected"
+    },
+    {
+      "row_no": 30,
+      "sheet_date": "2025-01-23",
+      "request_id": "L-0030",
+      "product_id": "S-0004",
+      "vendor_id": "V-08",
+      "status": "approved"
+    },
+    {
+      "row_no": 31,
+      "sheet_date": "2025-01-24",
+      "request_id": "L-0031",
+      "product_id": "S-0040",
+      "vendor_id": "V-08",
+      "status": "rejected"
+    },
+    {
+      "row_no": 32,
+      "sheet_date": "2025-01-24",
+      "request_id": "L-0032",
+      "product_id": "S-0039",
+      "vendor_id": "V-07",
+      "status": "rejected"
+    },
+    {
+      "row_no": 33,
+      "sheet_date": "2025-01-24",
+      "request_id": "L-0033",
+      "product_id": "S-0009",
+      "vendor_id": "V-06",
+      "status": "approved"
+    },
+    {
+      "row_no": 34,
+      "sheet_date": "2025-02-11",
+      "request_id": "L-0034",
+      "product_id": "S-0012",
+      "vendor_id": "V-01",
+      "status": "approved"
+    },
+    {
+      "row_no": 35,
+      "sheet_date": "2025-02-12",
+      "request_id": "L-0035",
+      "product_id": "S-0024",
+      "vendor_id": "V-02",
+      "status": "rejected"
+    },
+    {
+      "row_no": 36,
+      "sheet_date": "2025-02-13",
+      "request_id": "L-0036",
+      "product_id": "S-0020",
+      "vendor_id": "V-03",
+      "status": "approved"
+    },
+    {
+      "row_no": 37,
+      "sheet_date": "2025-03-16",
+      "request_id": "L-0037",
+      "product_id": "S-0032",
+      "vendor_id": "V-03",
+      "status": "pending"
+    },
+    {
+      "row_no": 38,
+      "sheet_date": "2025-03-16",
+      "request_id": "L-0038",
+      "product_id": "S-0018",
+      "vendor_id": "V-01",
+      "status": "pending"
+    },
+    {
+      "row_no": 39,
+      "sheet_date": "2025-03-18",
+      "request_id": "L-0039",
+      "product_id": "S-0033",
+      "vendor_id": "V-07",
+      "status": "pending"
+    },
+    {
+      "row_no": 40,
+      "sheet_date": "2025-03-18",
+      "request_id": "L-0040",
+      "product_id": "S-0021",
+      "vendor_id": "V-03",
+      "status": "pending"
+    },
+    {
+      "row_no": 41,
+      "sheet_date": "2025-03-19",
+      "request_id": "L-0041",
+      "product_id": "S-0006",
+      "vendor_id": "V-02",
+      "status": "pending"
+    },
+    {
+      "row_no": 42,
+      "sheet_date": "2025-03-20",
+      "request_id": "L-0042",
+      "product_id": "S-0037",
+      "vendor_id": "V-08",
+      "status": "pending"
+    },
+    {
+      "row_no": 43,
+      "sheet_date": "2025-03-21",
+      "request_id": "L-0043",
+      "product_id": "S-0036",
+      "vendor_id": "V-01",
+      "status": "pending"
+    },
+    {
+      "row_no": 44,
+      "sheet_date": "2025-03-21",
+      "request_id": "L-0044",
+      "product_id": "S-0030",
+      "vendor_id": "V-06",
+      "status": "pending"
+    },
+    {
+      "row_no": 45,
+      "sheet_date": "2025-03-21",
+      "request_id": "L-0045",
+      "product_id": "S-0022",
+      "vendor_id": "V-04",
+      "status": "pending"
+    },
+    {
+      "row_no": 46,
+      "sheet_date": "2025-03-22",
+      "request_id": "L-0046",
+      "product_id": "S-0010",
+      "vendor_id": "V-06",
+      "status": "pending"
+    },
+    {
+      "row_no": 47,
+      "sheet_date": "2025-03-23",
+      "request_id": "L-0047",
+      "product_id": "S-0013",
+      "vendor_id": "V-07",
+      "status": "pending"
+    },
+    {
+      "row_no": 48,
+      "sheet_date": "2025-03-23",
+      "request_id": "L-0048",
+      "product_id": "S-0028",
+      "vendor_id": "V-08",
+      "status": "pending"
+    },
+    {
+      "row_no": 49,
+      "sheet_date": "2025-03-23",
+      "request_id": "L-0049",
+      "product_id": "S-0005",
+      "vendor_id": "V-04",
+      "status": "pending"
+    },
+    {
+      "row_no": 50,
+      "sheet_date": "2025-03-23",
+      "request_id": "L-0050",
+      "product_id": "S-0023",
+      "vendor_id": "V-02",
+      "status": "pending"
+    },
+    {
+      "row_no": 51,
+      "sheet_date": "2025-03-24",
+      "request_id": "L-0051",
+      "product_id": "S-0008",
+      "vendor_id": "V-05",
+      "status": "pending"
+    },
+    {
+      "row_no": 52,
+      "sheet_date": "2025-03-25",
+      "request_id": "L-0052",
+      "product_id": "S-0035",
+      "vendor_id": "V-02",
+      "status": "pending"
+    }
+  ]
+}

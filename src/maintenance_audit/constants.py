@@ -69,3 +69,54 @@ RECURRENCE_WINDOW_MIN_DAYS = 1
 RECURRENCE_WINDOW_MAX_DAYS = 60
 DATE_RE = r"^\d{4}-\d{2}-\d{2}$"
 INVALID_INPUT_ERROR = "invalid_input"
+
+# 두 번째 분야: 상품 정보 검수 예제(listing). 자료는 모두 지어낸 것이고 규칙도 예제 규칙이다.
+LISTING_SEED = SEED
+LISTING_DB_PATH_ENV = "LISTING_AUDIT_DB"
+LISTING_DEFAULT_DB_PATH = "data/listing.db"
+LISTING_SQL_DIR = "sql/listing"
+LISTING_FIXTURE_DIR = "data/fixtures/listing"
+
+PRODUCT_ID_RE = r"^S-\d{4}$"
+VENDOR_ID_RE = r"^V-\d{2}$"
+CATEGORY_ID_RE = r"^C-\d{2}$"
+DOCUMENT_ID_RE = r"^D-\d{4}$"
+LISTING_REQUEST_ID_RE = r"^L-\d{4}$"
+
+QUERY_PRODUCT_REVIEW_HISTORY = "01_product_review_history"
+QUERY_DOCUMENT_STATUS = "02_document_status"
+QUERY_REPEAT_REJECTION = "03_repeat_rejection"
+QUERY_LISTING_SHEET_MISMATCH = "04_sheet_mismatch"
+QUERY_SUPPLEMENT_WAITING = "05_supplement_waiting"
+
+RULE_KINDS = ("required_document", "required_label", "banned_phrase")
+DOCUMENT_STATES = ("valid", "expired")
+REQUEST_STATUSES = ("pending", "approved", "rejected")
+REVIEW_OUTCOMES = ("approved", "rejected", "supplement_requested")
+# 반려 사유 코드 → 검수 판정 문구에 쓰는 말
+REJECT_REASONS = {
+    "missing_document": "필수 서류 없음",
+    "expired_document": "서류 유효 기간 지남",
+    "missing_label": "필수 표시 칸 빠짐",
+    "banned_phrase": "금지 표현",
+}
+LISTING_MISMATCH_KINDS = ("missing_in_sheet", "unknown_request", "product_mismatch",
+                          "status_mismatch")
+# 심은 틀린 검수 판정 6종. 검사 실패 코드는 이 6종 + missing_document + malformed_text.
+WRONG_DECISION_KINDS = ("expired_document", "other_product_document", "missing_label",
+                        "banned_phrase", "wrong_category", "reason_mismatch")
+LISTING_FAILURE_KINDS = WRONG_DECISION_KINDS + ("missing_document", MALFORMED_CLOSE_TEXT)
+LISTING_HOLD_REASONS = ("supplement_pending", "repeat_rejection")
+VERDICT_APPROVE = "approve"
+VERDICT_REJECT = "reject"
+DECISION_LABELS = {VERDICT_APPROVE: "승인", VERDICT_REJECT: "반려"}
+DECISION_TEXT_FIELD_COUNT = 5
+DOCUMENT_ID_JOINER = ","
+NONE_LABEL = "없음"
+# 같은 공급사·같은 반려 사유가 이 수 이상이면 반복 반려로 보고 판정을 보류한다.
+REPEAT_REJECT_MIN_COUNT = 3
+REPEAT_REJECT_COUNT_RANGE = (1, 10)
+LISTING_PIPELINE_DB_NAME = "listing_pipeline.db"
+LISTING_PIPELINE_WITHOUT_CHECK_DB_NAME = "listing_pipeline_without_check.db"
+NOTE_PIPELINE_EXECUTED = "파이프라인 실행"
+LISTING_DEMO_PRODUCT_ID = "S-0031"  # 지난 반려 1건이 정정 기록으로 금지 표현이 된 상품

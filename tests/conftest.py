@@ -33,3 +33,13 @@ def scratch_conn(generated, tmp_path):
     connection = connect_writable(copy)
     yield connection
     connection.close()
+
+
+@pytest.fixture(scope="session")
+def listing_generated(tmp_path_factory):
+    """상품 정보 검수 가짜 자료. 서버 시험이 두 분야를 한 번에 띄우므로 여기에 둔다."""
+    from maintenance_audit.listing.sample.output import write_outputs as write_listing_outputs
+
+    base = tmp_path_factory.mktemp("listing")
+    planted = write_listing_outputs(base / "fixtures", base / "listing.db")
+    return {"dir": base / "fixtures", "db": base / "listing.db", "planted": planted}
