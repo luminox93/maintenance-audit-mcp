@@ -26,7 +26,7 @@ python data/generate.py
 pytest
 ```
 
-성공 표시: `51 passed`.
+성공 표시: `52 passed, 1 deselected`. 빠진 1개는 헤드리스 크롬과 인터넷이 필요한 데모 페이지 확인이다. 따로 돌리려면 `pytest -m browser`를 쓴다.
 
 ## 4. 시연
 
@@ -50,6 +50,19 @@ sqlite3 data/maintenance.db ".parameter set :window_days 10" ".read sql/queries/
 
 막대 그림은 `python scripts/plot_recurrence.py`로 `docs/media/recurrence.svg`를 다시 만든다.
 
+### 데모 페이지
+
+브라우저에서 `docs/index.html`을 연다. 저장된 결과는 바로 보인다. "실행 환경 켜기"를 누르면 브라우저 안 Python(Pyodide)이 저장소의 같은 코드로 실험대(도구 6개, SQL, 닫는 문구 검사, 파이프라인)를 돌린다. 인터넷이 필요하다. 받지 못하면 화면에 그 사실이 나오고 저장된 결과 보기만 남는다.
+
+페이지 조각(`docs/page/`)이나 페이지 안에 넣는 저장소 파일(도구·파이프라인·생성기 코드, SQL, 고정 파일)을 고쳤으면 아래 명령으로 페이지를 다시 만든다. 다시 만들지 않으면 `tests/test_demo_page.py`가 잡는다.
+
+```bash
+python scripts/build_demo_page.py
+python scripts/check_demo_page.py
+```
+
+성공 표시: 두 번째 명령의 끝 줄이 `끝에서 끝 확인: 통과 38, 실패 0`이다. 헤드리스 크롬이 없으면 환경 변수 `CHROME_PATH`에 크롬 실행 파일 경로를 넣는다.
+
 ## 5. MCP 클라이언트에 붙이기
 
 1. `docs/mcp-client-config.example.json`을 복사한다.
@@ -66,3 +79,4 @@ sqlite3 data/maintenance.db ".parameter set :window_days 10" ".read sql/queries/
 | 시연 명령이 "도구 호출 실패"로 끝남 | 2단계를 실행했는지(시험은 자체 데이터베이스를 만들어 쓴다) |
 | 클라이언트에 도구가 안 보임 | 설정의 경로가 절대 경로인지, `.venv`의 파이썬을 가리키는지 |
 | 파이썬 버전 오류 | `python3 --version`이 3.11 이상인지 |
+| 데모 페이지에 "실행 환경을 받지 못했다"가 나옴 | 인터넷 연결, 회사망이 바깥 CDN 주소를 막는지 |
