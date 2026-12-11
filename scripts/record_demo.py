@@ -1,8 +1,8 @@
 """데모 페이지 화면 녹화: 헤드리스 크롬으로 docs/index.html을 실제로 조작하며 낱장을 찍고 GIF로 잇는다.
 
 사용: python scripts/record_demo.py [--out docs/media/demo.gif] [--keep-frames 폴더]
-차례: 실행 환경 켜기 → 도구 입력 바꿔 실행 → 틀린 입력 오류 → 검사기에서 한 칸 고쳐 걸림·통과
-→ 파이프라인 실행 → 평가 절 표와 표본 보기 → 상품 정보 검수로 바꿔 파이프라인 한 번.
+차례: 첫 화면(저장된 결과 → 실행 준비) → 문구 글자를 고쳐 걸림 → 바꿔 보기·되돌리기 → 질문 인자 바꾸기
+→ 장부 칸 고쳐 어긋남 찾기 → 파이프라인 검사 넣음·없음 → 평가 경계값 → 상품 정보 검수로 바꿔 문구 검사.
 낱장은 페이지 영역만 찍는다(주소 표시줄 없음). ffmpeg와 인터넷(고정한 Pyodide 주소)이 필요하다.
 """
 
@@ -12,7 +12,6 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -21,12 +20,10 @@ from check_demo_page import HELPERS, PAGE_PATH, wait_attribute, Checker  # noqa:
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUT = REPO_ROOT / "docs" / "media" / "demo.gif"
-WIDTH, HEIGHT = 960, 600
-TOP_GAP = 56  # 위에 붙는 분야 막대 높이만큼 띄운다
+WIDTH, HEIGHT = 1100, 700
 GIF_FPS = 10
 GIF_COLORS = 128
 BOOT_TIMEOUT = 240
-BOOT_FRAMES = 5
 
 
 class Recorder:
@@ -44,99 +41,83 @@ class Recorder:
     def js(self, expression):
         return self.c.js(expression)
 
-    def scroll_to(self, selector, gap=TOP_GAP):
-        self.js(f"window.scrollTo(0, document.querySelector({selector!r}).getBoundingClientRect().top"
-                f" + window.scrollY - {gap}); true")
-        time.sleep(0.15)
-
-    def act(self, steps, box):
-        return self.c.act(steps, box)
-
-    def type_into(self, selector, text, per_frame=0.12):
-        """글자를 몇 자씩 넣으며 낱장을 찍는다(사람이 치는 모습)."""
-        for end in range(1, len(text) + 1):
-            self.js(f"window.__check.set({selector!r}, {text[:end]!r}); true")
-            self.shot(per_frame)
-
-    def focus_click(self, selector, seconds=0.4):
-        self.js(f"document.querySelector({selector!r}).focus(); true")
+    def act(self, steps, box, seconds):
+        self.c.act(steps, box)
         self.shot(seconds)
 
+    def tab(self, name, seconds=0.6):
+        self.js(f"window.scrollTo(0, 0); Demo.selectTab({name!r}, true); true")
+        self.shot(seconds)
 
-def record_boot(r):
-    r.shot(2.0)
-    r.scroll_to("#runtime", gap=16)
-    r.focus_click("#runtime-start")
-    r.js("window.__check.click('#runtime-start'); true")
-    # 받는 동안은 낱장을 BOOT_FRAMES장까지만 찍는다(망 속도와 녹화 길이를 떼어 놓는다)
-    for _ in range(BOOT_FRAMES):
-        if r.js("document.documentElement.getAttribute('data-runtime')") != "loading":
-            break
-        r.shot(0.3)
-        time.sleep(0.25)
-    wait_attribute(r.c, "data-runtime", ("ready",), BOOT_TIMEOUT)
-    r.shot(1.5)
-
-
-def record_tool(r):
-    r.scroll_to("#tool-lab")
-    r.js("window.__check.set('#tool-select', 'robot_history'); true")
-    r.shot(0.6)
-    r.js("window.__check.set('#tool-param-equipment_id', ''); true")
-    r.type_into("#tool-param-equipment_id", "R-007")
-    r.focus_click("#tool-run")
-    r.act([("click", "#tool-run")], "#tool-result")
-    r.scroll_to("#tool-result", gap=TOP_GAP + 120)
-    r.shot(2.2)
-    r.scroll_to("#tool-wrong-examples", gap=TOP_GAP + 40)
-    r.act([("click", '#tool-wrong-examples [data-example="wrong-1"]')], "#tool-result")
-    r.shot(2.2)
+    def type_into(self, selector, text, box, per_frame=0.1, start=0):
+        """text[:start] 뒤로 글자를 한 자씩 넣으며 낱장을 찍고(사람이 치는 모습), 결과 칸의 새 실행을 기다린다."""
+        before = self.js(f"window.__check.run({box!r})") if box else None
+        for end in range(start, len(text) + 1):
+            self.js(f"(function () {{ var n = document.querySelector({selector!r}); n.value = {text[:end]!r};"
+                    "n.dispatchEvent(new Event('input', { bubbles: true })); return true; })()")
+            self.shot(per_frame)
+        if box:
+            self.js(f"window.__check.waitAfter({box!r}, {before!r})")
 
 
 def record_close(r):
-    r.scroll_to("#close-lab")
-    # 초안 불러오기는 원본 JSON 칸을 만들지 않으므로 상태만 기다린다
-    r.js("window.__check.set('#close-draft', 'T-0024'); window.__check.wait('#close-result')")
+    r.shot(1.6)  # 저장된 결과로 그린 첫 화면
+    wait_attribute(r.c, "data-runtime", ("ready",), BOOT_TIMEOUT)
+    r.js("window.__check.waitAfter('#close-result', '__none__')")
+    r.shot(1.2)
+    text = r.js("document.getElementById('close-text').value")
+    cut = text.rindex("-") + 1  # 정비 날짜의 날 두 자리를 지우고 다른 날을 친다
+    for end in (len(text) - 1, cut):  # 날 두 자리를 한 자씩 지운다
+        r.js(f"window.__check.set('#close-text', {text[:end]!r}); true")
+        r.shot(0.25)
+    r.type_into("#close-text", text[:cut] + "28", "#close-result", per_frame=0.3, start=cut + 1)
+    r.shot(2.4)
+    r.act([("click", '#close-mutations [data-mutation="undo"]')], "#close-result", 1.0)
+    r.act([("click", '#close-mutations [data-mutation="part"]')], "#close-result", 2.0)
+    r.act([("click", '#close-mutations [data-mutation="undo"]')], "#close-result", 1.0)
+
+
+def record_ask(r):
+    r.tab("ask", 1.2)
+    r.act([("click", '#ask-pills [data-question="q4"]')], "#ask-result", 1.4)
+    r.type_into("#ask-param-window_days", "30", None, per_frame=0.25)
+    r.act([("click", "#ask-run")], "#ask-result", 2.4)
+
+
+def record_ledger(r):
+    r.tab("ledger", 1.4)
+    r.js("window.__check.set('#ledger-row', '12'); true")
     r.shot(0.8)
-    r.act([("click", "#close-run")], "#close-result")
-    r.scroll_to("#close-fields", gap=TOP_GAP + 10)
-    r.shot(2.0)
-    # 칸별 결과 표 다섯째 줄(정비 날짜)의 "원자료로 만든 값"을 읽어 그 칸만 고친다
-    right = r.js("document.querySelectorAll('#close-result tbody tr')[4].children[3].textContent")
-    r.js("window.__check.set('#close-field-4', ''); true")
-    r.type_into("#close-field-4", right, per_frame=0.08)
-    r.act([("click", "#close-run")], "#close-result")
-    r.shot(2.2)
+    r.type_into("#ledger-field-equipment_id", "R-001", None, per_frame=0.2)
+    r.act([("click", "#ledger-save")], "#ledger-result", 2.6)
+    r.act([("click", "#ledger-immutable")], "#ledger-result", 2.0)
+    r.act([("click", "#ledger-reset")], "#ledger-result", 0.6)
 
 
 def record_pipeline(r):
-    r.scroll_to("#pipeline-run", gap=TOP_GAP + 40)
-    r.focus_click("#pipeline-run")
-    r.act([("click", "#pipeline-run")], "#pipeline-live")
-    r.scroll_to("#pipeline-live", gap=TOP_GAP + 10)
-    r.shot(2.5)
+    r.tab("pipeline", 1.0)
+    r.act([("click", "#pipeline-checked")], "#pipeline-result", 2.0)
+    r.act([("click", "#pipeline-unchecked")], "#pipeline-result", 1.4)
+    r.js("window.__check.click('#pipeline-result [data-case=\"T-0024\"]'); true")
+    r.shot(2.4)
 
 
 def record_eval(r):
-    r.scroll_to("#evaluation")
-    r.shot(2.5)
-    r.scroll_to("#eval-judges", gap=TOP_GAP + 40)
-    r.shot(2.2)
-    r.scroll_to("#eval-kind", gap=TOP_GAP + 40)
-    r.focus_click("#eval-kind", seconds=0.6)
-    r.js("window.__check.set('#eval-kind', 'recurrence_missed_paraphrase'); true")
-    r.shot(3.0)
+    r.tab("eval", 1.4)
+    for value in ("0.4", "0.3", "0.2", "0.7", "0.8"):
+        r.js(f"(function () {{ var n = document.getElementById('sweep-threshold'); n.value = {value!r};"
+             "n.dispatchEvent(new Event('input')); return true; })()")
+        r.shot(0.7)
+    r.shot(1.2)
 
 
 def record_listing(r):
-    r.scroll_to("#domain")
-    r.shot(0.6)
+    r.tab("close", 0.4)
+    before = r.js("window.__check.run('#close-result')")
     r.js("window.__check.click('#domain-listing'); true")
-    r.shot(1.4)
-    r.scroll_to("#pipeline-run", gap=TOP_GAP + 40)
-    r.act([("click", "#pipeline-run")], "#pipeline-live")
-    r.scroll_to("#pipeline-live", gap=TOP_GAP + 10)
-    r.shot(3.0)
+    r.js(f"window.__check.waitAfter('#close-result', {before!r})")
+    r.shot(1.6)
+    r.act([("click", '#close-mutations [data-mutation="document"]')], "#close-result", 2.4)
 
 
 def make_gif(frames, out, work):
@@ -174,7 +155,7 @@ def main(argv=None):
         r = Recorder(chrome, session, work)
         wait_attribute(r.c, "data-ready", ("yes",), 30)
         r.js(HELPERS)
-        for step in (record_boot, record_tool, record_close, record_pipeline, record_eval, record_listing):
+        for step in (record_close, record_ask, record_ledger, record_pipeline, record_eval, record_listing):
             step(r)
         errors = chrome.errors(session)
     finally:

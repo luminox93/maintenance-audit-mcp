@@ -48,7 +48,7 @@
 | MCP | 도구 12개가 읽기 전용, 결과가 SQL 질의 결과와 같다 | `python scripts/demo_client.py` |
 | 파이프라인 | 틀린 문구 5건을 모두 잡고, 사후 검사 틀린 실행 0건 | `python -m maintenance_audit.pipeline.run` |
 | 상품 정보 검수 파이프라인 | 틀린 판정 6건을 모두 잡고, 사후 검사 틀린 실행 0건 | `python -m maintenance_audit.listing.pipeline.run` |
-| 데모 페이지 | 두 분야 실험대 결과가 고정 파일과 같다 | `python scripts/check_demo_page.py` |
+| 데모 페이지 | 두 분야 여섯 탭에서 값을 바꾼 결과가 직접 실행·고정 파일과 같다 | `python scripts/check_demo_page.py` |
 | 문서 수치 | 글 속 수가 실행 결과와 같다 | 위 명령 출력과 분야별 `demo_results.json` 대조 |
 
 ## 지시문 견본
