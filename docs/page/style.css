@@ -52,6 +52,14 @@ pre code { background: none; padding: 0; }
 .call-label { font-size: 13px; color: var(--ink-soft); margin: 0 0 0.2rem; }
 .count { font-size: 14px; margin: 0.8rem 0 0.3rem; }
 .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0.4rem 0 1rem; }
+.scroll {
+  /* 오른쪽에 더 볼 칸이 있을 때만 끝에 흐림 그림자가 보인다(배경 local·scroll 겹침, 스크립트 없음). */
+  --shade: rgba(0, 0, 0, 0.18);
+  background:
+    linear-gradient(to left, var(--paper) 30%, transparent) right / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 100% 50%, var(--shade), transparent) right / 0.9rem 100% no-repeat scroll;
+}
+@media (prefers-color-scheme: dark) { .scroll { --shade: rgba(0, 0, 0, 0.6); } }
 table { border-collapse: collapse; font-size: 14px; min-width: 100%; }
 th, td { text-align: left; padding: 0.4rem 0.7rem 0.4rem 0; border-bottom: 1px solid var(--line); white-space: nowrap; vertical-align: top; }
 th { font-weight: 600; font-size: 13px; color: var(--ink-soft); }
