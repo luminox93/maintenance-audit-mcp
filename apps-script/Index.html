@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정비 기록</title>
+<style>
+  body { font-family: sans-serif; margin: 0; padding: 16px; max-width: 480px; }
+  label { display: block; margin-top: 14px; font-weight: bold; }
+  input, textarea { width: 100%; box-sizing: border-box; font-size: 16px; padding: 10px; margin-top: 4px; }
+  button { margin-top: 20px; width: 100%; font-size: 18px; padding: 12px; }
+  .error { color: #b00020; font-size: 14px; }
+  #status { margin-top: 12px; }
+</style>
+</head>
+<body>
+<h1>정비 기록</h1>
+<form id="form" novalidate>
+  <label for="equipmentId">장비 번호 (R-123)</label>
+  <input id="equipmentId" name="equipmentId" inputmode="text" autocomplete="off">
+  <div class="error" data-error="equipmentId"></div>
+  <label for="symptom">증상</label>
+  <textarea id="symptom" name="symptom" rows="3"></textarea>
+  <div class="error" data-error="symptom"></div>
+  <label for="action">조치</label>
+  <textarea id="action" name="action" rows="3"></textarea>
+  <div class="error" data-error="action"></div>
+  <label for="partId">부품 번호 (P-123, 없으면 비움)</label>
+  <input id="partId" name="partId" autocomplete="off">
+  <div class="error" data-error="partId"></div>
+  <button type="submit" id="submit">기록하기</button>
+  <div id="status" role="status"></div>
+</form>
+<script>
+  var form = document.getElementById('form');
+  var statusBox = document.getElementById('status');
+  var button = document.getElementById('submit');
+
+  function showErrors(errors) {
+    document.querySelectorAll('[data-error]').forEach(function (node) { node.textContent = ''; });
+    errors.forEach(function (item) {
+      var node = document.querySelector('[data-error="' + item.field + '"]');
+      if (node) { node.textContent = item.message; }
+    });
+  }
+
+  function readInput() {
+    var data = {};
+    ['equipmentId', 'symptom', 'action', 'partId'].forEach(function (name) {
+      data[name] = form.elements[name].value;
+    });
+    return data;
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    showErrors([]);
+    statusBox.textContent = '보내는 중';
+    button.disabled = true;
+    google.script.run
+      .withSuccessHandler(function (result) {
+        button.disabled = false;
+        if (result.ok) {
+          statusBox.textContent = '기록했다.';
+          form.reset();
+        } else {
+          statusBox.textContent = '입력을 확인해야 한다.';
+          showErrors(result.errors);
+        }
+      })
+      .withFailureHandler(function () {
+        button.disabled = false;
+        statusBox.textContent = '보내지 못했다. 다시 시도해야 한다.';
+      })
+      .submitRecord(readInput());
+  });
+</script>
+</body>
+</html>
