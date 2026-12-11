@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "maintenance-audit": {
+      "command": "/path/to/maintenance-audit-mcp/.venv/bin/python",
+      "args": ["-m", "maintenance_audit.server"],
+      "cwd": "/path/to/maintenance-audit-mcp",
+      "env": {
+        "MAINTENANCE_AUDIT_DB": "/path/to/maintenance-audit-mcp/data/maintenance.db"
+      }
+    }
+  }
+}

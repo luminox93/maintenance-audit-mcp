@@ -39,3 +39,10 @@ def format_close_text(equipment_id, symptom, action, part_id, performed_date):
     """닫는 문구 꼴: 장비 | 증상 | 조치 | 부품 또는 없음 | 정비 날짜."""
     fields = (equipment_id, symptom, action, part_id or NO_PART_LABEL, performed_date)
     return CLOSE_TEXT_SEPARATOR.join(fields)
+
+# MCP 서버(만들기 약속 6절)
+SERVER_NAME = "maintenance-audit"
+RECURRENCE_WINDOW_MIN_DAYS = 1
+RECURRENCE_WINDOW_MAX_DAYS = 60
+DATE_RE = r"^\d{4}-\d{2}-\d{2}$"
+INVALID_INPUT_ERROR = "invalid_input"
