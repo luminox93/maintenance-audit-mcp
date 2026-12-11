@@ -1,0 +1,8387 @@
+{
+ "judge": "strict",
+ "type": "rule",
+ "split": "eval",
+ "cases": {
+  "E-0002": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0004": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0006": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0010": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0011": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0012": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0013": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0014": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0015": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0016": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-0017": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0019": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0020": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0021": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0022": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0023": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0024": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0025": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0026": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0027": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0028": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0030": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0031": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0033": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0034": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action"
+   ]
+  },
+  "E-0035": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0036": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0038": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0039": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0040": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0041": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0042": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0043": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0045": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0046": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0048": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0049": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0051": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0052": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0053": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_part"
+   ]
+  },
+  "E-0054": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0057": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0059": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0060": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0061": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0062": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0063": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0064": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0065": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0066": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0067": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-0068": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0069": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0071": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0074": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0075": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action"
+   ]
+  },
+  "E-0076": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0077": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0078": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0079": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action"
+   ]
+  },
+  "E-0080": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-0081": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-0083": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0084": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0085": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0086": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0088": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0090": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0091": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0092": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0095": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0096": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0097": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0099": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0100": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0101": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0102": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0104": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0109": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0111": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-0112": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0113": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0114": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0115": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0116": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0117": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0118": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0119": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0120": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0122": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0123": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0124": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0128": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0129": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-0130": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0132": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0135": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0136": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-0137": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0138": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0139": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0141": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action",
+    "wrong_part"
+   ]
+  },
+  "E-0142": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0143": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0145": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0146": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0147": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0149": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0151": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0152": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0153": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0155": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0156": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-0157": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-0158": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0159": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0160": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0161": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0162": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0163": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0164": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0165": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_action",
+    "wrong_part"
+   ]
+  },
+  "E-0168": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0169": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-0170": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0171": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0174": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0176": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0177": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0178": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0180": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0184": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0185": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_date"
+   ]
+  },
+  "E-0189": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0191": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0192": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0194": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0196": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0198": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-0199": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0202": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0203": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0204": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0206": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0210": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0211": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0212": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0213": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0214": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0215": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0217": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0218": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0219": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0220": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0223": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0225": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-0228": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0229": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0230": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0233": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0234": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0235": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0236": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0237": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0240": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0241": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0244": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0246": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-0247": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0248": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0249": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0251": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0252": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0253": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0254": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0257": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0259": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0262": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0263": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0264": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0265": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0266": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0267": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0269": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0271": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0273": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0274": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0275": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0276": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0277": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-0279": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0280": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0282": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0284": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0285": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0287": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0288": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0289": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0290": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0293": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0294": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0295": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-0296": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_part"
+   ]
+  },
+  "E-0297": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0299": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-0300": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0301": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0304": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0306": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0307": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0308": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0309": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0310": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-0312": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-0313": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0314": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0316": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0319": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action"
+   ]
+  },
+  "E-0321": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0323": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0324": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0325": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0326": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0329": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0331": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0333": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0334": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0336": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0338": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0340": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0343": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-0344": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-0345": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-0348": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0349": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_part"
+   ]
+  },
+  "E-0351": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0352": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0353": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0355": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0357": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0358": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0359": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0360": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0361": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0362": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0363": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0366": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0368": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0369": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0370": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0374": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0376": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0377": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0380": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0381": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0382": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-0384": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0385": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0386": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0389": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0390": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0391": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0392": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0393": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0394": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0396": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0397": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0398": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0399": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0400": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0401": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0402": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0403": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0405": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0406": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0407": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0408": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0412": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-0413": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0414": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0415": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0416": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0417": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0418": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0420": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0421": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-0422": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-0423": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-0424": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0425": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0428": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0429": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0430": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-0431": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action"
+   ]
+  },
+  "E-0432": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0433": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0437": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0438": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-0441": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-0442": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0443": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0444": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0445": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0447": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action"
+   ]
+  },
+  "E-0448": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0449": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0451": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-0456": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0460": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0461": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-0463": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0465": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0467": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0470": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0471": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-0472": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0473": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0474": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-0475": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0477": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0480": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0482": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-0483": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0484": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0485": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0486": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0487": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-0488": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0489": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action",
+    "wrong_part"
+   ]
+  },
+  "E-0491": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0493": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0494": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0496": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0497": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0499": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0500": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0501": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0502": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0503": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0504": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0505": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0507": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0508": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0509": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-0510": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0514": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0516": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0518": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0520": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0521": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0524": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0525": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0527": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0528": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action"
+   ]
+  },
+  "E-0529": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0530": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0531": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0534": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0536": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0540": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-0542": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0543": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0544": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0545": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0546": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0548": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0549": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0550": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0552": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0553": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0554": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0555": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0556": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-0557": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0558": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-0560": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-0561": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0563": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action",
+    "wrong_part"
+   ]
+  },
+  "E-0564": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0565": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0566": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-0567": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0569": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0571": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-0573": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0574": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0576": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0577": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom"
+   ]
+  },
+  "E-0578": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0579": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0580": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0581": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0584": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-0588": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-0589": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0590": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0591": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0593": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0596": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0597": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0598": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0599": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-0605": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0609": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0611": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-0612": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0613": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0614": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0616": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0617": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-0618": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0619": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0620": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0622": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0623": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0624": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0625": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0627": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0628": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0631": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0633": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0634": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0635": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_part"
+   ]
+  },
+  "E-0637": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0638": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0639": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0642": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0643": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0644": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0645": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0646": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0648": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0651": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0654": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0657": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0658": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0659": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0660": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-0663": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-0664": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0665": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0667": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0669": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0670": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0671": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-0672": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0673": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0674": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0676": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0677": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0678": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0681": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0682": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0683": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0684": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0685": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0686": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0687": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0688": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-0689": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0690": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0691": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0693": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0694": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0695": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0696": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action"
+   ]
+  },
+  "E-0699": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0701": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0702": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0703": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0704": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0705": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0706": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0707": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0708": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action"
+   ]
+  },
+  "E-0711": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0712": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0713": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0714": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0716": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-0718": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0719": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0721": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0723": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0724": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0726": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0727": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-0728": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0730": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0731": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0732": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-0733": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0735": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0736": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-0737": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0740": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_part"
+   ]
+  },
+  "E-0741": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0742": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0743": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0747": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0748": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0749": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0752": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-0753": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0755": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0756": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0757": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0759": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0760": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0761": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0763": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0764": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0766": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0767": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0769": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0770": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0771": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-0772": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part"
+   ]
+  },
+  "E-0774": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0775": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-0776": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0777": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0780": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0781": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0785": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0786": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0788": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0789": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0790": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0792": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0793": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_date"
+   ]
+  },
+  "E-0794": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0795": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0796": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0797": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0798": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0799": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-0800": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0801": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action"
+   ]
+  },
+  "E-0802": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0804": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0805": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0806": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0807": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0810": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0811": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0813": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0815": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0816": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0817": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-0818": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0821": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0822": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0823": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0825": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0827": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0830": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0831": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0832": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0833": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0835": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0837": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0839": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0841": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0842": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0843": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0844": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0847": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0848": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0849": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0851": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0852": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0853": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0854": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0855": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0856": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0857": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0859": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0863": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0864": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0865": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0866": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-0868": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0869": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_part"
+   ]
+  },
+  "E-0870": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0872": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0873": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0874": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0875": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0877": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0878": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0879": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0881": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0882": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0883": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0886": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0887": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0889": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0892": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0893": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0894": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0895": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0896": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0897": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0898": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0899": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action"
+   ]
+  },
+  "E-0900": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-0901": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0902": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0903": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0904": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0906": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0907": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-0908": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0909": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0910": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-0911": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0912": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0914": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action"
+   ]
+  },
+  "E-0915": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0916": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0917": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0918": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-0919": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0921": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0922": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0923": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0924": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0925": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0927": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0928": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0929": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-0930": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0931": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0932": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0933": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0934": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-0936": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0938": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0939": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0940": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0942": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0944": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0946": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0947": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0948": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0949": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0950": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0951": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0953": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0955": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0956": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0957": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0958": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-0959": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0960": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0961": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0963": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0964": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0965": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-0966": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0967": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0972": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0973": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-0974": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0975": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0976": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0978": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-0979": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0980": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0981": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0983": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-0984": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0986": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0987": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0989": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0990": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0991": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-0992": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0993": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0994": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0995": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0996": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-0997": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-0998": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1001": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-1002": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1004": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1005": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1006": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1010": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1012": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1014": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1015": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1016": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action"
+   ]
+  },
+  "E-1017": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1019": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1020": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-1021": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1022": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1024": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1025": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1026": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1027": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1028": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1029": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1030": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1033": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1034": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1037": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1038": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1039": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1040": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1041": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-1043": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1045": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1046": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1047": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1048": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1049": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1050": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1051": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1052": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1053": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1055": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1056": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1057": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1058": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1059": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1060": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1061": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1062": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1063": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1064": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1065": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1066": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1070": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1071": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1073": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action",
+    "wrong_part"
+   ]
+  },
+  "E-1074": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1075": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-1076": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1077": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1079": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-1080": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1082": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1085": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-1086": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1087": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1089": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1090": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1092": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1094": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1095": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-1097": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1098": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1100": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1101": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1103": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1104": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-1106": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1108": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1109": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action",
+    "wrong_part"
+   ]
+  },
+  "E-1111": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1112": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1113": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1114": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1117": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-1118": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-1120": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1121": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1122": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1125": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-1128": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1129": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1130": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1132": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1133": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1135": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-1136": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1138": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1139": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1140": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-1142": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1143": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1144": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1145": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1146": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1148": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1149": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1150": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1151": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1152": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1153": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1154": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1155": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1156": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1157": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1159": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1161": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1162": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1163": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1164": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-1165": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1166": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1168": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1169": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-1170": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1171": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1172": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1174": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-1175": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1176": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1177": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1178": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1180": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1181": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1182": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1183": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1184": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1185": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1186": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1187": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1188": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1189": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1190": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1191": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1192": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1194": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1197": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-1198": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_date"
+   ]
+  },
+  "E-1200": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1201": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1202": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1203": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1204": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1206": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1207": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1208": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-1209": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1210": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1212": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1213": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-1214": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1215": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1216": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1217": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1219": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1220": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1221": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1222": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1223": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1224": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1227": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1228": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1229": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1230": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action",
+    "wrong_part"
+   ]
+  },
+  "E-1231": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_date"
+   ]
+  },
+  "E-1232": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1233": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1234": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1235": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1238": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1240": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-1241": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1242": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1244": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-1246": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1247": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1250": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1251": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1252": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1254": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action",
+    "wrong_part"
+   ]
+  },
+  "E-1257": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1258": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1259": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-1260": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1261": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1262": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1263": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1265": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-1266": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1267": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1268": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1269": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1270": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1271": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-1272": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1274": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1275": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1276": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1277": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1280": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1281": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1282": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1283": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1284": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1286": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1287": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_part"
+   ]
+  },
+  "E-1288": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1289": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action"
+   ]
+  },
+  "E-1290": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1291": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1293": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1294": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1299": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1303": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1305": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1306": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1307": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1308": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_date"
+   ]
+  },
+  "E-1309": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1311": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1313": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1314": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1315": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-1316": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1317": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1318": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1320": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1321": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1322": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1323": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-1326": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-1327": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1328": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1329": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1330": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-1332": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1334": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1335": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1336": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1337": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1338": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1339": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1340": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1341": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1342": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1344": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1345": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1347": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1348": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1349": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-1350": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1351": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1353": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-1354": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1355": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1357": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1359": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1360": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1361": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1362": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1363": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1364": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-1365": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1366": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1368": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1370": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1371": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-1373": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1375": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1376": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1377": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1378": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1379": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1380": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-1381": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1382": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1384": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1385": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1386": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1388": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1390": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action",
+    "wrong_date"
+   ]
+  },
+  "E-1391": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-1392": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1395": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1396": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1398": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1399": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1400": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1401": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1403": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1404": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1405": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1406": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1407": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1408": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1409": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1410": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_action"
+   ]
+  },
+  "E-1412": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1415": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1416": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1417": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1419": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1420": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1421": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-1425": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1426": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1430": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1432": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1433": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1435": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1436": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1437": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1438": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action",
+    "wrong_part"
+   ]
+  },
+  "E-1439": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1440": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1441": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1443": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1444": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1445": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1447": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action"
+   ]
+  },
+  "E-1448": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-1449": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1451": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1455": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1456": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1457": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1459": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1460": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1461": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1462": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action"
+   ]
+  },
+  "E-1463": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-1464": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1467": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1468": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1469": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1470": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1471": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-1472": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1473": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1474": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1475": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1478": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1479": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1480": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1481": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1482": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1483": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1484": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1485": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1486": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1488": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1492": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1493": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-1494": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1495": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1496": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1497": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1498": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1499": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_part"
+   ]
+  },
+  "E-1500": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_part"
+   ]
+  },
+  "E-1501": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1502": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1503": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1504": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-1505": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1506": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1508": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_date"
+   ]
+  },
+  "E-1509": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_date"
+   ]
+  },
+  "E-1510": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1511": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1512": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1513": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1514": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part"
+   ]
+  },
+  "E-1515": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1517": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1518": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1519": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1521": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1522": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1523": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1525": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1526": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1527": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1528": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1529": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-1531": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1532": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1534": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1535": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1537": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-1538": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-1539": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1541": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1542": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1543": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1545": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1546": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action"
+   ]
+  },
+  "E-1547": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1548": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1549": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1550": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1551": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1552": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1553": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1554": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1555": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1557": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1558": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1559": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1560": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1561": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1562": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1564": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1565": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1566": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1568": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1570": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1571": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1572": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1573": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-1574": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action",
+    "wrong_part"
+   ]
+  },
+  "E-1575": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1576": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1577": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1578": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-1579": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1582": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1585": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1587": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1588": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-1590": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1592": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1593": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1595": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1597": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1598": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action",
+    "wrong_date"
+   ]
+  },
+  "E-1600": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1602": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1603": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1604": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-1606": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action",
+    "wrong_part"
+   ]
+  },
+  "E-1607": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1609": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1610": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1611": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1612": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-1616": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1617": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_part"
+   ]
+  },
+  "E-1618": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1619": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1620": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1621": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1623": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1624": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1625": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1626": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1627": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1629": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1632": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1634": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1635": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-1638": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1639": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1640": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1641": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-1642": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1643": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1644": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1646": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1647": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1648": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-1649": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1651": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1653": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1655": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action",
+    "wrong_part"
+   ]
+  },
+  "E-1656": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-1658": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1659": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1661": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1663": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1668": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1669": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1671": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1674": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-1677": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1679": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1680": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_date"
+   ]
+  },
+  "E-1681": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1683": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1684": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_date"
+   ]
+  },
+  "E-1685": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action"
+   ]
+  },
+  "E-1686": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1688": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1689": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1690": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1691": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1692": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1694": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-1696": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-1697": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1698": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1700": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1701": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1702": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1703": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1704": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1705": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1706": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-1707": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1708": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-1709": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-1712": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1713": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1714": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1717": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1718": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-1719": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1720": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1721": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1722": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action"
+   ]
+  },
+  "E-1723": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1725": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1726": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1727": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-1728": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1729": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-1731": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action",
+    "wrong_part"
+   ]
+  },
+  "E-1732": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1733": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1734": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1735": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1736": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-1738": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1739": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1740": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1741": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1743": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1744": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1745": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1746": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1748": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1749": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-1750": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1751": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1753": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1754": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1755": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1756": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1757": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1761": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1762": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1764": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-1765": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1766": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1767": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1769": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1771": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1772": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1774": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1775": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1776": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1778": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1780": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1781": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1782": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1783": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-1786": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1788": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1789": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1793": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1795": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1798": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1799": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1800": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1802": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1803": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-1805": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1808": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action"
+   ]
+  },
+  "E-1809": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1811": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1812": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1813": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1814": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1815": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-1817": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-1821": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1822": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1823": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1824": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1825": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1826": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1827": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1830": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1831": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1832": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1833": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1835": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1837": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1839": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1840": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1844": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1845": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1847": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1849": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1851": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-1855": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-1857": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1858": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-1860": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1861": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1863": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1866": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1867": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1868": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1869": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-1871": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1872": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1878": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1879": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1884": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1885": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1886": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1889": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1890": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1891": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1892": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1893": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-1894": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1895": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1896": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-1897": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1898": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1899": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1900": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1903": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1904": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1905": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1906": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1907": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1909": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1910": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1912": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1913": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1916": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1919": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1921": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1923": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action"
+   ]
+  },
+  "E-1925": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_action"
+   ]
+  },
+  "E-1926": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1927": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1928": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1929": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-1930": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1931": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1933": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1934": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1936": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1937": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1938": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1939": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1940": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1941": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1942": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1943": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1944": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1945": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action"
+   ]
+  },
+  "E-1948": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1949": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1950": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1951": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1952": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1954": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-1956": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1957": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_action",
+    "wrong_date"
+   ]
+  },
+  "E-1959": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1960": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1961": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1964": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-1965": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1966": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1967": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1969": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1970": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1971": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1972": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1974": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1975": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1976": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1977": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1978": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1980": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1981": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-1982": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1983": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1984": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1986": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom",
+    "wrong_action"
+   ]
+  },
+  "E-1987": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1988": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1990": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1991": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_date"
+   ]
+  },
+  "E-1992": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1994": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1995": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1997": {
+   "prediction": "unknown",
+   "reasons": [
+    "malformed_text"
+   ]
+  },
+  "E-1998": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment",
+    "wrong_symptom",
+    "wrong_action",
+    "wrong_part",
+    "wrong_date"
+   ]
+  },
+  "E-1999": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-2000": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  }
+ }
+}

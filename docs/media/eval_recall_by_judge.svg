@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="284" viewBox="0 0 660 284" font-family="sans-serif" font-size="13">
+<title>틀린 문구를 잡은 비율(평가용)</title>
+<rect width="660" height="284" fill="#ffffff"/>
+<text x="12" y="24" fill="#222222" font-size="14" font-weight="bold">틀린 문구를 잡은 비율(평가용)</text>
+<line x1="230" y1="90" x2="600" y2="90" stroke="#dddddd"/>
+<text x="222" y="77" text-anchor="end" fill="#222222">normalized</text>
+<rect x="230" y="62" width="186" height="22" fill="#2f6f9f"/>
+<text x="424" y="78" fill="#222222">62%</text>
+<line x1="230" y1="124" x2="600" y2="124" stroke="#dddddd"/>
+<text x="222" y="111" text-anchor="end" fill="#222222">strict</text>
+<rect x="230" y="96" width="51" height="22" fill="#2f6f9f"/>
+<text x="289" y="112" fill="#222222">17%</text>
+<line x1="230" y1="158" x2="600" y2="158" stroke="#dddddd"/>
+<text x="222" y="145" text-anchor="end" fill="#222222">jev:baseline</text>
+<rect x="230" y="130" width="102" height="22" fill="#2f6f9f"/>
+<text x="340" y="146" fill="#222222">34%</text>
+<line x1="230" y1="192" x2="600" y2="192" stroke="#dddddd"/>
+<text x="222" y="179" text-anchor="end" fill="#222222">jev:two_lines</text>
+<rect x="230" y="164" width="285" height="22" fill="#2f6f9f"/>
+<text x="523" y="180" fill="#222222">95%</text>
+<line x1="230" y1="226" x2="600" y2="226" stroke="#dddddd"/>
+<text x="222" y="213" text-anchor="end" fill="#222222">laya:baseline</text>
+<rect x="230" y="198" width="42" height="22" fill="#2f6f9f"/>
+<text x="280" y="214" fill="#222222">14%</text>
+<line x1="230" y1="260" x2="600" y2="260" stroke="#dddddd"/>
+<text x="222" y="247" text-anchor="end" fill="#222222">laya:two_lines</text>
+<rect x="230" y="232" width="108" height="22" fill="#2f6f9f"/>
+<text x="346" y="248" fill="#222222">36%</text>
+</svg>

@@ -1,0 +1,6771 @@
+{
+ "judge": "normalized",
+ "type": "rule",
+ "split": "eval",
+ "cases": {
+  "E-0002": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0004": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-0006": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0010": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-0011": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0012": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0013": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0014": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0015": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0016": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0017": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-0019": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0020": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0021": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0022": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-0023": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0024": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0025": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-0026": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0027": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0028": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0030": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0031": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0033": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0034": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0035": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "wrong_action",
+    "other_equipment_mentioned"
+   ]
+  },
+  "E-0036": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0038": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0039": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0040": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0041": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0042": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0043": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0045": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0046": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0048": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0049": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0051": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0052": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0053": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0054": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-0057": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-0059": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0060": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0061": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0062": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0063": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0064": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0065": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0066": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0067": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "wrong_action"
+   ]
+  },
+  "E-0068": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0069": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0071": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0074": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-0075": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0076": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0077": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0078": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0079": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0080": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0081": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0083": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "other_equipment_mentioned"
+   ]
+  },
+  "E-0084": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0085": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0086": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0088": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-0090": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0091": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0092": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0095": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0096": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0097": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0099": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0100": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0101": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0102": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0104": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0109": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0111": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0112": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0113": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0114": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0115": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0116": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0117": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0118": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0119": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0120": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0122": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0123": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-0124": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0128": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0129": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0130": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0132": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-0135": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0136": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0137": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0138": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0139": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0141": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "wrong_action"
+   ]
+  },
+  "E-0142": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0143": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0145": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0146": {
+   "prediction": "wrong",
+   "reasons": [
+    "activity_log_needs_part"
+   ]
+  },
+  "E-0147": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0149": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0151": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0152": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0153": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0155": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0156": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0157": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0158": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0159": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0160": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0161": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0162": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0163": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0164": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0165": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "wrong_action"
+   ]
+  },
+  "E-0168": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-0169": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0170": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0171": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-0174": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0176": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0177": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0178": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0180": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0184": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0185": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0189": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0191": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0192": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0194": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "wrong_action"
+   ]
+  },
+  "E-0196": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0198": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0199": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0202": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0203": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0204": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0206": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0210": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0211": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-0212": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0213": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0214": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0215": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-0217": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-0218": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0219": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0220": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0223": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0225": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0228": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-0229": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0230": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0233": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0234": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-0235": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0236": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0237": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0240": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0241": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-0244": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0246": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-0247": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0248": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-0249": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0251": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0252": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0253": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0254": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0257": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0259": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0262": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0263": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0264": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0265": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0266": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "wrong_action",
+    "other_equipment_mentioned"
+   ]
+  },
+  "E-0267": {
+   "prediction": "wrong",
+   "reasons": [
+    "activity_log_needs_part"
+   ]
+  },
+  "E-0269": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0271": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0273": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0274": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0275": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0276": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-0277": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0279": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0280": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0282": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-0284": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0285": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-0287": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0288": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0289": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0290": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0293": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0294": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0295": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-0296": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-0297": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0299": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0300": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0301": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0304": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-0306": {
+   "prediction": "wrong",
+   "reasons": [
+    "activity_log_needs_part"
+   ]
+  },
+  "E-0307": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0308": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0309": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0310": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0312": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0313": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0314": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0316": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0319": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0321": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0323": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-0324": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0325": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0326": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0329": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0331": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0333": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0334": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0336": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0338": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0340": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0343": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0344": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0345": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0348": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0349": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0351": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-0352": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0353": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0355": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0357": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0358": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-0359": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0360": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0361": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0362": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0363": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0366": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0368": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0369": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0370": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0374": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0376": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0377": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0380": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0381": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0382": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0384": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0385": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0386": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0389": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0390": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0391": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0392": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0393": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0394": {
+   "prediction": "wrong",
+   "reasons": [
+    "activity_log_needs_part"
+   ]
+  },
+  "E-0396": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0397": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0398": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0399": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0400": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-0401": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-0402": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0403": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-0405": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0406": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0407": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0408": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0412": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0413": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0414": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-0415": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0416": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0417": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0418": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0420": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0421": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0422": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0423": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-0424": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0425": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-0428": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0429": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0430": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0431": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0432": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0433": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0437": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0438": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-0441": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "wrong_action"
+   ]
+  },
+  "E-0442": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0443": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0444": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-0445": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0447": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0448": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0449": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0451": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-0456": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0460": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0461": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-0463": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0465": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0467": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0470": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0471": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0472": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0473": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0474": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0475": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0477": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0480": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0482": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0483": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0484": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0485": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0486": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-0487": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-0488": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0489": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-0491": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0493": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0494": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0496": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-0497": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0499": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-0500": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-0501": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0502": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0503": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0504": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-0505": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0507": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0508": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-0509": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0510": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-0514": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0516": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0518": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-0520": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0521": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0524": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0525": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0527": {
+   "prediction": "wrong",
+   "reasons": [
+    "activity_log_needs_part"
+   ]
+  },
+  "E-0528": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0529": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0530": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0531": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0534": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "wrong_action"
+   ]
+  },
+  "E-0536": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-0540": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0542": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-0543": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0544": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-0545": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "wrong_action"
+   ]
+  },
+  "E-0546": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-0548": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0549": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0550": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0552": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0553": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0554": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0555": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0556": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-0557": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0558": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0560": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0561": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0563": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "wrong_action"
+   ]
+  },
+  "E-0564": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0565": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0566": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0567": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0569": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0571": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_action"
+   ]
+  },
+  "E-0573": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0574": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-0576": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-0577": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0578": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0579": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-0580": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0581": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0584": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0588": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0589": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0590": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0591": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0593": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0596": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0597": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0598": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0599": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0605": {
+   "prediction": "wrong",
+   "reasons": [
+    "activity_log_needs_part"
+   ]
+  },
+  "E-0609": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-0611": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0612": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-0613": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0614": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-0616": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0617": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0618": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0619": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0620": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0622": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0623": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0624": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0625": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0627": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0628": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0631": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0633": {
+   "prediction": "wrong",
+   "reasons": [
+    "activity_log_needs_part"
+   ]
+  },
+  "E-0634": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0635": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-0637": {
+   "prediction": "wrong",
+   "reasons": [
+    "activity_log_needs_part"
+   ]
+  },
+  "E-0638": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0639": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-0642": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0643": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0644": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0645": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-0646": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0648": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0651": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0654": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-0657": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0658": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "wrong_action",
+    "other_equipment_mentioned"
+   ]
+  },
+  "E-0659": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0660": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0663": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0664": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0665": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0667": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0669": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0670": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0671": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0672": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-0673": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0674": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0676": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0677": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-0678": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0681": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0682": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0683": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0684": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0685": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-0686": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0687": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0688": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0689": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0690": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0691": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0693": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-0694": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0695": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0696": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0699": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0701": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0702": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0703": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0704": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0705": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0706": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0707": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0708": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0711": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0712": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-0713": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0714": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0716": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0718": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0719": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0721": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0723": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-0724": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0726": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0727": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0728": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0730": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0731": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0732": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0733": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0735": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0736": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0737": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0740": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0741": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0742": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-0743": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0747": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0748": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0749": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-0752": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0753": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0755": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0756": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0757": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0759": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-0760": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0761": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0763": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-0764": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-0766": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0767": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0769": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0770": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0771": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0772": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-0774": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0775": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0776": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0777": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0780": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-0781": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0785": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0786": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0788": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0789": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-0790": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0792": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-0793": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0794": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0795": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0796": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0797": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0798": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0799": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0800": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0801": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0802": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0804": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0805": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0806": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0807": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0810": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0811": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-0813": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-0815": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0816": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0817": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0818": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0821": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0822": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0823": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0825": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0827": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0830": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0831": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0832": {
+   "prediction": "wrong",
+   "reasons": [
+    "activity_log_needs_part"
+   ]
+  },
+  "E-0833": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0835": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0837": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-0839": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0841": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "other_equipment_mentioned"
+   ]
+  },
+  "E-0842": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0843": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0844": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0847": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0848": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0849": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0851": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-0852": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0853": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0854": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0855": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0856": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0857": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0859": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0863": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0864": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0865": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "wrong_action"
+   ]
+  },
+  "E-0866": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0868": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0869": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0870": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0872": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0873": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0874": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0875": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0877": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0878": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0879": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0881": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0882": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0883": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0886": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0887": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0889": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0892": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0893": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0894": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0895": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0896": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0897": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0898": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0899": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0900": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0901": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0902": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0903": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0904": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0906": {
+   "prediction": "wrong",
+   "reasons": [
+    "activity_log_needs_part"
+   ]
+  },
+  "E-0907": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0908": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0909": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0910": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0911": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0912": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0914": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0915": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0916": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0917": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0918": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0919": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0921": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-0922": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0923": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0924": {
+   "prediction": "wrong",
+   "reasons": [
+    "activity_log_needs_part"
+   ]
+  },
+  "E-0925": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-0927": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0928": {
+   "prediction": "wrong",
+   "reasons": [
+    "activity_log_needs_part"
+   ]
+  },
+  "E-0929": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0930": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0931": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0932": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-0933": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0934": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-0936": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-0938": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0939": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0940": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0942": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0944": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0946": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-0947": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-0948": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0949": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0950": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0951": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0953": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0955": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0956": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0957": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0958": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-0959": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0960": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0961": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-0963": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0964": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0965": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0966": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-0967": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0972": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0973": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0974": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0975": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0976": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0978": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "wrong_action"
+   ]
+  },
+  "E-0979": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0980": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0981": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0983": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_action"
+   ]
+  },
+  "E-0984": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0986": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0987": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0989": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-0990": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-0991": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-0992": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-0993": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0994": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-0995": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0996": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-0997": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-0998": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1001": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1002": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1004": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1005": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1006": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-1010": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1012": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1014": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1015": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1016": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1017": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1019": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-1020": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1021": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-1022": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1024": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1025": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-1026": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1027": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1028": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1029": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-1030": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1033": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1034": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-1037": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1038": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1039": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1040": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1041": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1043": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1045": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1046": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-1047": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1048": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1049": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1050": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1051": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1052": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "other_equipment_mentioned"
+   ]
+  },
+  "E-1053": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1055": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1056": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1057": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1058": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-1059": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1060": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-1061": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1062": {
+   "prediction": "wrong",
+   "reasons": [
+    "activity_log_needs_part"
+   ]
+  },
+  "E-1063": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1064": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1065": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1066": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1070": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1071": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1073": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "wrong_action"
+   ]
+  },
+  "E-1074": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-1075": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1076": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1077": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1079": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1080": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1082": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-1085": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1086": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-1087": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-1089": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1090": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1092": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1094": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1095": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1097": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1098": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1100": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1101": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1103": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1104": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1106": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1108": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1109": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "wrong_action"
+   ]
+  },
+  "E-1111": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1112": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1113": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "wrong_action"
+   ]
+  },
+  "E-1114": {
+   "prediction": "wrong",
+   "reasons": [
+    "activity_log_needs_part"
+   ]
+  },
+  "E-1117": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1118": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1120": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1121": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1122": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-1125": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1128": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1129": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1130": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-1132": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1133": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1135": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1136": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1138": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1139": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-1140": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-1142": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-1143": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-1144": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1145": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1146": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1148": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1149": {
+   "prediction": "wrong",
+   "reasons": [
+    "activity_log_needs_part"
+   ]
+  },
+  "E-1150": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1151": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1152": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1153": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1154": {
+   "prediction": "wrong",
+   "reasons": [
+    "activity_log_needs_part"
+   ]
+  },
+  "E-1155": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1156": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1157": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1159": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1161": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1162": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1163": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1164": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1165": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1166": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1168": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1169": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1170": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1171": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1172": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-1174": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-1175": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-1176": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1177": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1178": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1180": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1181": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1182": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-1183": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1184": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1185": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1186": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1187": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1188": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1189": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1190": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1191": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1192": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1194": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1197": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1198": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1200": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-1201": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1202": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1203": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1204": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-1206": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1207": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1208": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1209": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1210": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1212": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1213": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-1214": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1215": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1216": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-1217": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1219": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1220": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1221": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1222": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-1223": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1224": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1227": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1228": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1229": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1230": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1231": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1232": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-1233": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "other_equipment_mentioned"
+   ]
+  },
+  "E-1234": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-1235": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1238": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1240": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1241": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1242": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-1244": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1246": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1247": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1250": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1251": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1252": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-1254": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1257": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-1258": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1259": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1260": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1261": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1262": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1263": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1265": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1266": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1267": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1268": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1269": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1270": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1271": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1272": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1274": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-1275": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1276": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1277": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1280": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1281": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-1282": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1283": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1284": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1286": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-1287": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1288": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1289": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1290": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1291": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1293": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1294": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-1299": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1303": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1305": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-1306": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1307": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1308": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1309": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1311": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-1313": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1314": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1315": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1316": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1317": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-1318": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1320": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1321": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-1322": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1323": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1326": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1327": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1328": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1329": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1330": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1332": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1334": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-1335": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1336": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-1337": {
+   "prediction": "wrong",
+   "reasons": [
+    "activity_log_needs_part"
+   ]
+  },
+  "E-1338": {
+   "prediction": "wrong",
+   "reasons": [
+    "activity_log_needs_part"
+   ]
+  },
+  "E-1339": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1340": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1341": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-1342": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1344": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1345": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1347": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1348": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1349": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1350": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1351": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1353": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1354": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1355": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1357": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-1359": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1360": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1361": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-1362": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1363": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1364": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-1365": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1366": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1368": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-1370": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1371": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-1373": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1375": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-1376": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1377": {
+   "prediction": "wrong",
+   "reasons": [
+    "activity_log_needs_part"
+   ]
+  },
+  "E-1378": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1379": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1380": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1381": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1382": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-1384": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1385": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-1386": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1388": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1390": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1391": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1392": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-1395": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1396": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1398": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1399": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-1400": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-1401": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1403": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1404": {
+   "prediction": "wrong",
+   "reasons": [
+    "activity_log_needs_part"
+   ]
+  },
+  "E-1405": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1406": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1407": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1408": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1409": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1410": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-1412": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1415": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-1416": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1417": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-1419": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1420": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1421": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1425": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1426": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-1430": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1432": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1433": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1435": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1436": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1437": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "other_equipment_mentioned"
+   ]
+  },
+  "E-1438": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "wrong_action"
+   ]
+  },
+  "E-1439": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1440": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1441": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1443": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1444": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1445": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-1447": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1448": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1449": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-1451": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1455": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "wrong_action",
+    "other_equipment_mentioned"
+   ]
+  },
+  "E-1456": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-1457": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-1459": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1460": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1461": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1462": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1463": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1464": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1467": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1468": {
+   "prediction": "wrong",
+   "reasons": [
+    "activity_log_needs_part"
+   ]
+  },
+  "E-1469": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1470": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-1471": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1472": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-1473": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1474": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1475": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1478": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1479": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1480": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1481": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1482": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1483": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1484": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1485": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1486": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1488": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1492": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1493": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1494": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-1495": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-1496": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1497": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-1498": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1499": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1500": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1501": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-1502": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1503": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-1504": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_action"
+   ]
+  },
+  "E-1505": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1506": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1508": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1509": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1510": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1511": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-1512": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1513": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1514": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1515": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-1517": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1518": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1519": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1521": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1522": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-1523": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1525": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1526": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-1527": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1528": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1529": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1531": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1532": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1534": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1535": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-1537": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-1538": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1539": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1541": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1542": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1543": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1545": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1546": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1547": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-1548": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1549": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1550": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1551": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1552": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1553": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1554": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1555": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1557": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-1558": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-1559": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1560": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1561": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1562": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1564": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-1565": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-1566": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1568": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1570": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1571": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-1572": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "wrong_action"
+   ]
+  },
+  "E-1573": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1574": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1575": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1576": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1577": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1578": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1579": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1582": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-1585": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1587": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1588": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1590": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1592": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1593": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1595": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1597": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-1598": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1600": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1602": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1603": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1604": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-1606": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "wrong_action"
+   ]
+  },
+  "E-1607": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-1609": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1610": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1611": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1612": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1616": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1617": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1618": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1619": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1620": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1621": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1623": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1624": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-1625": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1626": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1627": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1629": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1632": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1634": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1635": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1638": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1639": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1640": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1641": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1642": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1643": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1644": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1646": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1647": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1648": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1649": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1651": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1653": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1655": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "wrong_action"
+   ]
+  },
+  "E-1656": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1658": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1659": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1661": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1663": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1668": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1669": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-1671": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-1674": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1677": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1679": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1680": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1681": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1683": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "other_equipment_mentioned"
+   ]
+  },
+  "E-1684": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1685": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1686": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1688": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1689": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1690": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1691": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1692": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1694": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-1696": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1697": {
+   "prediction": "wrong",
+   "reasons": [
+    "activity_log_needs_part"
+   ]
+  },
+  "E-1698": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1700": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1701": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1702": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1703": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1704": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-1705": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1706": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-1707": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1708": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1709": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1712": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1713": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1714": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1717": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-1718": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1719": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1720": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1721": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1722": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1723": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "wrong_action",
+    "other_equipment_mentioned"
+   ]
+  },
+  "E-1725": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1726": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1727": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1728": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1729": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1731": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "wrong_action"
+   ]
+  },
+  "E-1732": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1733": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-1734": {
+   "prediction": "wrong",
+   "reasons": [
+    "activity_log_needs_part"
+   ]
+  },
+  "E-1735": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1736": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1738": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-1739": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1740": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1741": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1743": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1744": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-1745": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1746": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1748": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1749": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1750": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1751": {
+   "prediction": "wrong",
+   "reasons": [
+    "activity_log_needs_part"
+   ]
+  },
+  "E-1753": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1754": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1755": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-1756": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-1757": {
+   "prediction": "wrong",
+   "reasons": [
+    "activity_log_needs_part"
+   ]
+  },
+  "E-1761": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1762": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1764": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "wrong_action"
+   ]
+  },
+  "E-1765": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1766": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1767": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "other_equipment_mentioned"
+   ]
+  },
+  "E-1769": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-1771": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1772": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1774": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1775": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1776": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1778": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1780": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1781": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1782": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1783": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1786": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1788": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1789": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1793": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1795": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-1798": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1799": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1800": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1802": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1803": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1805": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1808": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1809": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1811": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1812": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-1813": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1814": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1815": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1817": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1821": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1822": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1823": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-1824": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1825": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1826": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1827": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1830": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-1831": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1832": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1833": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1835": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1837": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1839": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1840": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1844": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1845": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1847": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1849": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "wrong_action"
+   ]
+  },
+  "E-1851": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1855": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1857": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1858": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1860": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1861": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1863": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1866": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part",
+    "other_equipment_mentioned"
+   ]
+  },
+  "E-1867": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1868": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1869": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1871": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-1872": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-1878": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1879": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1884": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1885": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1886": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1889": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1890": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-1891": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1892": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1893": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1894": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1895": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1896": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-1897": {
+   "prediction": "wrong",
+   "reasons": [
+    "activity_log_needs_part"
+   ]
+  },
+  "E-1898": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1899": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1900": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1903": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1904": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1905": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1906": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1907": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1909": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1910": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1912": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom",
+    "unknown_action"
+   ]
+  },
+  "E-1913": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1916": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1919": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1921": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-1923": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-1925": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_equipment"
+   ]
+  },
+  "E-1926": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1927": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1928": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1929": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1930": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1931": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-1933": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-1934": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1936": {
+   "prediction": "wrong",
+   "reasons": [
+    "ledger_has_replacement"
+   ]
+  },
+  "E-1937": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1938": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1939": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-1940": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1941": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_part"
+   ]
+  },
+  "E-1942": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1943": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-1944": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1945": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1948": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1949": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1950": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1951": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1952": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1954": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1956": {
+   "prediction": "wrong",
+   "reasons": [
+    "activity_log_needs_part"
+   ]
+  },
+  "E-1957": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1959": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1960": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-1961": {
+   "prediction": "unknown",
+   "reasons": [
+    "unknown_symptom"
+   ]
+  },
+  "E-1964": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1965": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1966": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1967": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1969": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-1970": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1971": {
+   "prediction": "wrong",
+   "reasons": [
+    "recurrence_in_later_ticket"
+   ]
+  },
+  "E-1972": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1974": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1975": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1976": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1977": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1978": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1980": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1981": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1982": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1983": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_symptom"
+   ]
+  },
+  "E-1984": {
+   "prediction": "wrong",
+   "reasons": [
+    "activity_log_needs_part"
+   ]
+  },
+  "E-1986": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1987": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1988": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1990": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-1991": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1992": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1994": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-1995": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1997": {
+   "prediction": "wrong",
+   "reasons": [
+    "cited_recurrence_is_same_event"
+   ]
+  },
+  "E-1998": {
+   "prediction": "correct",
+   "reasons": []
+  },
+  "E-1999": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  },
+  "E-2000": {
+   "prediction": "wrong",
+   "reasons": [
+    "wrong_date"
+   ]
+  }
+ }
+}

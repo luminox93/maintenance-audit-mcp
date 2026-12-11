@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="284" viewBox="0 0 660 284" font-family="sans-serif" font-size="13">
+<title>판단 못 함(unknown) 비율(평가용, 맞음·틀림 건)</title>
+<rect width="660" height="284" fill="#ffffff"/>
+<text x="12" y="24" fill="#222222" font-size="14" font-weight="bold">판단 못 함(unknown) 비율(평가용, 맞음·틀림 건)</text>
+<line x1="230" y1="90" x2="600" y2="90" stroke="#dddddd"/>
+<text x="222" y="77" text-anchor="end" fill="#222222">normalized</text>
+<rect x="230" y="62" width="24" height="22" fill="#2f6f9f"/>
+<text x="262" y="78" fill="#222222">8%</text>
+<line x1="230" y1="124" x2="600" y2="124" stroke="#dddddd"/>
+<text x="222" y="111" text-anchor="end" fill="#222222">strict</text>
+<rect x="230" y="96" width="204" height="22" fill="#2f6f9f"/>
+<text x="442" y="112" fill="#222222">68%</text>
+<line x1="230" y1="158" x2="600" y2="158" stroke="#dddddd"/>
+<text x="222" y="145" text-anchor="end" fill="#222222">jev:baseline</text>
+<rect x="230" y="130" width="0" height="22" fill="#2f6f9f"/>
+<text x="238" y="146" fill="#222222">0%</text>
+<line x1="230" y1="192" x2="600" y2="192" stroke="#dddddd"/>
+<text x="222" y="179" text-anchor="end" fill="#222222">jev:two_lines</text>
+<rect x="230" y="164" width="0" height="22" fill="#2f6f9f"/>
+<text x="238" y="180" fill="#222222">0%</text>
+<line x1="230" y1="226" x2="600" y2="226" stroke="#dddddd"/>
+<text x="222" y="213" text-anchor="end" fill="#222222">laya:baseline</text>
+<rect x="230" y="198" width="0" height="22" fill="#2f6f9f"/>
+<text x="238" y="214" fill="#222222">0%</text>
+<line x1="230" y1="260" x2="600" y2="260" stroke="#dddddd"/>
+<text x="222" y="247" text-anchor="end" fill="#222222">laya:two_lines</text>
+<rect x="230" y="232" width="0" height="22" fill="#2f6f9f"/>
+<text x="238" y="248" fill="#222222">0%</text>
+</svg>
