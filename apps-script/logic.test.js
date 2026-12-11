@@ -1,6 +1,10 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { validateRecord, buildRow, buildSafeRow, SHEET_HEADER, TEXT_MAX_LENGTH } = require('./logic.js');
+const {
+  validateRecord, buildRow, buildSafeRow, SHEET_HEADER, TEXT_MAX_LENGTH,
+  checkCapacity, MAX_DATA_ROWS, countDailyRequest, DAILY_REQUEST_LIMIT,
+  recordFingerprint, checkDuplicate
+} = require('./logic.js');
 
 const good = { equipmentId: 'R-012', symptom: '소음', action: '교체', partId: 'P-345' };
 
@@ -48,4 +52,25 @@ test('수식 글자로 시작하는 입력은 작은따옴표로 막는다', () 
   assert.equal(row[2], "'=1+1");
   assert.equal(row[3], "'@x");
   assert.equal(row[1], 'R-012');
+});
+
+test('기록 줄 수가 상한에 이르면 받지 않는다', () => {
+  assert.equal(checkCapacity(MAX_DATA_ROWS - 1).ok, true);
+  assert.equal(checkCapacity(MAX_DATA_ROWS).ok, false);
+});
+
+test('하루 요청 수는 상한까지만 받고 날이 바뀌면 다시 센다', () => {
+  const full = { day: '2026-01-01', count: DAILY_REQUEST_LIMIT - 1 };
+  const last = countDailyRequest(full, '2026-01-01');
+  assert.equal(last.ok, true);
+  assert.equal(countDailyRequest(last.next, '2026-01-01').ok, false);
+  assert.deepEqual(countDailyRequest(last.next, '2026-01-02').next, { day: '2026-01-02', count: 1 });
+  assert.equal(countDailyRequest(null, '2026-01-01').next.count, 1);
+});
+
+test('바로 앞과 같은 내용은 막고 한 칸이라도 다르면 받는다', () => {
+  const first = recordFingerprint(good);
+  assert.equal(checkDuplicate(first, recordFingerprint({ ...good })).ok, false);
+  assert.equal(checkDuplicate(first, recordFingerprint({ ...good, partId: '' })).ok, true);
+  assert.equal(checkDuplicate(null, first).ok, true);
 });

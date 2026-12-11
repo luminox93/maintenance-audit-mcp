@@ -3,6 +3,9 @@ var EQUIPMENT_ID_PATTERN = /^R-\d{3}$/;
 var PART_ID_PATTERN = /^P-\d{3}$/;
 var TEXT_MAX_LENGTH = 500;
 var SHEET_HEADER = ['기록일시', '장비 번호', '증상', '조치', '부품 번호'];
+// 공개 웹 앱 남용 막기 한도.
+var MAX_DATA_ROWS = 500;
+var DAILY_REQUEST_LIMIT = 200;
 
 function normalizeText(value) {
   return String(value === undefined || value === null ? '' : value).trim();
@@ -55,6 +58,36 @@ function buildSafeRow(value, now) {
   });
 }
 
+// 시트 기록 줄(머리글 뺀 줄) 수가 상한에 이르면 더 받지 않는다.
+function checkCapacity(dataRowCount) {
+  if (dataRowCount >= MAX_DATA_ROWS) {
+    return { ok: false, errors: [{ field: 'form', message: '시험 시트가 가득 찼다(' + MAX_DATA_ROWS + '줄). 더 받지 않는다.' }] };
+  }
+  return { ok: true, errors: [] };
+}
+
+// 하루 요청 수 세기. stored는 저장된 { day, count } 또는 null. 결과의 next를 다시 저장한다.
+function countDailyRequest(stored, day) {
+  var count = stored && stored.day === day ? Number(stored.count) || 0 : 0;
+  var next = { day: day, count: count + 1 };
+  if (next.count > DAILY_REQUEST_LIMIT) {
+    return { ok: false, next: next, errors: [{ field: 'form', message: '오늘 받을 수 있는 요청 수(' + DAILY_REQUEST_LIMIT + '건)를 넘었다. 내일 다시 보내야 한다.' }] };
+  }
+  return { ok: true, next: next, errors: [] };
+}
+
+// 같은 내용 연속 제출 판별용 지문.
+function recordFingerprint(value) {
+  return [value.equipmentId, value.symptom, value.action, value.partId].join('\u001f');
+}
+
+function checkDuplicate(lastFingerprint, fingerprint) {
+  if (lastFingerprint === fingerprint) {
+    return { ok: false, errors: [{ field: 'form', message: '바로 앞 기록과 내용이 같다. 같은 기록을 두 번 보내지 않는다.' }] };
+  }
+  return { ok: true, errors: [] };
+}
+
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     EQUIPMENT_ID_PATTERN: EQUIPMENT_ID_PATTERN,
@@ -64,6 +97,12 @@ if (typeof module !== 'undefined' && module.exports) {
     validateRecord: validateRecord,
     buildRow: buildRow,
     buildSafeRow: buildSafeRow,
-    neutralizeFormula: neutralizeFormula
+    neutralizeFormula: neutralizeFormula,
+    MAX_DATA_ROWS: MAX_DATA_ROWS,
+    DAILY_REQUEST_LIMIT: DAILY_REQUEST_LIMIT,
+    checkCapacity: checkCapacity,
+    countDailyRequest: countDailyRequest,
+    recordFingerprint: recordFingerprint,
+    checkDuplicate: checkDuplicate
   };
 }
