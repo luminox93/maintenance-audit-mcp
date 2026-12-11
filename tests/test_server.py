@@ -1,4 +1,7 @@
-"""MCP 서버: 도구 목록 6개·읽기 전용 표시, stdio 프로토콜로 부른 결과 = 같은 SQL 질의 결과."""
+"""MCP 서버(정비 분야): 정비 도구 6개·읽기 전용 표시, stdio 프로토콜로 부른 결과 = 같은 SQL 질의 결과.
+
+상품 정보 검수 도구 6개는 tests/listing/test_listing_server.py가 본다.
+"""
 
 import asyncio
 import importlib.util
@@ -29,9 +32,10 @@ async def list_tools():
         return (await client.list_tools()).tools
 
 
-def test_server_lists_six_read_only_tools():
+def test_server_lists_six_read_only_maintenance_tools():
     tools = asyncio.run(list_tools())
-    assert {t.name for t in tools} == EXPECTED_TOOLS and len(tools) == 6
+    maintenance = [t for t in tools if not t.name.startswith("listing_")]
+    assert {t.name for t in maintenance} == EXPECTED_TOOLS and len(maintenance) == 6
     assert all(t.annotations.read_only_hint and not t.annotations.destructive_hint for t in tools)
 
 
@@ -49,12 +53,13 @@ def expected_rows(conn):
     }
 
 
-def test_demo_client_over_stdio_matches_sql(generated, conn):
+def test_demo_client_over_stdio_matches_sql(generated, listing_generated, conn):
     """하위 과정 서버에 MCP 프로토콜로 붙어 부른 결과가 같은 SQL 결과와 같다."""
     demo = load_demo_client()
-    tool_names, results = asyncio.run(demo.call_all(generated["db"]))
-    assert set(tool_names) == EXPECTED_TOOLS
+    tool_names, results = asyncio.run(demo.call_all(generated["db"], listing_generated["db"]))
+    assert EXPECTED_TOOLS <= set(tool_names)
     expected = expected_rows(conn)
+    results = [r for r in results if r[0].startswith("q")]
     for question_id, _tool, _params, result in results:
         rows = result["rows"]
         assert result["count"] == len(rows)

@@ -1,6 +1,7 @@
-"""실제 MCP 클라이언트로 stdio 서버에 붙어 도구 6개를 차례로 부르고 표로 찍는다.
+"""실제 MCP 클라이언트로 stdio 서버에 붙어 도구 12개를 차례로 부르고 표로 찍는다.
 
-실행: .venv/bin/python scripts/demo_client.py [데이터베이스 경로]
+정비 도구 6개(q1~q6) 뒤에 상품 정보 검수 도구 6개(l1~l6)를 부른다.
+실행: .venv/bin/python scripts/demo_client.py [정비 데이터베이스 경로] [상품 정보 검수 데이터베이스 경로]
 서버는 python -m maintenance_audit.server 를 하위 과정으로 띄운다.
 """
 
@@ -11,8 +12,11 @@ from pathlib import Path
 from mcp import Client
 from mcp.client.stdio import StdioServerParameters
 
-from maintenance_audit.constants import DB_PATH_ENV, DEMO_AS_OF, RECURRENCE_WINDOW_DAYS
+from maintenance_audit.constants import (DB_PATH_ENV, DEMO_AS_OF, LISTING_DB_PATH_ENV,
+                                         RECURRENCE_WINDOW_DAYS)
 from maintenance_audit.db import resolve_db_path
+from maintenance_audit.listing.db import resolve_listing_db_path
+from maintenance_audit.listing.results import QUESTIONS as LISTING_QUESTIONS
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CELL_WIDTH = 20
@@ -26,23 +30,27 @@ DEMO_CALLS = (
     ("q5", "find_mismatch", {}),
     ("q6", "waiting_parts", {"as_of": DEMO_AS_OF}),
 )
+# 상품 정보 검수 결과 요약 질문 l1~l6과 같은 차례·같은 입력
+LISTING_DEMO_CALLS = tuple((qid, tool.__name__, params)
+                           for qid, _text, tool, params in LISTING_QUESTIONS)
 
 
-def server_parameters(db_path):
+def server_parameters(db_path, listing_db_path=None):
     return StdioServerParameters(
         command=sys.executable,
         args=["-m", "maintenance_audit.server"],
-        env={DB_PATH_ENV: str(resolve_db_path(db_path))},
+        env={DB_PATH_ENV: str(resolve_db_path(db_path)),
+             LISTING_DB_PATH_ENV: str(resolve_listing_db_path(listing_db_path))},
         cwd=str(REPO_ROOT),
     )
 
 
-async def call_all(db_path=None):
-    """도구 목록과 도구 6개 호출 결과를 돌려준다: (도구 이름 목록, [(질문, 도구, 입력, 결과)])."""
+async def call_all(db_path=None, listing_db_path=None):
+    """도구 목록과 도구 12개 호출 결과를 돌려준다: (도구 이름 목록, [(질문, 도구, 입력, 결과)])."""
     results = []
-    async with Client(server_parameters(db_path)) as client:
+    async with Client(server_parameters(db_path, listing_db_path)) as client:
         listed = await client.list_tools()
-        for question_id, tool, params in DEMO_CALLS:
+        for question_id, tool, params in DEMO_CALLS + LISTING_DEMO_CALLS:
             reply = await client.call_tool(tool, params)
             if reply.is_error:
                 raise RuntimeError(f"{tool} 호출 실패: {reply.content}")
@@ -76,7 +84,8 @@ def render(tool_names, results):
 
 def main():
     db_path = sys.argv[1] if len(sys.argv) > 1 else None
-    tool_names, results = asyncio.run(call_all(db_path))
+    listing_db_path = sys.argv[2] if len(sys.argv) > 2 else None
+    tool_names, results = asyncio.run(call_all(db_path, listing_db_path))
     print(render(tool_names, results))
 
 

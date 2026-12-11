@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="216" viewBox="0 0 760 216" font-family="sans-serif" font-size="13">
+<title>반려 사유별 반려 건수 (정정 반영) · 같은 공급사·같은 사유 3건 이상: V-05 금지 표현 3건</title>
+<rect width="760" height="216" fill="#ffffff"/>
+<text x="12" y="24" fill="#222222" font-size="14" font-weight="bold">반려 사유별 반려 건수 (정정 반영) · 같은 공급사·같은 사유 3건 이상: V-05 금지 표현 3건</text>
+<line x1="150" y1="90" x2="720" y2="90" stroke="#dddddd"/>
+<text x="142" y="77" text-anchor="end" fill="#222222">필수 서류 없음</text>
+<rect x="150" y="62" width="180" height="22" fill="#8a5a2b"/>
+<text x="338" y="78" fill="#222222">3건</text>
+<line x1="150" y1="124" x2="720" y2="124" stroke="#dddddd"/>
+<text x="142" y="111" text-anchor="end" fill="#222222">서류 유효 기간 지남</text>
+<rect x="150" y="96" width="180" height="22" fill="#8a5a2b"/>
+<text x="338" y="112" fill="#222222">3건</text>
+<line x1="150" y1="158" x2="720" y2="158" stroke="#dddddd"/>
+<text x="142" y="145" text-anchor="end" fill="#222222">필수 표시 칸 빠짐</text>
+<rect x="150" y="130" width="240" height="22" fill="#8a5a2b"/>
+<text x="398" y="146" fill="#222222">4건</text>
+<line x1="150" y1="192" x2="720" y2="192" stroke="#dddddd"/>
+<text x="142" y="179" text-anchor="end" fill="#222222">금지 표현</text>
+<rect x="150" y="164" width="360" height="22" fill="#8a5a2b"/>
+<text x="518" y="180" fill="#222222">6건</text>
+</svg>

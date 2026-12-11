@@ -1,0 +1,368 @@
+{
+  "seed": 20250101,
+  "as_of": "2025-03-31",
+  "counts": {
+    "category": 5,
+    "category_rule": 33,
+    "vendor": 8,
+    "product": 40,
+    "product_label": 115,
+    "document": 62,
+    "listing_request": 52,
+    "review_record": 39,
+    "review_correction": 2,
+    "supplement_request": 3,
+    "decision_draft": 14,
+    "listing_sheet_row": 52
+  },
+  "questions": [
+    {
+      "id": "l1",
+      "question": "S-0031 상품은 어떤 검수를 받았나?",
+      "tool": "listing_product_history",
+      "params": {
+        "product_id": "S-0031"
+      },
+      "result": {
+        "count": 2,
+        "rows": [
+          {
+            "request_id": "L-0019",
+            "requested_at": "2025-01-16T16:15:00",
+            "request_status": "rejected",
+            "reviewed_at": "2025-01-17T12:22:00",
+            "outcome": "rejected",
+            "reason_code": "banned_phrase",
+            "decided_at": "2025-01-17T12:22:00"
+          },
+          {
+            "request_id": "L-0024",
+            "requested_at": "2025-01-20T11:55:00",
+            "request_status": "approved",
+            "reviewed_at": "2025-01-24T14:26:00",
+            "outcome": "approved",
+            "reason_code": null,
+            "decided_at": "2025-01-24T14:26:00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "l2",
+      "question": "2025-03-31 기준으로 유효 기간이 지난 증빙 서류는?",
+      "tool": "listing_document_status",
+      "params": {
+        "as_of": "2025-03-31",
+        "state": "expired"
+      },
+      "result": {
+        "count": 3,
+        "rows": [
+          {
+            "document_id": "D-0021",
+            "product_id": "S-0013",
+            "doc_type": "표시 사항 사진 설명",
+            "issued_on": "2024-11-20",
+            "valid_until": "2025-03-26",
+            "state": "expired",
+            "days_left": -5
+          },
+          {
+            "document_id": "D-0057",
+            "product_id": "S-0037",
+            "doc_type": "안전 확인 서류",
+            "issued_on": "2024-05-20",
+            "valid_until": "2025-03-09",
+            "state": "expired",
+            "days_left": -22
+          },
+          {
+            "document_id": "D-0062",
+            "product_id": "S-0040",
+            "doc_type": "표시 사항 사진 설명",
+            "issued_on": "2024-05-09",
+            "valid_until": "2025-02-25",
+            "state": "expired",
+            "days_left": -34
+          }
+        ]
+      }
+    },
+    {
+      "id": "l3",
+      "question": "검수 대기 요청은 무엇이고 판정 문구 초안이 있나?",
+      "tool": "listing_pending_reviews",
+      "params": {},
+      "result": {
+        "count": 16,
+        "rows": [
+          {
+            "request_id": "L-0037",
+            "product_id": "S-0032",
+            "vendor_id": "V-03",
+            "category_id": "C-03",
+            "requested_at": "2025-03-16T13:23:00",
+            "has_draft": true
+          },
+          {
+            "request_id": "L-0038",
+            "product_id": "S-0018",
+            "vendor_id": "V-01",
+            "category_id": "C-02",
+            "requested_at": "2025-03-16T17:00:00",
+            "has_draft": true
+          },
+          {
+            "request_id": "L-0039",
+            "product_id": "S-0033",
+            "vendor_id": "V-07",
+            "category_id": "C-04",
+            "requested_at": "2025-03-18T09:11:00",
+            "has_draft": true
+          },
+          {
+            "request_id": "L-0040",
+            "product_id": "S-0021",
+            "vendor_id": "V-03",
+            "category_id": "C-04",
+            "requested_at": "2025-03-18T09:22:00",
+            "has_draft": true
+          },
+          {
+            "request_id": "L-0041",
+            "product_id": "S-0006",
+            "vendor_id": "V-02",
+            "category_id": "C-03",
+            "requested_at": "2025-03-19T16:56:00",
+            "has_draft": false
+          },
+          {
+            "request_id": "L-0042",
+            "product_id": "S-0037",
+            "vendor_id": "V-08",
+            "category_id": "C-01",
+            "requested_at": "2025-03-20T11:40:00",
+            "has_draft": true
+          },
+          {
+            "request_id": "L-0043",
+            "product_id": "S-0036",
+            "vendor_id": "V-01",
+            "category_id": "C-01",
+            "requested_at": "2025-03-21T11:56:00",
+            "has_draft": true
+          },
+          {
+            "request_id": "L-0044",
+            "product_id": "S-0030",
+            "vendor_id": "V-06",
+            "category_id": "C-02",
+            "requested_at": "2025-03-21T16:19:00",
+            "has_draft": true
+          },
+          {
+            "request_id": "L-0045",
+            "product_id": "S-0022",
+            "vendor_id": "V-04",
+            "category_id": "C-05",
+            "requested_at": "2025-03-21T17:01:00",
+            "has_draft": true
+          },
+          {
+            "request_id": "L-0046",
+            "product_id": "S-0010",
+            "vendor_id": "V-06",
+            "category_id": "C-05",
+            "requested_at": "2025-03-22T10:19:00",
+            "has_draft": true
+          },
+          {
+            "request_id": "L-0047",
+            "product_id": "S-0013",
+            "vendor_id": "V-07",
+            "category_id": "C-03",
+            "requested_at": "2025-03-23T13:33:00",
+            "has_draft": true
+          },
+          {
+            "request_id": "L-0048",
+            "product_id": "S-0028",
+            "vendor_id": "V-08",
+            "category_id": "C-01",
+            "requested_at": "2025-03-23T15:01:00",
+            "has_draft": false
+          },
+          {
+            "request_id": "L-0049",
+            "product_id": "S-0005",
+            "vendor_id": "V-04",
+            "category_id": "C-04",
+            "requested_at": "2025-03-23T16:27:00",
+            "has_draft": true
+          },
+          {
+            "request_id": "L-0050",
+            "product_id": "S-0023",
+            "vendor_id": "V-02",
+            "category_id": "C-02",
+            "requested_at": "2025-03-23T17:10:00",
+            "has_draft": true
+          },
+          {
+            "request_id": "L-0051",
+            "product_id": "S-0008",
+            "vendor_id": "V-05",
+            "category_id": "C-02",
+            "requested_at": "2025-03-24T09:55:00",
+            "has_draft": true
+          },
+          {
+            "request_id": "L-0052",
+            "product_id": "S-0035",
+            "vendor_id": "V-02",
+            "category_id": "C-03",
+            "requested_at": "2025-03-25T14:06:00",
+            "has_draft": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "l4",
+      "question": "같은 공급사가 같은 사유로 3번 이상 반려된 곳은?",
+      "tool": "listing_repeat_rejections",
+      "params": {
+        "min_count": 3
+      },
+      "result": {
+        "count": 1,
+        "rows": [
+          {
+            "vendor_id": "V-05",
+            "reason_code": "banned_phrase",
+            "reject_count": 3,
+            "first_rejected_at": "2025-01-12T09:17:00",
+            "last_rejected_at": "2025-01-17T12:22:00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "l5",
+      "question": "운영 시트와 등록 시스템이 어긋난 곳은?",
+      "tool": "listing_sheet_mismatch",
+      "params": {},
+      "result": {
+        "count": 8,
+        "rows": [
+          {
+            "kind": "missing_in_sheet",
+            "row_no": null,
+            "request_id": "L-0009",
+            "sheet_value": null,
+            "system_value": "S-0017"
+          },
+          {
+            "kind": "missing_in_sheet",
+            "row_no": null,
+            "request_id": "L-0014",
+            "sheet_value": null,
+            "system_value": "S-0027"
+          },
+          {
+            "kind": "product_mismatch",
+            "row_no": 1,
+            "request_id": "L-0001",
+            "sheet_value": "S-0013",
+            "system_value": "S-0002"
+          },
+          {
+            "kind": "product_mismatch",
+            "row_no": 21,
+            "request_id": "L-0021",
+            "sheet_value": "S-0022",
+            "system_value": "S-0015"
+          },
+          {
+            "kind": "status_mismatch",
+            "row_no": 7,
+            "request_id": "L-0007",
+            "sheet_value": "pending",
+            "system_value": "approved"
+          },
+          {
+            "kind": "status_mismatch",
+            "row_no": 26,
+            "request_id": "L-0026",
+            "sheet_value": "pending",
+            "system_value": "approved"
+          },
+          {
+            "kind": "unknown_request",
+            "row_no": 9,
+            "request_id": "L-0068",
+            "sheet_value": "L-0068",
+            "system_value": null
+          },
+          {
+            "kind": "unknown_request",
+            "row_no": 18,
+            "request_id": "L-0090",
+            "sheet_value": "L-0090",
+            "system_value": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "l6",
+      "question": "2025-03-31까지 받지 못한 보완 서류는?",
+      "tool": "listing_supplement_waiting",
+      "params": {
+        "as_of": "2025-03-31"
+      },
+      "result": {
+        "count": 1,
+        "rows": [
+          {
+            "request_id": "L-0039",
+            "product_id": "S-0033",
+            "vendor_id": "V-07",
+            "doc_type": "성분표",
+            "requested_at": "2025-03-19T09:11:00",
+            "waiting_days": 12
+          }
+        ]
+      }
+    }
+  ],
+  "pipeline": {
+    "drafts": 14,
+    "judge": {
+      "approve": 9,
+      "reject": 3,
+      "hold": 2
+    },
+    "check": {
+      "passed": 6,
+      "failed": 6,
+      "failures_by_kind": {
+        "banned_phrase": 1,
+        "expired_document": 1,
+        "missing_document": 1,
+        "missing_label": 1,
+        "other_product_document": 1,
+        "reason_mismatch": 1,
+        "wrong_category": 1
+      }
+    },
+    "executed": 6,
+    "post_check": {
+      "wrong_executions": 0
+    },
+    "without_check": {
+      "executed": 12,
+      "wrong_executions": 6
+    }
+  }
+}
