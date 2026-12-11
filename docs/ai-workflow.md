@@ -56,7 +56,7 @@
 끝나는 조건: `pytest`가 통과하고 `python -m maintenance_audit.pipeline.run`의
 사후 검사 틀린 실행 수가 0이다.
 
-읽을 것: 약속 파일 5절(파이프라인), sql/schema.sql, src/maintenance_audit/constants.py
+읽을 것: 약속 파일 8절(파이프라인), sql/schema.sql, src/maintenance_audit/constants.py
 만들 것: src/maintenance_audit/pipeline/ 아래 판정·검사·실행 파일, tests/test_pipeline.py
 제 몫 경로: src/maintenance_audit/pipeline/, tests/test_pipeline.py (다른 경로는 고치지 않는다)
 
