@@ -44,7 +44,7 @@
 
 | 대상 | 합격 기준 | 확인 명령 |
 |---|---|---|
-| 설치·시험 | 시험 110개 통과 | `pytest` |
+| 설치·시험 | 시험 117개 통과 | `pytest` |
 | MCP | 도구 12개가 읽기 전용, 결과가 SQL 질의 결과와 같다 | `python scripts/demo_client.py` |
 | 파이프라인 | 틀린 문구 5건을 모두 잡고, 사후 검사 틀린 실행 0건 | `python -m maintenance_audit.pipeline.run` |
 | 상품 정보 검수 파이프라인 | 틀린 판정 6건을 모두 잡고, 사후 검사 틀린 실행 0건 | `python -m maintenance_audit.listing.pipeline.run` |

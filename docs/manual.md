@@ -27,7 +27,7 @@ python -m maintenance_audit.listing.generate
 pytest
 ```
 
-성공 표시: `110 passed, 1 deselected`. 빠진 1개는 헤드리스 크롬과 인터넷이 필요한 데모 페이지 확인이다. 따로 돌리려면 `pytest -m browser`를 쓴다.
+성공 표시: `117 passed, 1 deselected`. 빠진 1개는 헤드리스 크롬과 인터넷이 필요한 데모 페이지 확인이다. 따로 돌리려면 `pytest -m browser`를 쓴다.
 
 ## 4. 시연
 
