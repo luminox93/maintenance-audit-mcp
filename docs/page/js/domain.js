@@ -1,4 +1,4 @@
-// 분야 고르기: 정비 기록 ↔ 상품 정보 검수. 고르면 제목·안내 글을 바꾸고 각 실험대에 알린다.
+// 분야 고르기: 정비 기록 ↔ 상품 정보 검수. 고르면 각 탭에 알린다. 페이지 안 JSON 블록 읽기도 맡는다.
 (function (D) {
   "use strict";
 
@@ -8,12 +8,20 @@
   D.domainId = "maintenance";
   D.current = function () { return D.DOMAINS[D.domainId]; };
 
-  // 분야의 결과 요약(demo_results.json)을 페이지 안 JSON 블록에서 읽는다.
-  D.domainData = function (id) {
-    var cfg = D.DOMAINS[id || D.domainId];
-    if (!cache[cfg.id]) cache[cfg.id] = JSON.parse(D.byId(cfg.dataId).textContent);
-    return cache[cfg.id];
+  // 페이지 안 JSON 블록(script type=application/json)을 한 번만 읽는다.
+  D.block = function (id) {
+    if (!cache[id]) cache[id] = JSON.parse(D.byId(id).textContent);
+    return cache[id];
   };
+
+  // 분야의 결과 요약(demo_results.json)
+  D.domainData = function (id) { return D.block(D.DOMAINS[id || D.domainId].dataId); };
+
+  // 만들기 스크립트가 같은 Python 함수로 미리 돌려 둔 저장된 결과(page_examples)
+  D.examples = function (id) { return D.block("page-examples")[id || D.domainId]; };
+
+  // 페이지에 넣은 저장소 파일 하나(표시용 원자료를 읽을 때만 쓴다)
+  D.repoFile = function (path) { return D.block("repo-files")[path]; };
 
   D.label = function (key) {
     return D.current().columnLabels[key] || D.COLUMN_LABELS[key] || key;
@@ -26,19 +34,8 @@
   D.onDomain = function (fn) { listeners.push(fn); };
 
   function apply() {
-    var cfg = D.current();
-    document.documentElement.setAttribute("data-domain", cfg.id);
-    Object.keys(cfg.titles).forEach(function (id) { D.byId(id).textContent = cfg.titles[id]; });
-    Object.keys(cfg.asides).forEach(function (id) { D.byId(id).textContent = cfg.asides[id]; });
-    D.byId("domain-note").textContent = cfg.note(D.domainData().counts);
-    var list = D.byId("mismatch-kinds");
-    list.textContent = "";
-    cfg.mismatchKinds.forEach(function (kind) {
-      var option = D.el("option");
-      option.value = kind;
-      list.appendChild(option);
-    });
-    listeners.forEach(function (fn) { fn(cfg); });
+    document.documentElement.setAttribute("data-domain", D.domainId);
+    listeners.forEach(function (fn) { fn(D.current()); });
   }
 
   D.initDomain = function () {
@@ -52,6 +49,6 @@
     });
   };
 
-  // 실험대를 모두 단 뒤 한 번 부른다.
+  // 탭을 모두 단 뒤 한 번 부른다.
   D.applyDomain = apply;
 })(Demo);

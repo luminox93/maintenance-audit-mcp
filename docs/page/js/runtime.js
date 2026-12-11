@@ -1,5 +1,6 @@
-// 실행 환경: 판 번호를 고정한 Pyodide(브라우저 안 Python)를 받고, 페이지에 넣은 저장소 파일을
-// 가상 파일 시스템에 풀어 같은 Python 코드를 부른다. 받지 못하면 저장된 결과 보기로 내려간다.
+// 실행 환경: 페이지를 열면 판 번호를 고정한 Pyodide(브라우저 안 Python)를 저절로 받고,
+// 페이지에 넣은 저장소 파일을 가상 파일 시스템에 풀어 같은 Python 코드를 부른다.
+// 받는 동안·받지 못했을 때는 각 탭이 저장된 결과를 보인다. 상태는 막대의 점과 글자로만 보인다.
 (function (D) {
   "use strict";
 
@@ -12,13 +13,11 @@
   var pending = null;
   var pyodide = null;
   var startedAt = 0;
+  var readyListeners = [];
 
   function setStatus(state, text) {
     document.documentElement.setAttribute("data-runtime", state);
-    var status = D.byId("runtime-status");
-    if (status) status.textContent = text;
-    var button = D.byId("runtime-start");
-    if (button) button.disabled = state === "loading" || state === "ready";
+    D.byId("runtime-status").textContent = text;
   }
 
   function loadScript(src) {
@@ -34,44 +33,43 @@
   }
 
   function writeRepoFiles(py) {
-    var files = JSON.parse(D.byId("repo-files").textContent);
+    var files = D.block("repo-files");
     Object.keys(files).forEach(function (path) {
       var full = REPO_ROOT + "/" + path;
       py.FS.mkdirTree(full.slice(0, full.lastIndexOf("/")));
       py.FS.writeFile(full, files[path]);
     });
-    return Object.keys(files).length;
   }
 
   function seconds() { return ((performance.now() - startedAt) / 1000).toFixed(1); }
 
   async function boot() {
     startedAt = performance.now();
-    setStatus("loading", "1/4 Pyodide 받는 중…");
+    setStatus("loading", "실행 환경 받는 중. 그동안 저장된 결과를 보인다");
     if (typeof window.loadPyodide !== "function") await loadScript(PYODIDE_INDEX_URL + "pyodide.js");
     var py = await window.loadPyodide({ indexURL: PYODIDE_INDEX_URL });
-    setStatus("loading", "2/4 sqlite3 꾸러미 받는 중… (" + seconds() + "초)");
     await py.loadPackage("sqlite3", { messageCallback: function () {} });
-    setStatus("loading", "3/4 저장소 파일 넣는 중…");
-    var count = writeRepoFiles(py);
+    writeRepoFiles(py);
     py.runPython("import sys\nsys.path.insert(0, " + JSON.stringify(BRIDGE_DIR) + ")");
-    setStatus("loading", "4/4 고정 파일로 데이터베이스 만드는 중…");
     var info = JSON.parse(py.pyimport("demo_runtime").setup(REPO_ROOT));
     pyodide = py;
     var took = seconds();
     document.documentElement.setAttribute("data-runtime-seconds", took);
-    setStatus("ready", "준비됨: " + took + "초. 저장소 파일 " + count + "개, Python " + info.python +
-      ", SQLite " + info.sqlite + ".");
+    document.documentElement.setAttribute("data-runtime-python", info.python);
+    setStatus("ready", "실행 준비됨 " + took + "초");
+    readyListeners.forEach(function (fn) { fn(); });
     return py;
   }
 
-  // 처음 부르면 받기 시작하고, 그 뒤로는 같은 약속을 돌려준다.
+  D.isReady = function () { return pyodide !== null; };
+  D.onReady = function (fn) { readyListeners.push(fn); };
+
+  // 처음 부르면 받기 시작하고, 그 뒤로는 같은 약속을 돌려준다. 실패하면 다시 받지 않는다(저장된 결과 보기).
   D.ensureRuntime = function () {
     if (!pending) {
       pending = boot().catch(function (err) {
-        pending = null; // 다시 누르면 다시 받아 본다
-        setStatus("failed", "실행 환경을 받지 못했다(" + (err && err.message ? err.message : err) +
-          "). 오프라인일 수 있다. 실험대는 쓸 수 없고, 1절과 5절의 저장된 결과 보기는 그대로 볼 수 있다.");
+        setStatus("failed", "실행 환경을 받지 못했다. 저장된 결과만 보인다");
+        document.documentElement.setAttribute("data-runtime-error", err && err.message ? err.message : String(err));
         throw err;
       });
     }
@@ -90,28 +88,45 @@
     }
   };
 
-  // 실험대 단추 공통: 결과 칸을 busy로 두고 일을 돌린 뒤 done으로 둔다. 환경 실패는 칸에 밝힌다.
-  D.runInto = async function (box, work) {
+  // 결과 칸 공통: busy로 두고 일을 돌린 뒤 done으로 둔다. 뒤에 시작한 일이 있으면 앞 결과는 버린다.
+  D.runInto = async function (box, work, waitingText) {
+    var ticket = String(Number(box.getAttribute("data-run") || 0) + 1);
+    box.setAttribute("data-run", ticket);
     D.setState(box, "busy");
-    box.textContent = "";
-    box.appendChild(D.el("p", "aside", "실행 중…"));
+    if (!D.isReady()) {
+      box.textContent = "";
+      box.appendChild(D.el("p", "waiting", waitingText || "실행 환경을 받는 중이다. 준비되면 바로 돌린다."));
+    }
+    var render;
     try {
-      var result = await work();
+      var started = performance.now();
+      render = await work();
+      var ms = Math.round(performance.now() - started);
+      if (box.getAttribute("data-run") !== ticket) return;
       box.textContent = "";
-      result(box);
+      box.setAttribute("data-source", "live");
+      box.appendChild(D.el("p", "source-tag", "브라우저 안 Python 실행 · " + ms + " ms"));
+      render(box);
     } catch (err) {
+      if (box.getAttribute("data-run") !== ticket) return;
       box.textContent = "";
-      var failed = document.documentElement.getAttribute("data-runtime") === "failed";
-      box.appendChild(D.el("p", "bad", failed ? "실행 환경이 없어 돌리지 못했다. 저장된 결과 보기를 쓴다."
-        : "실행 중 오류: " + (err && err.message ? err.message : err)));
+      box.appendChild(D.el("p", "bad", D.isReady() ? "실행 중 오류: " + (err && err.message ? err.message : err)
+        : "실행 환경이 없어 돌리지 못했다. 저장된 결과만 볼 수 있다."));
     }
     D.setState(box, "done");
   };
 
+  // 저장된 결과를 결과 칸에 그린다(실행 환경 없이).
+  D.showStored = function (box, render) {
+    box.setAttribute("data-run", String(Number(box.getAttribute("data-run") || 0) + 1));
+    box.textContent = "";
+    box.setAttribute("data-source", "stored");
+    box.appendChild(D.el("p", "source-tag", "저장된 결과 (만들기 스크립트가 같은 Python 함수로 미리 돌린 값)"));
+    render(box);
+    D.setState(box, "done");
+  };
+
   D.initRuntime = function () {
-    setStatus("off", "꺼짐. 단추를 누르거나 실험대에서 처음 실행하면 받기 시작한다(압축 기준 약 6 MB).");
-    D.byId("runtime-start").addEventListener("click", function () {
-      D.ensureRuntime().catch(function () {});
-    });
+    setStatus("off", "실행 환경 준비 전");
   };
 })(Demo);

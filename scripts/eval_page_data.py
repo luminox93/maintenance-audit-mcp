@@ -10,7 +10,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
-from maintenance_audit.evalset.metrics import noul_to_preds, percent_text  # noqa: E402
+from maintenance_audit.evalset.metrics import cascade, noul_to_preds, percent_text, rates  # noqa: E402
 
 EVALSET_DIR = REPO_ROOT / "data" / "fixtures" / "evalset"
 EVAL_SPLIT = "eval"
@@ -21,6 +21,9 @@ JUDGE_ORDER = RULE_JUDGES + tuple(f"{model}:{mode}" for model, mode in MODEL_JUD
 # 사람 검토 짜임 A·B를 보일 규칙 > 모델 묶음(docs/evaluation.md 9절의 첫 두 줄)
 CASCADE_PAIR = "normalized>jev:two_lines"
 CASCADE_SHAPES = (("A", "rule_then_model_on_unknown"), ("B", "rule_and_model_human_on_split"))
+# 경계값 슬라이더: 0부터 1까지 0.05 간격. 값마다 모델 답을 다시 정하고 짜임 B(규칙 = 아래 규칙)를 다시 센다.
+SWEEP_STEPS = 20
+SWEEP_RULE = "normalized"
 RECORD_KEYS = ("equipment_id", "symptom", "action", "part_id", "performed_date")
 OVERALL_KEYS = ("wrong_total", "caught", "missed", "unknown_on_wrong", "recall",
                 "correct_total", "false_alarm", "unknown_on_correct", "false_alarm_rate")
@@ -99,6 +102,27 @@ def _judge_row(name, overall):
     return row
 
 
+def threshold_sweep(cases):
+    """경계값마다 모델 판정기별 잡은·잘못 잡은 건수와 짜임 B의 사람 검토·놓친 틀림(결과 파일의 건별 noul로 셈)."""
+    rules = {cid: row["prediction"] for cid, row in
+             _read_json(EVALSET_DIR / f"results_{SWEEP_RULE}.json")["cases"].items()}
+    thresholds = [round(i / SWEEP_STEPS, 2) for i in range(SWEEP_STEPS + 1)]
+    judges = {}
+    for model, mode in MODEL_JUDGES:
+        rows = _read_json(EVALSET_DIR / f"results_{model}.json")["modes"][mode]["cases"]
+        nouls = {c["case_id"]: rows[c["case_id"]]["noul"] for c in cases}
+        points = []
+        for threshold in thresholds:
+            preds = noul_to_preds(cases, nouls, threshold)
+            r, b = rates(cases, preds), cascade(cases, rules, preds, ask_all=True)
+            points.append({"caught": r["caught"], "false_alarm": r["false_alarm"],
+                           "recall_text": percent_text(r["caught"], r["wrong_total"]),
+                           "false_alarm_rate_text": percent_text(r["false_alarm"], r["correct_total"]),
+                           "human_review": b["human_review"], "missed_wrong": b["missed_wrong"]})
+        judges[f"{model}:{mode}"] = points
+    return {"rule": SWEEP_RULE, "thresholds": thresholds, "judges": judges}
+
+
 def eval_page_data():
     summary = _read_json(EVALSET_DIR / "summary.json")
     cases = _eval_cases()
@@ -116,4 +140,5 @@ def eval_page_data():
                   for kind, label in KIND_LABELS.items()],
         "record_keys": list(RECORD_KEYS),
         "samples": [_sample_row(case, answers) for case in samples],
+        "sweep": threshold_sweep(cases),
     }

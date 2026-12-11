@@ -57,13 +57,3 @@ def run():
     return to_json({"summary": summary, "rows": rows, "as_of": DEMO_AS_OF,
                     "elapsed_ms": round((time.perf_counter() - started) * 1000, 1)})
 
-
-def reset():
-    """두 복사본을 지워 처음 상태로 돌린다. 원본 데이터베이스는 건드리지 않았다."""
-    removed = []
-    for name in (PIPELINE_DB_NAME, PIPELINE_WITHOUT_CHECK_DB_NAME):
-        path = paths()["build"] / name
-        if path.exists():
-            path.unlink()
-            removed.append(name)
-    return to_json({"removed": removed})

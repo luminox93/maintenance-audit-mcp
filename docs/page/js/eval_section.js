@@ -83,7 +83,8 @@
   }
 
   D.initEvalSection = function () {
-    var data = JSON.parse(D.byId("eval-data").textContent);
+    var data = D.block("eval-data");
+    D.byId("eval-threshold").textContent = String(data.threshold);
     renderFacts(data);
     renderJudges(data);
     renderShapes(data);

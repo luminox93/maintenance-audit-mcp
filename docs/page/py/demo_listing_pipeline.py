@@ -16,7 +16,6 @@ from maintenance_audit.listing.pipeline.rules import find_failures
 from maintenance_audit.listing.pipeline.run import run_pipeline
 
 PENDING = "pending"
-COPY_NAMES = (LISTING_PIPELINE_DB_NAME, LISTING_PIPELINE_WITHOUT_CHECK_DB_NAME)
 _STORED_SQL = ("SELECT status, decision_text FROM listing_request "
                "WHERE request_id = :request_id")
 
@@ -61,13 +60,3 @@ def run():
     return to_json({"summary": summary, "rows": rows, "as_of": DEMO_AS_OF,
                     "elapsed_ms": round((time.perf_counter() - started) * 1000, 1)})
 
-
-def reset():
-    """두 복사본을 지워 처음 상태로 돌린다. 원본 데이터베이스는 건드리지 않았다."""
-    removed = []
-    for name in COPY_NAMES:
-        path = paths()["build"] / name
-        if path.exists():
-            path.unlink()
-            removed.append(name)
-    return to_json({"removed": removed})

@@ -65,11 +65,11 @@
   }
 
   D.initSecondOpinion = function () {
-    var data = JSON.parse(D.byId("second-opinion-data").textContent);
+    var data = D.block("second-opinion-data");
     var base = data.attempts.filter(function (a) { return a.id === "baseline"; })[0];
     renderSummary(data, base);
     renderCases(base, data.conditions.yes_threshold);
     renderAttempts(data.attempts);
-    renderJev(JSON.parse(D.byId("second-opinion-jev").textContent));
+    renderJev(D.block("second-opinion-jev"));
   };
 })(Demo);
