@@ -7,7 +7,7 @@ name = "maintenance-audit-mcp"
 version = "0.1.0"
 description = "가짜 정비 기록을 읽기 전용으로 조회하는 MCP 서버 예시"
 requires-python = ">=3.11"
-dependencies = ["mcp"]
+dependencies = ["mcp>=2,<3"]
 
 [project.optional-dependencies]
 dev = ["pytest"]
