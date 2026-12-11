@@ -7,7 +7,6 @@
   var TRUTH = { correct: "맞음", wrong: "틀림", ambiguous: "애매" };
   var RECORD_LABELS = ["장비", "증상", "조치", "부품", "정비 날짜"];
 
-  function percent(value) { return (value * 100).toFixed(1) + "%"; }
   function count(n) { return n.toLocaleString("ko-KR"); }
   function dollars(micro) { return "$" + (micro / 1e6).toFixed(4); }
   function judge(data, name) { return data.judges.filter(function (j) { return j.name === name; })[0]; }
@@ -20,8 +19,8 @@
     box.appendChild(D.el("li", "", "평가용 " + count(data.cases) + "건(맞음 " + count(data.truth.correct) + ", 틀림 " +
       count(data.truth.wrong) + ", 애매 " + count(data.truth.ambiguous) + ")에서 혼자 충분한 판정기는 없었다."));
     box.appendChild(D.el("li", "", "질문 꼴이 모델보다 성적을 더 바꿨다: 같은 Jev가 기본 질문에서 틀린 문구 " +
-      percent(jb.recall) + ", 두 줄 질문에서 " + percent(jt.recall) + "를 잡았다. 두 줄 질문은 맞는 문구 " +
-      percent(jt.false_alarm_rate) + "도 틀렸다고 했다."));
+      jb.recall_text + ", 두 줄 질문에서 " + jt.recall_text + "를 잡았다. 두 줄 질문은 맞는 문구 " +
+      jt.false_alarm_rate_text + "도 틀렸다고 했다."));
     box.appendChild(D.el("li", "", "정규화 규칙은 맞는 문구를 틀렸다고 한 것이 " + norm.false_alarm + "건이지만 틀린 문구 " +
       count(norm.missed) + "건을 “맞음”으로 통과시켰다. 둘을 함께 돌리고 갈린 건만 사람이 보면(짜임 B) 놓친 틀림은 " +
       count(norm.wrong_total) + "건 중 " + b.missed_wrong + "건, 사람 검토는 " + count(b.human_review) + "건이다."));
@@ -33,8 +32,8 @@
       [{ label: "판정기" }, { label: "잡은 비율(틀린 문구)" }, { label: "잘못 잡은 비율(맞는 문구)" },
        { label: "판단 못 함(틀림/맞음 건)" }],
       data.judges.map(function (j) {
-        return [{ text: j.name }, { text: percent(j.recall) + " (" + j.caught + "/" + j.wrong_total + ")", cls: "num" },
-          { text: percent(j.false_alarm_rate) + " (" + j.false_alarm + "/" + j.correct_total + ")", cls: "num" },
+        return [{ text: j.name }, { text: j.recall_text + " (" + j.caught + "/" + j.wrong_total + ")", cls: "num" },
+          { text: j.false_alarm_rate_text + " (" + j.false_alarm + "/" + j.correct_total + ")", cls: "num" },
           { text: j.unknown_on_wrong + "/" + j.unknown_on_correct, cls: "num" }];
       }));
   }

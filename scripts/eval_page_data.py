@@ -10,7 +10,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
-from maintenance_audit.evalset.metrics import noul_to_preds  # noqa: E402
+from maintenance_audit.evalset.metrics import noul_to_preds, percent_text  # noqa: E402
 
 EVALSET_DIR = REPO_ROOT / "data" / "fixtures" / "evalset"
 EVAL_SPLIT = "eval"
@@ -91,6 +91,14 @@ def _sample_row(case, answers):
             "answers": [{"judge": name, **answers[name][case["case_id"]]} for name in JUDGE_ORDER]}
 
 
+def _judge_row(name, overall):
+    """보이는 비율은 여기서 건수로 한 번만 반올림한다. 페이지 JS는 글자를 그대로 보인다."""
+    row = {"name": name, **{k: overall[k] for k in OVERALL_KEYS}}
+    row["recall_text"] = percent_text(overall["caught"], overall["wrong_total"])
+    row["false_alarm_rate_text"] = percent_text(overall["false_alarm"], overall["correct_total"])
+    return row
+
+
 def eval_page_data():
     summary = _read_json(EVALSET_DIR / "summary.json")
     cases = _eval_cases()
@@ -99,8 +107,7 @@ def eval_page_data():
     cascade = summary["cascade"][CASCADE_PAIR]
     return {
         "cases": summary["cases"], "truth": summary["truth"], "threshold": summary["threshold"],
-        "judges": [{"name": name, **{k: summary["judges"][name]["overall"][k] for k in OVERALL_KEYS}}
-                   for name in JUDGE_ORDER],
+        "judges": [_judge_row(name, summary["judges"][name]["overall"]) for name in JUDGE_ORDER],
         "cascade_pair": CASCADE_PAIR,
         "shapes": [{"id": label, **{k: cascade[shape][k] for k in CASCADE_KEYS}}
                    for label, shape in CASCADE_SHAPES],

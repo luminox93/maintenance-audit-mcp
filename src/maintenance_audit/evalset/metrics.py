@@ -3,6 +3,8 @@
 preds: {case_id: "correct" | "wrong" | "unknown"}. 모델의 응답 없음은 unknown으로 둔다.
 """
 
+from fractions import Fraction
+
 from ..constants import EVAL_PREDICTIONS, EVAL_TRUTHS
 
 BIN_WIDTH = 0.1
@@ -10,7 +12,18 @@ SWEEP = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9)
 
 
 def _ratio(part, whole):
-    return round(part / whole, 4) if whole else None
+    """반올림하지 않은 비율. 보이는 자리에서 percent_text로 건수에서 한 번만 반올림한다."""
+    return part / whole if whole else None
+
+
+def percent_text(part, whole, digits=1):
+    """건수에서 한 번만 반올림한 백분율 글자(반은 올림). 217/643 → '33.7%'."""
+    if not whole:
+        return "—"
+    scaled = Fraction(part * 100 * 10 ** digits, whole)
+    rounded = int(scaled + Fraction(1, 2))
+    whole_part, rest = divmod(rounded, 10 ** digits)
+    return f"{whole_part}.{rest:0{digits}d}%" if digits else f"{whole_part}%"
 
 
 def confusion(cases, preds):
@@ -64,8 +77,8 @@ def noul_to_preds(cases, nouls, threshold):
 
 
 def _bin_index(value, count):
-    """0.6 같은 경계값이 부동소수 오차로 아래 구간에 들어가지 않게 정수로 센다. 1.0은 마지막 구간."""
-    return min(int(round(value * 1000)) * count // 1000, count - 1)
+    """noul 값을 적힌 십진수 그대로 분수로 바꿔 구간을 센다(0.6은 0.6~0.7, 0.1997은 0.1~0.2). 1.0은 마지막 구간."""
+    return min(int(Fraction(repr(value)) * count), count - 1)
 
 
 def calibration(cases, nouls):

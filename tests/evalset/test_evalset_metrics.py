@@ -19,7 +19,7 @@ def test_rates_hand_counted():
     assert (r["caught"], r["unknown_on_wrong"], r["missed"]) == (2, 1, 1)
     assert (r["false_alarm"], r["unknown_on_correct"]) == (1, 1)
     assert r["recall"] == 0.5 and r["blocked"] == 0.75
-    assert r["false_alarm_rate"] == 0.25 and r["precision"] == round(2 / 3, 4)
+    assert r["false_alarm_rate"] == 0.25 and r["precision"] == 2 / 3
 
 
 def test_confusion_and_ambiguous():
@@ -48,6 +48,17 @@ def test_calibration_bins():
     assert bins[0.5]["n"] == 1 and bins[0.5]["actually_correct"] == 0   # c6
     assert bins[0.3]["n"] == 0                                          # c8은 애매라 뺌
     assert sum(b["n"] for b in bins.values()) == 7                      # c7 응답 없음
+
+
+def test_bin_index_keeps_written_decimal():
+    # 셋째 자리로 먼저 반올림하던 결함: 0.1997이 0.2~0.3, 0.8999가 0.9~1.0으로 갔다
+    assert [metrics._bin_index(v, 10) for v in (0.1997, 0.8999, 0.6, 0.7, 1.0)] == [1, 8, 6, 7, 9]
+
+
+def test_percent_text_rounds_once_from_counts():
+    # 소수 넷째 자리로 먼저 자르면 217/643이 0.3375 → 33.8%가 되던 결함
+    assert [metrics.percent_text(p, w) for p, w in ((217, 643), (4, 131), (1, 16), (0, 5))] == \
+        ["33.7%", "3.1%", "6.3%", "0.0%"]
 
 
 def test_threshold_sweep_moves_both_rates():
