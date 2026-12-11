@@ -97,6 +97,7 @@ pytest
 - `docs/close-pipeline.md`: 흐름도, 단계별 입력·출력, 틀림 종류 5가지
 - `docs/ai-workflow.md`: 만드는 에이전트와 검사 에이전트를 나눈 방식, 지시문 견본
 - `docs/mcp-client-config.example.json`: MCP 클라이언트 설정 견본
+- `apps-script/`: 휴대폰 정비 기록 폼 예제. 배포해 시험하지 않았다. 순수 함수만 `node --test`로 시험했다(8개 통과).
 
 ## 만든 방식
 
