@@ -11,7 +11,7 @@
 **[데모 페이지 열기](https://luminox93.github.io/maintenance-audit-mcp/)** (저장소의 `docs/index.html`과 같은 파일, 약 398 KB)
 
 - 첫 화면은 저장된 결과(질문 6개 → 도구 호출 → 표 답, 파이프라인 요약)를 바로 보인다. 값은 분야별 `demo_results.json`이다.
-- "실행 환경 켜기"를 누르면 브라우저 안 Python(Pyodide, 판 번호 고정)이 페이지 안에 넣은 저장소 파일을 실행한다. 작성 환경에서 첫 실행 준비까지 2초 안팎(1.3~2.1초) 걸렸다(직접 잰 값, 인터넷 속도에 따라 다름).
+- "실행 환경 켜기"를 누르면 브라우저 안 Python(Pyodide, 판 번호 고정)이 페이지 안에 넣은 저장소 파일을 실행한다. 작성 환경에서 첫 실행 준비까지 2초 안팎(1.2~2.1초) 걸렸다(직접 잰 값, 인터넷 속도에 따라 다름).
 - 분야 고르기(정비 기록 / 상품 정보 검수)를 바꾸면 네 실험대(도구 6개, 읽기 전용 SQL, 문구 검사기, 파이프라인)가 그 분야의 같은 Python 코드로 돈다.
 - MCP 프로토콜(stdio 서버)은 브라우저에서 띄우지 않는다. 서버가 등록하는 도구 함수를 직접 부른다. 프로토콜까지는 `scripts/demo_client.py`로 확인한다.
 - 실행에 쓰는 바깥 자원은 판 번호를 고정한 Pyodide 주소 하나다(압축 기준 약 6 MB). 받지 못하면 저장된 결과 보기만 남고, 화면에 그 사실을 밝힌다.
@@ -48,7 +48,7 @@
 | AI 판정 보조 | `pipeline/second_opinion.py`, `scripts/run_second_opinion.py` | 아래 두 번째 판정기 결과, `docs/second-opinion.md` |
 | 오류 패턴 분석 | 도구 `recurrence_check`·`listing_repeat_rejections`, `docs/media/*.svg` | `python scripts/plot_recurrence.py` |
 | 휴대폰 입력 | `apps-script/` | 아래 기록 폼 |
-| 엑셀·Tableau | `src/maintenance_audit/export/`, `docs/tableau-dashboard.md` | 아래 내보내기 |
+| 엑셀 | `src/maintenance_audit/export/`, `scripts/export_to_excel_graph.py` | 아래 내보내기의 실제 실행 출력과 보기 전용 링크 |
 | 문서 전달·교육 | `docs/manual.md`, `docs/ai-workflow.md` | 문서대로 따라 하기 |
 
 ## 실행 방법
@@ -138,21 +138,31 @@ V-05                 | banned_phrase        | 3                    | 2025-01-12T
 
 ## 내보내기: 엑셀(Microsoft Graph)·Tableau
 
-두 스크립트는 파이프라인 결과를 사람이 보는 표로 옮긴다. 실행하려면 각 서비스 계정이 필요하다.
-
-- `scripts/export_to_excel_graph.py`: Microsoft Graph API로 OneDrive에 엑셀 통합 문서를 쓰고, 다시 읽어 행 수·칸 값을 대조한 뒤 보기 전용 링크를 만든다. 로그인은 기기 코드 흐름이다(화면에 뜬 주소에서 코드를 넣고 로그인). 개인 계정에서 통합 문서 API가 막히면 다 채운 `.xlsx`를 올리고 다시 내려받아 대조하는 방식으로 저절로 바꾼다.
+- `scripts/export_to_excel_graph.py`: Microsoft Graph API로 OneDrive에 엑셀 통합 문서를 쓰고, 다시 읽어 행 수·칸 값을 대조한 뒤 보기 전용 링크를 만든다. 로그인은 기기 코드 흐름이다(화면에 뜬 주소에서 코드를 넣고 로그인). 개인 Microsoft 계정과 그 계정의 앱 등록으로 실제로 돌렸다.
 
   ```bash
   GRAPH_CLIENT_ID=<앱 등록의 클라이언트 ID> python scripts/export_to_excel_graph.py
   ```
 
-- `scripts/export_tableau_data.py`: Tableau Public용 긴 꼴 CSV 네 개(재발, 어긋남, 파이프라인 단계, 닫는 문구 틀림)를 `build/tableau/`에 만든다. 시트 네 개와 대시보드 하나를 만드는 차례는 `docs/tableau-dashboard.md`에 있다.
+  실제 실행 출력:
+
+  ```text
+  방식: workbook
+  시트 pipeline: 쓴 행 12, 읽은 행 12, 맞음
+  시트 mismatch: 쓴 행 9, 읽은 행 9, 맞음
+  ```
+
+  결과 통합 문서: [보기 전용 링크](https://1drv.ms/x/c/6cb95ef383eaa1eb/IQBAS5QIDldIQIceG8VeQXGZAWAtvDZr4vddWPRviyecSno)(로그인 없이 열림).
+
+  공식 문서는 개인 OneDrive에서 통합 문서 API가 안 된다고 적지만 이번 실행에서는 통했다(방식 `workbook`, 칸 쓰기 API). 그래서 스크립트는 먼저 통합 문서 API를 해 보고, 막히면 다 채운 `.xlsx`를 올리고 다시 내려받아 대조하는 방식(`file`)으로 내려간다.
+
+- `scripts/export_tableau_data.py`: Tableau Public용 데이터 내보내기 스크립트다. 긴 꼴 CSV 네 개(재발, 어긋남, 파이프라인 단계, 닫는 문구 틀림)를 `build/tableau/`에 만든다. 시트 네 개와 대시보드 하나를 만드는 차례는 `docs/tableau-dashboard.md`에 있다.
 
   ```bash
   python scripts/export_tableau_data.py
   ```
 
-- 요청 꼴·응답 처리는 전송을 갈아 끼운 시험으로 확인한다(`tests/test_export_graph.py`, `tests/test_export_tables.py`).
+- 요청 꼴·응답 처리와 막혔을 때 내려가는 길은 전송을 갈아 끼운 시험으로 확인한다(`tests/test_export_graph.py`, `tests/test_export_tables.py`).
 
 ## 문서
 
@@ -160,7 +170,7 @@ V-05                 | banned_phrase        | 3                    | 2025-01-12T
 - `docs/close-pipeline.md`: 정비 기록 닫는 문구 파이프라인(흐름도, 단계별 입력·출력, 틀림 종류 5가지)
 - `docs/listing-pipeline.md`: 상품 정보 검수 판정 파이프라인(규칙표, 틀린 판정 6가지)
 - `docs/second-opinion.md`: 두 번째 판정기 설치·실행 기록
-- `docs/tableau-dashboard.md`: Tableau Public 대시보드 만드는 차례
+- `docs/tableau-dashboard.md`: Tableau Public 대시보드 만드는 차례(데이터 내보내기 스크립트 다음 단계)
 - `docs/ai-workflow.md`: 만드는 에이전트와 검사 에이전트를 나눈 방식, 지시문 견본
 - `docs/mcp-client-config.example.json`: MCP 클라이언트 설정 견본
 
