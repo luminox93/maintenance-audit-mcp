@@ -94,7 +94,7 @@ a { color: var(--accent); }
 <header>
   <p class="kicker">포트폴리오 데모 · 정적 페이지</p>
   <h1>정비 기록 감사 MCP</h1>
-  <p class="notice" role="note"><strong>가짜 데이터 예제.</strong> 장비·부품·요청·날짜는 모두 씨앗 값 <span data-bind="seed"></span>으로 만든 가짜 자료다. 실제 현장 자료가 아니다.</p>
+  <p class="notice" role="note"><strong>가짜 데이터 예제.</strong> 장비·부품·요청·날짜는 모두 seed 값 <span data-bind="seed"></span>으로 만든 가짜 자료다. 실제 현장 자료가 아니다.</p>
   <ol class="summary">
     <li>가짜 정비 자료(장비 <span data-bind="counts.equipment"></span>대, 정비 요청 <span data-bind="counts.maintenance_request"></span>건, 정비 기록 <span data-bind="counts.maintenance_record"></span>건)를 SQLite에 넣고, 읽기 전용 MCP 도구 <span data-bind="questions.length"></span>개로 질문에 답한다.</li>
     <li>닫는 문구 초안 <span data-bind="pipeline.drafts"></span>건을 판정 → 독립 검사 → 실행 → 사후 검사 순서로 처리한다. 독립 검사가 틀린 문구 <span data-bind="pipeline.check.failed"></span>건을 잡았고, 사후 검사에서 틀린 실행은 <span data-bind="pipeline.post_check.wrong_executions"></span>건이다.</li>

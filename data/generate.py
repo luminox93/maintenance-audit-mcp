@@ -1,4 +1,4 @@
-"""가짜 자료 생성 진입점. 씨앗이 고정이라 몇 번을 돌려도 결과가 같다.
+"""가짜 자료 생성 진입점. seed 값이 고정이라 몇 번을 돌려도 결과가 같다.
 
 사용: python data/generate.py
 결과: data/fixtures/ 아래 고정 파일 3개, data/maintenance.db

@@ -18,7 +18,7 @@ pip install -e ".[dev]"
 python data/generate.py
 ```
 
-성공 표시: 아홉 줄이 나온다. `equipment: 10`, `maintenance_request: 40`, `part: 15`, `maintenance_record: 60`, `correction: 3`, `part_movement: 35`, `part_request: 12`, `close_draft: 12`, `sheet_row: 60`. 씨앗 값이 고정이라 매번 같다.
+성공 표시: 아홉 줄이 나온다. `equipment: 10`, `maintenance_request: 40`, `part: 15`, `maintenance_record: 60`, `correction: 3`, `part_movement: 35`, `part_request: 12`, `close_draft: 12`, `sheet_row: 60`. seed 값이 고정이라 매번 같다.
 
 ## 3. 시험
 

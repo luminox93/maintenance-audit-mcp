@@ -42,7 +42,7 @@ def test_counts_match_contract_and_database(conn, planted):
 
 
 def test_generation_is_reproducible_and_committed(generated, tmp_path):
-    """같은 씨앗이면 같은 파일. 저장소에 올린 고정 파일도 생성 결과와 같아야 한다."""
+    """같은 seed 값이면 같은 파일. 저장소에 올린 고정 파일도 생성 결과와 같아야 한다."""
     write_outputs(tmp_path, tmp_path / "again.db")
     for name in FIXTURE_FILES:
         fresh = (generated["dir"] / name).read_bytes()
