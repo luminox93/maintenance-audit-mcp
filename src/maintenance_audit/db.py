@@ -38,20 +38,29 @@ def connect_writable(path):
     return conn
 
 
-def create_schema(conn):
-    conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
+def create_schema(conn, schema_path=SCHEMA_PATH):
+    conn.executescript(Path(schema_path).read_text(encoding="utf-8"))
 
 
-def load_query(name):
-    return (QUERY_DIR / f"{name}.sql").read_text(encoding="utf-8")
+def load_query(name, query_dir=QUERY_DIR):
+    return (Path(query_dir) / f"{name}.sql").read_text(encoding="utf-8")
 
 
-def run_query(conn, name, params=None):
-    """sql/queries/<name>.sql을 이름 붙은 매개변수로 돌려 dict 목록을 돌려준다."""
-    cursor = conn.execute(load_query(name), params or {})
+def run_query(conn, name, params=None, query_dir=QUERY_DIR):
+    """<query_dir>/<name>.sql을 이름 붙은 매개변수로 돌려 dict 목록을 돌려준다."""
+    cursor = conn.execute(load_query(name, query_dir), params or {})
     return [dict(row) for row in cursor.fetchall()]
 
 
 def run_sql(conn, sql, params=None):
     cursor = conn.execute(sql, params or {})
     return [dict(row) for row in cursor.fetchall()]
+
+
+def insert_rows(conn, table, rows):
+    """dict 행 목록을 표에 넣는다. 칸 이름은 첫 행의 키 차례를 따른다."""
+    if not rows:
+        return
+    columns = list(rows[0])
+    sql = f"INSERT INTO {table} ({', '.join(columns)}) VALUES ({', '.join('?' * len(columns))})"
+    conn.executemany(sql, [tuple(row[c] for c in columns) for row in rows])

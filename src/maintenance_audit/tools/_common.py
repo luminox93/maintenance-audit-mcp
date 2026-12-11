@@ -20,10 +20,13 @@ def error_result(detail):
     return {"error": INVALID_INPUT_ERROR, "detail": detail}
 
 
-def read_rows(fetch):
-    """읽기 전용 연결을 열어 fetch(conn)을 돌리고 닫는다. 입력 오류는 오류 꼴로 바꾼다."""
+def read_rows(fetch, db_path=None):
+    """읽기 전용 연결을 열어 fetch(conn)을 돌리고 닫는다. 입력 오류는 오류 꼴로 바꾼다.
+
+    db_path가 없으면 정비 자료 경로(환경 변수 → 기본 경로)를 쓴다.
+    """
     try:
-        conn = connect_readonly()
+        conn = connect_readonly(db_path)
     except FileNotFoundError as exc:
         raise RuntimeError(str(exc)) from exc
     try:

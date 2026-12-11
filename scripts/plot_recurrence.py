@@ -10,11 +10,9 @@ from pathlib import Path
 
 from maintenance_audit.constants import QUERY_RECURRENCE, RECURRENCE_WINDOW_DAYS, SYMPTOMS
 from maintenance_audit.db import connect_readonly, run_query
+from maintenance_audit.svg_bars import render_bar_svg
 
 OUTPUT_PATH = Path(__file__).resolve().parents[1] / "docs" / "media" / "recurrence.svg"
-WIDTH, ROW_HEIGHT, LEFT, RIGHT, TOP = 560, 34, 110, 40, 56
-BAR_UNIT = 120
-BAR_COLOR, TEXT_COLOR, GRID_COLOR = "#2f6f9f", "#222222", "#dddddd"
 
 
 def count_by_symptom(db_path=None):
@@ -28,27 +26,8 @@ def count_by_symptom(db_path=None):
 
 
 def render_svg(counts):
-    height = TOP + ROW_HEIGHT * len(counts) + 24
     title = f"증상별 재발 건수 (정비 뒤 {RECURRENCE_WINDOW_DAYS}일 안에 같은 장비·같은 증상으로 다시 열린 요청)"
-    parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" '
-        f'viewBox="0 0 {WIDTH} {height}" font-family="sans-serif" font-size="13">',
-        f'<title>{title}</title>',
-        f'<rect width="{WIDTH}" height="{height}" fill="#ffffff"/>',
-        f'<text x="12" y="24" fill="{TEXT_COLOR}" font-size="14" font-weight="bold">{title}</text>',
-    ]
-    for index, (symptom, count) in enumerate(counts):
-        y = TOP + index * ROW_HEIGHT
-        parts.append(f'<line x1="{LEFT}" y1="{y + ROW_HEIGHT}" x2="{WIDTH - RIGHT}" '
-                     f'y2="{y + ROW_HEIGHT}" stroke="{GRID_COLOR}"/>')
-        parts.append(f'<text x="{LEFT - 8}" y="{y + 21}" text-anchor="end" '
-                     f'fill="{TEXT_COLOR}">{symptom}</text>')
-        parts.append(f'<rect x="{LEFT}" y="{y + 6}" width="{count * BAR_UNIT}" height="22" '
-                     f'fill="{BAR_COLOR}"/>')
-        parts.append(f'<text x="{LEFT + count * BAR_UNIT + 8}" y="{y + 22}" '
-                     f'fill="{TEXT_COLOR}">{count}건</text>')
-    parts.append("</svg>")
-    return "\n".join(parts) + "\n"
+    return render_bar_svg(title, counts)
 
 
 def main():

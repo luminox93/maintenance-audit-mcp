@@ -4,11 +4,11 @@ import csv
 import json
 from pathlib import Path
 
-from ..db import connect_writable, create_schema
+from ..db import connect_writable, create_schema, insert_rows
 from .dataset import SHEET_COLUMNS, SOURCE_TABLES, build_dataset
 
 
-def _dump_json(path, value):
+def dump_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
@@ -19,14 +19,6 @@ def _write_sheet_csv(path, rows):
         writer.writerows(rows)
 
 
-def _insert(conn, table, rows):
-    if not rows:
-        return
-    columns = list(rows[0])
-    sql = f"INSERT INTO {table} ({', '.join(columns)}) VALUES ({', '.join('?' * len(columns))})"
-    conn.executemany(sql, [tuple(row[c] for c in columns) for row in rows])
-
-
 def write_database(db_path, source, sheet):
     db_path = Path(db_path)
     if db_path.exists():
@@ -35,8 +27,8 @@ def write_database(db_path, source, sheet):
     try:
         create_schema(conn)
         for table in SOURCE_TABLES:
-            _insert(conn, table, source[table])
-        _insert(conn, "sheet_row", [{c: row[c] for c in SHEET_COLUMNS} for row in sheet])
+            insert_rows(conn, table, source[table])
+        insert_rows(conn, "sheet_row", [{c: row[c] for c in SHEET_COLUMNS} for row in sheet])
         conn.commit()
     finally:
         conn.close()
@@ -48,8 +40,8 @@ def write_outputs(fixture_dir, db_path):
     fixture_dir.mkdir(parents=True, exist_ok=True)
     source, sheet, planted = build_dataset()
     sheet = [{c: row[c] for c in SHEET_COLUMNS} for row in sheet]
-    _dump_json(fixture_dir / "source.json", source)
+    dump_json(fixture_dir / "source.json", source)
     _write_sheet_csv(fixture_dir / "maintenance_sheet.csv", sheet)
-    _dump_json(fixture_dir / "planted.json", planted)
+    dump_json(fixture_dir / "planted.json", planted)
     write_database(db_path, source, sheet)
     return planted
