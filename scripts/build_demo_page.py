@@ -2,7 +2,7 @@
 
 사용: python scripts/build_demo_page.py
 틀 docs/page/template.html에 CSS 조각, JS 조각, 두 분야의 결과 요약(demo_results.json),
-두 번째 판정기 실제 실행 결과, 브라우저 안 Python(Pyodide)이 실행할 저장소 파일을 그대로 넣는다.
+두 번째 판정기 실제 실행 결과, 대량 평가 요약과 종류별 표본, 브라우저 안 Python(Pyodide)이 실행할 저장소 파일을 그대로 넣는다.
 `file://`로 열어도, 정적 호스팅에서도 돈다. 같은 입력이면 같은 결과가 나온다.
 """
 
@@ -10,13 +10,16 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from eval_page_data import eval_page_data  # noqa: E402
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PAGE_DIR = REPO_ROOT / "docs" / "page"
 TEMPLATE_PATH = PAGE_DIR / "template.html"
 STYLE_PATHS = (PAGE_DIR / "style.css", PAGE_DIR / "lab.css")
 # JS 조각은 이 차례로 이어 붙인다(뒤 조각이 앞 조각의 함수를 쓴다).
 SCRIPT_PATHS = tuple(PAGE_DIR / "js" / name for name in (
-    "dom.js", "domains.js", "domain.js", "runtime.js", "stored.js", "second_opinion.js", "lab_tools.js", "lab_sql.js", "lab_close.js",
+    "dom.js", "domains.js", "domain.js", "runtime.js", "stored.js", "second_opinion.js", "eval_section.js", "lab_tools.js", "lab_sql.js", "lab_close.js",
     "lab_pipeline.js", "main.js"))
 RESULTS_PATH = REPO_ROOT / "data" / "fixtures" / "demo_results.json"
 LISTING_RESULTS_PATH = REPO_ROOT / "data" / "fixtures" / "listing" / "demo_results.json"
@@ -44,6 +47,7 @@ LISTING_DATA_MARK = "__LISTING_DATA__"
 OPINION_MARK = "__SECOND_OPINION_DATA__"
 OPINION_JEV_MARK = "__SECOND_OPINION_JEV__"
 FILES_MARK = "__REPO_FILES__"
+EVAL_MARK = "__EVAL_DATA__"
 
 
 def embed_json(data, indent=1):
@@ -102,6 +106,7 @@ def build_page():
     page = replace_once(page, OPINION_MARK, embed_json(_read_json(SECOND_OPINION_PATH), indent=None))
     page = replace_once(page, OPINION_JEV_MARK,
                         embed_json(jev_comparison(_read_json(SECOND_OPINION_JEV_PATH)), indent=None))
+    page = replace_once(page, EVAL_MARK, embed_json(eval_page_data(), indent=None))
     page = replace_once(page, FILES_MARK, embed_json(repo_files(), indent=None))
     return page
 

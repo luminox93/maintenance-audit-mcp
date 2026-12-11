@@ -3,7 +3,7 @@
 사용: python scripts/check_demo_page.py [--shots 폴더]
 확인: 실행 환경 켜기, 도구 6개 예시 = demo_results.json, 틀린 입력 오류 꼴, SQL 쓰기 실패,
 불변 트리거 오류, 닫는 문구 검사기 통과·걸림(planted.json), 파이프라인 수치, 상품 정보 검수 분야의
-같은 확인(check_demo_listing.py), 두 번째 판정기 표, 콘솔 오류 0,
+같은 확인(check_demo_listing.py), 두 번째 판정기 표, 평가 절(check_demo_eval.py), 콘솔 오류 0,
 오프라인일 때 저장된 결과 보기로 내려감. 인터넷(고정한 Pyodide 주소)이 필요하다.
 --shots를 주면 좁은 화면(360px) 밝은·어두운 갈무리를 그 폴더에 둔다.
 """
@@ -18,6 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cdp_pipe import Chrome, CdpError  # noqa: E402
 from check_demo_listing import check_listing, check_second_opinion  # noqa: E402
+from check_demo_eval import check_eval  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PAGE_PATH = REPO_ROOT / "docs" / "index.html"
@@ -189,6 +190,7 @@ def run_online(chrome, fixtures, shots):
         check_listing(c, *fixtures["listing"])
         c.act([("click", "#pipeline-run")], "#pipeline-live")
     check_second_opinion(c, fixtures["opinion"], fixtures["opinion_jev"])
+    check_eval(c)
     errors = chrome.errors(session)
     c.expect("콘솔 오류 0", not errors, "; ".join(errors))
     if shots:

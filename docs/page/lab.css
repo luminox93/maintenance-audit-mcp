@@ -65,3 +65,5 @@ details.raw pre { max-height: 22rem; overflow: auto; font-size: 12px; }
 .domain-bar { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--line); margin: 0.6rem 0 0; }
 .domain-picker { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1.2rem; margin: 0; padding: 0.45rem 0; }
 .domain-picker legend { float: left; margin: 0 0.4rem 0 0; }
+.eval-sample { margin: 0 0 1.6rem; }
+.eval-text { background: var(--code-bg); padding: 0.6rem 0.8rem; border-radius: 4px; overflow-wrap: anywhere; }

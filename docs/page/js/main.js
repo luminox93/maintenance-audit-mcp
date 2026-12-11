@@ -10,6 +10,7 @@
     D.initCloseLab();
     D.initPipelineLab();
     D.initSecondOpinion();
+    D.initEvalSection();
     D.applyDomain();
     document.documentElement.setAttribute("data-ready", "yes");
   } catch (err) {

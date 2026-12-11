@@ -20,6 +20,7 @@ PAGE_LINKS = {
     "https://script.google.com/macros/s/AKfycbx17uKeWQpv5cXE3XMu-gQOOyE9j2nZi6fxAuN-b5HHlqjQCgpMewYnTci21-mdzrQr/exec",
     "https://docs.google.com/spreadsheets/d/1huj5yk9sZvJnyfIDpZOElpm0QVTmQuIIMi3KG2hd25k/edit",
     REPO_DOC + "second-opinion.md",
+    REPO_DOC + "evaluation.md",
 }
 
 

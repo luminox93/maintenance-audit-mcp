@@ -127,14 +127,31 @@
   <div class="scroll"><table id="opinion-attempts"></table></div>
 </section>
 
+<section id="evaluation" aria-labelledby="eval-title">
+  <h2 id="eval-title">8. 대량 가짜 자료 평가: 규칙 검사 대 판정 모델</h2>
+  <p class="aside">틀림 종류 분류표를 따라 닫는 문구를 정답과 함께 만들고, 평가용 건으로 판정기 여섯 가지(규칙 둘, 모델 둘 × 질문 꼴 둘)를 쟀다. 값은 페이지 안에 넣은 <code>data/fixtures/evalset/summary.json</code>에서 읽는다.</p>
+  <ul id="eval-facts" class="plain"></ul>
+  <p class="aside">한계: 가짜 자료이고, 정답은 생성기가 정했고, 모델 결과는 다시 돌리면 달라진다. 숫자는 실제 정확도가 아니다. 종류별 표·그림·다시 돌리기는 <a href="https://github.com/luminox93/maintenance-audit-mcp/blob/main/docs/evaluation.md">docs/evaluation.md</a>에 있다.</p>
+  <h3>판정기별 성적 (평가용 <span id="eval-count"></span>건)</h3>
+  <p class="aside">모델은 noul 0.5 이상이면 “맞음”이다. 모델은 판단 못 함을 내지 않는다.</p>
+  <div class="scroll"><table id="eval-judges"></table></div>
+  <h3>사람 검토 짜임 (<span id="eval-pair"></span>)</h3>
+  <p class="aside">짜임 A: 규칙이 판단 못 한 건만 모델에 묻고 모델 답으로 닫는다. 짜임 B: 모든 건을 모델에도 묻고, 규칙과 모델이 갈리면 사람이 본다(사람은 정답을 안다고 둔 계산).</p>
+  <div class="scroll"><table id="eval-shapes"></table></div>
+  <h3>표본 보기</h3>
+  <p class="aside">종류마다 평가용에서 번호가 앞선 <span id="eval-per-kind"></span>건만 넣었다. 점 색: 정답과 같은 답은 초록, 다른 답은 빨강(애매는 색 없음).</p>
+  <div class="field"><label for="eval-kind">틀림 종류</label><select id="eval-kind"></select></div>
+  <div id="eval-samples" aria-live="polite"></div>
+</section>
+
 <section id="record-form" aria-labelledby="form-title">
-  <h2 id="form-title">8. 휴대폰 기록 폼 (Apps Script)</h2>
+  <h2 id="form-title">9. 휴대폰 기록 폼 (Apps Script)</h2>
   <p>휴대폰 기록 폼은 실제 구글 Apps Script 웹 앱으로 배포해 시험했다. <a href="https://script.google.com/macros/s/AKfycbx17uKeWQpv5cXE3XMu-gQOOyE9j2nZi6fxAuN-b5HHlqjQCgpMewYnTci21-mdzrQr/exec">폼 열기</a>에서 한 줄을 보내면 <a href="https://docs.google.com/spreadsheets/d/1huj5yk9sZvJnyfIDpZOElpm0QVTmQuIIMi3KG2hd25k/edit">기록 시트(보기 전용)</a>의 “기록” 탭에 한 줄이 더해진다.</p>
   <p class="aside">공개 폼이라 시트 500줄, 하루 200건, 같은 내용 연속 제출을 막는다. 글은 칸마다 500자까지이고, 수식으로 읽힐 글은 글자 그대로 저장한다. 코드는 저장소의 <code>apps-script/</code>에 있다.</p>
 </section>
 
 <section id="run" aria-labelledby="run-title">
-  <h2 id="run-title">9. 내 컴퓨터에서 돌리기</h2>
+  <h2 id="run-title">10. 내 컴퓨터에서 돌리기</h2>
   <pre><code>pip install -e ".[dev]"
 python data/generate.py
 python -m maintenance_audit.listing.generate
@@ -146,6 +163,7 @@ python scripts/demo_client.py</code></pre>
 <script id="demo-data-listing" type="application/json">__LISTING_DATA__</script>
 <script id="second-opinion-data" type="application/json">__SECOND_OPINION_DATA__</script>
 <script id="second-opinion-jev" type="application/json">__SECOND_OPINION_JEV__</script>
+<script id="eval-data" type="application/json">__EVAL_DATA__</script>
 <script id="repo-files" type="application/json">__REPO_FILES__</script>
 <script>
 /*__SCRIPT__*/
