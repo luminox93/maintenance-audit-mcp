@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-runtime="off">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -87,24 +87,98 @@ a { color: var(--accent); }
   main { padding: 1.5rem 1rem 3rem; }
   h1 { font-size: 1.55rem; }
 }
+/* 실험대: 입력 칸·단추·결과 칸. 색 띠 카드 없이 선과 글색으로만 나눈다. hover는 색만 바꾼다. */
+h4 { font-size: 14px; margin: 1.4rem 0 0.3rem; }
+.field { display: flex; flex-direction: column; gap: 0.15rem; margin: 0.7rem 0; max-width: 40rem; }
+.field label { font-size: 13px; color: var(--ink-soft); }
+.field .hint { font-size: 12px; color: var(--ink-soft); }
+.fields { margin: 0.2rem 0; }
+input[type="text"], select, textarea {
+  font: 14px/1.5 var(--font);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.4rem 0.55rem;
+  width: 100%;
+  max-width: 40rem;
+}
+textarea, input[type="text"] { font-family: var(--mono); font-size: 13px; }
+textarea { resize: vertical; min-height: 9rem; }
+input[aria-invalid="true"] { border-color: var(--bad); color: var(--bad); }
+button {
+  font: 14px/1.4 var(--font);
+  color: var(--paper);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+  margin: 0.15rem 0.3rem 0.15rem 0;
+}
+button:hover { background: var(--ink); border-color: var(--ink); }
+button.quiet { color: var(--accent); background: transparent; }
+button.quiet:hover { color: var(--ink); background: transparent; }
+button:disabled, button:disabled:hover { color: var(--ink-soft); background: transparent; border-color: var(--line); cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.link-button {
+  display: block;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  padding: 0.2rem 0;
+  margin: 0;
+  text-align: left;
+  font-size: 14px;
+}
+.link-button:hover { color: var(--ink); background: none; }
+.examples { margin: 0.2rem 0 0.8rem; }
+.actions { margin: 0.8rem 0; }
+.runtime-line { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: baseline; }
+#runtime-status { font-size: 14px; color: var(--ink-soft); }
+[data-runtime="ready"] #runtime-status { color: var(--ok); }
+[data-runtime="failed"] #runtime-status { color: var(--bad); }
+.result { margin: 1rem 0 0; padding-top: 0.6rem; border-top: 1px solid var(--line); }
+.result[data-state="idle"] { display: none; }
+.verdict { font-weight: 600; margin: 0.4rem 0; }
+.error-box pre { color: var(--bad); }
+details.raw { margin: 0.6rem 0 0; }
+details.raw summary { font-size: 13px; color: var(--ink-soft); cursor: pointer; }
+details.raw summary:hover { color: var(--accent); }
+details.raw pre { max-height: 22rem; overflow: auto; font-size: 12px; }
+.result pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
 <main>
 <header>
-  <p class="kicker">포트폴리오 데모 · 정적 페이지</p>
+  <p class="kicker">포트폴리오 데모 · 정적 페이지 · 브라우저 안 실행</p>
   <h1>정비 기록 감사 MCP</h1>
   <p class="notice" role="note"><strong>가짜 데이터 예제.</strong> 장비·부품·요청·날짜는 모두 seed 값 <span data-bind="seed"></span>으로 만든 가짜 자료다. 실제 현장 자료가 아니다.</p>
   <ol class="summary">
     <li>가짜 정비 자료(장비 <span data-bind="counts.equipment"></span>대, 정비 요청 <span data-bind="counts.maintenance_request"></span>건, 정비 기록 <span data-bind="counts.maintenance_record"></span>건)를 SQLite에 넣고, 읽기 전용 MCP 도구 <span data-bind="questions.length"></span>개로 질문에 답한다.</li>
     <li>닫는 문구 초안 <span data-bind="pipeline.drafts"></span>건을 판정 → 독립 검사 → 실행 → 사후 검사 순서로 처리한다. 독립 검사가 틀린 문구 <span data-bind="pipeline.check.failed"></span>건을 잡았고, 사후 검사에서 틀린 실행은 <span data-bind="pipeline.post_check.wrong_executions"></span>건이다.</li>
-    <li>화면의 모든 수는 페이지 안에 넣은 <code>data/fixtures/demo_results.json</code>에서 읽는다. 기준일은 <span data-bind="as_of"></span>이다.</li>
+    <li>1절과 5절 위쪽의 저장된 결과는 페이지 안에 넣은 <code>data/fixtures/demo_results.json</code>에서 읽는다. 기준일은 <span data-bind="as_of"></span>이다. 2~5절 실험대는 입력을 바꿔 직접 돌린다.</li>
   </ol>
 </header>
 
+<section id="runtime" aria-labelledby="runtime-title">
+  <h2 id="runtime-title">실행 환경</h2>
+  <ul class="plain">
+    <li>실험대는 브라우저 안 Python(Pyodide)에서 저장소의 같은 Python 코드와 같은 SQL을 실행한다. 저장소 파일은 이 페이지 안에 들어 있다.</li>
+    <li>MCP 프로토콜(stdio 서버)은 브라우저에서 띄우지 않는다. 서버가 등록하는 도구 함수를 직접 부른다. 프로토콜까지는 <code>scripts/demo_client.py</code>로 확인한다.</li>
+    <li>바깥 자원은 판 번호를 고정한 Pyodide 하나뿐이다. 받지 못하면 저장된 결과 보기만 쓸 수 있다. 두 번째 판정기는 페이지에서 켜지 않는다.</li>
+  </ul>
+  <p class="runtime-line"><button type="button" id="runtime-start">실행 환경 켜기</button>
+    <span id="runtime-status" role="status" aria-live="polite"></span></p>
+</section>
+
 <section id="questions" aria-labelledby="questions-title">
-  <h2 id="questions-title">1. 질문 → MCP 도구 호출 → 표 답</h2>
-  <p class="aside">질문별 결과 표는 <code>scripts/build_demo_results.py</code>가 도구 함수를 실제로 실행해 저장한 결과다. 페이지는 서버를 실시간으로 부르지 않는다.</p>
+  <h2 id="questions-title">1. 저장된 결과: 질문 → MCP 도구 호출 → 표 답</h2>
+  <p class="aside">질문별 결과 표는 <code>scripts/build_demo_results.py</code>가 도구 함수를 실제로 실행해 저장한 결과다. 실행 환경 없이 바로 보인다.</p>
   <fieldset class="picker">
     <legend>질문 고르기 (방향키로 옮길 수 있음)</legend>
     <div id="question-list"></div>
@@ -112,35 +186,77 @@ a { color: var(--accent); }
   <div id="answer" aria-live="polite"></div>
 </section>
 
+<section id="tool-lab" aria-labelledby="tool-lab-title">
+  <h2 id="tool-lab-title">2. 도구 실험대</h2>
+  <p class="aside">도구를 고르고 입력을 바꿔 실행한다. 틀린 입력은 도구 코드가 돌려주는 오류 꼴을 그대로 보인다.</p>
+  <div class="field"><label for="tool-select">도구</label><select id="tool-select"></select></div>
+  <div id="tool-params" class="fields"></div>
+  <datalist id="mismatch-kinds"><option value="missing_in_sheet"></option><option value="unknown_request"></option><option value="equipment_mismatch"></option><option value="status_mismatch"></option></datalist>
+  <p class="actions"><button type="button" id="tool-run">실행</button></p>
+  <p class="call-label">예시 채우기(1절 질문 6개)</p>
+  <div id="tool-examples" class="examples"></div>
+  <p class="call-label">틀린 입력 예시</p>
+  <div id="tool-wrong-examples" class="examples"></div>
+  <div id="tool-result" class="result" aria-live="polite" data-state="idle"></div>
+</section>
+
+<section id="sql-lab" aria-labelledby="sql-lab-title">
+  <h2 id="sql-lab-title">3. SQL 실험대</h2>
+  <p class="aside">저장소 질의 5개 원문을 고쳐 돌리거나 SQL 한 문장을 새로 쓴다. SQL은 이 브라우저 메모리 안 데이터베이스에만 닿는다. 결과는 200행까지 보인다.</p>
+  <div class="field"><label for="sql-preset">저장소 질의</label><select id="sql-preset"></select></div>
+  <div class="field"><label for="sql-text">SQL 한 문장</label><textarea id="sql-text" rows="9" spellcheck="false"></textarea></div>
+  <div id="sql-params" class="fields"></div>
+  <fieldset class="picker">
+    <legend>연결</legend>
+    <label class="choice"><input type="radio" name="sql-target" id="sql-target-readonly" value="readonly" checked><span class="qtext">읽기 전용 연결(도구와 같은 연결, 쓰기 실패)</span></label>
+    <label class="choice"><input type="radio" name="sql-target" id="sql-target-practice" value="practice"><span class="qtext">쓰기 가능한 연습 복사본(불변 트리거는 살아 있음)</span></label>
+  </fieldset>
+  <p class="actions"><button type="button" id="sql-run">실행</button> <button type="button" id="sql-reset" class="quiet">연습 복사본 다시 만들기</button></p>
+  <div id="sql-examples" class="examples"></div>
+  <div id="sql-result" class="result" aria-live="polite" data-state="idle"></div>
+</section>
+
+<section id="close-lab" aria-labelledby="close-lab-title">
+  <h2 id="close-lab-title">4. 닫는 문구 검사기</h2>
+  <p class="aside">초안을 고르면 다섯 칸으로 나눠 채운다. 칸을 고쳐 검사하면 파이프라인의 독립 검사와 같은 함수가 원자료와 견준다.</p>
+  <div class="field"><label for="close-draft">닫는 문구 초안</label><select id="close-draft"><option value="">초안 고르기 (고르면 실행 환경을 켠다)</option></select></div>
+  <div id="close-fields" class="fields"></div>
+  <p class="actions"><button type="button" id="close-run">검사</button> <button type="button" id="close-fill-expected" class="quiet">맞는 값 채우기</button> <button type="button" id="close-restore" class="quiet">원래 초안으로</button></p>
+  <div id="close-result" class="result" aria-live="polite" data-state="idle"></div>
+</section>
+
 <section id="pipeline" aria-labelledby="pipeline-title">
-  <h2 id="pipeline-title">2. 닫는 문구 판정·검사 파이프라인</h2>
+  <h2 id="pipeline-title">5. 닫는 문구 판정·검사 파이프라인</h2>
+  <h3>저장된 결과</h3>
   <ol id="pipeline-flow" class="flow"></ol>
-  <h3>검사 없이 실행했다면</h3>
+  <h4>검사 없이 실행했다면</h4>
   <p class="aside">같은 원자료 복사본에서 판정이 닫음인 초안을 검사 없이 모두 실행해 비교했다. 두 줄 모두 저장소 실행 결과다.</p>
   <div class="scroll"><table id="pipeline-compare"></table></div>
-  <h3>독립 검사가 잡은 틀린 칸</h3>
-  <p class="aside">독립 검사는 초안 문구 속 값을 원자료와 칸마다 대조한다.</p>
+  <h4>독립 검사가 잡은 틀린 칸</h4>
   <div class="scroll"><table id="pipeline-failures"></table></div>
+  <h3>브라우저 안에서 돌리기</h3>
+  <p class="aside">원본 데이터베이스를 복사한 두 파일(검사 뒤 실행, 검사 없이 실행)에서 돌린다. 원본은 바뀌지 않는다.</p>
+  <p class="actions"><button type="button" id="pipeline-run">파이프라인 실행</button> <button type="button" id="pipeline-reset" class="quiet">처음 상태로</button></p>
+  <div id="pipeline-live" class="result" aria-live="polite" data-state="idle"></div>
 </section>
 
 <section id="transfer" aria-labelledby="transfer-title">
-  <h2 id="transfer-title">3. 상품 정보 검수로 옮기면 (추정)</h2>
+  <h2 id="transfer-title">6. 상품 정보 검수로 옮기면 (추정)</h2>
   <p class="aside"><strong>추정.</strong> 대응 표는 같은 구조를 옮길 때의 설계 추정이다. 상품 자료로 시험하지 않았다. 실제 규제·인증 체계 이름은 쓰지 않았다.</p>
   <div class="scroll"><table id="transfer-table"></table></div>
 </section>
 
 <section id="second-opinion" aria-labelledby="second-title">
-  <h2 id="second-title">4. 두 번째 판정기 (선택 기능)</h2>
+  <h2 id="second-title">7. 두 번째 판정기 (선택 기능)</h2>
   <ul class="plain">
-    <li><strong>기본 꺼짐.</strong> 환경 변수 <code>SECOND_OPINION_BASE_URL</code>이 있을 때만 켜진다.</li>
+    <li><strong>기본 꺼짐.</strong> 환경 변수 <code>SECOND_OPINION_BASE_URL</code>이 있을 때만 켜진다. 이 페이지에서는 켜지 않는다.</li>
     <li>켜지면 독립 검사 결과마다 바깥 판정 API에 “문구가 원자료와 맞는가”를 yes/no로 묻고, 규칙 검사와 다르면 사람 확인 표시만 붙인다. 통과·걸림은 바꾸지 않는다.</li>
     <li>연결 실패나 꼴이 틀린 응답이면 규칙 검사 결과를 그대로 쓴다.</li>
-    <li>데모 페이지의 파이프라인 수는 두 번째 판정기 없이 나온 결과다. 실제 모델 결과가 아니다.</li>
   </ul>
 </section>
 
 <section id="run" aria-labelledby="run-title">
-  <h2 id="run-title">5. 직접 돌리기</h2>
+  <h2 id="run-title">8. 내 컴퓨터에서 돌리기</h2>
   <pre><code>pip install -e ".[dev]"
 python data/generate.py
 python scripts/demo_client.py</code></pre>
@@ -585,11 +701,14 @@ python scripts/demo_client.py</code></pre>
   }
  }
 }</script>
+<script id="repo-files" type="application/json">{"data/fixtures/maintenance_sheet.csv": "row_no,sheet_date,equipment_id,request_id,symptom,action,part_id,status\n1,2025-01-04,R-003,T-0001,센서 오류,센서 오류 점검,,closed\n2,2025-01-05,R-003,T-0001,센서 오류,센서 교체,P-004,closed\n3,2025-01-06,R-003,T-0002,통신 끊김,안테나 교체,P-008,closed\n4,2025-01-07,R-007,T-0003,벨트 마모,벨트 장력 조정,,closed\n5,2025-01-10,R-009,T-0004,배터리 저하,배터리 점검,,closed\n6,2025-01-20,R-001,T-0005,바퀴 소음,바퀴 청소,,closed\n7,2025-01-20,R-009,T-0006,충전 실패,충전 실패 점검,,closed\n8,2025-01-21,R-005,T-0006,충전 실패,충전 모듈 교체,P-003,closed\n9,2025-01-25,R-001,T-0007,바퀴 소음,바퀴 소음 점검,,closed\n10,2025-01-25,R-003,T-0008,바퀴 소음,바퀴 소음 점검,,closed\n11,2025-01-26,R-001,T-0007,바퀴 소음,바퀴 청소,,closed\n12,2025-01-26,R-003,T-0008,바퀴 소음,바퀴 모터 교체,P-007,closed\n13,2025-01-27,R-007,T-0009,벨트 마모,벨트 마모 점검,,closed\n14,2025-01-27,R-007,T-0009,벨트 마모,벨트 장력 조정,,closed\n15,2025-01-30,R-002,T-0010,벨트 마모,벨트 마모 점검,,closed\n16,2025-01-30,R-002,T-0010,벨트 마모,벨트 장력 조정,,closed\n17,2025-01-31,R-004,T-0012,바퀴 소음,바퀴 소음 점검,,closed\n18,2025-02-01,R-004,T-0012,바퀴 소음,바퀴 청소,,closed\n19,2025-02-01,R-004,T-0047,바퀴 소음,바퀴 청소,,closed\n20,2025-02-02,R-003,T-0013,배터리 저하,배터리 저하 점검,,closed\n21,2025-02-03,R-003,T-0013,배터리 저하,배터리 완전 충전,,closed\n22,2025-02-06,R-002,T-0014,바퀴 소음,바퀴 소음 점검,,closed\n23,2025-02-06,R-002,T-0014,바퀴 소음,바퀴 모터 교체,P-014,closed\n24,2025-02-06,R-010,T-0015,충전 실패,충전 실패 점검,,closed\n25,2025-02-06,R-010,T-0015,충전 실패,충전 단자 청소,,open\n26,2025-02-06,R-010,T-0058,충전 실패,충전 단자 청소,,closed\n27,2025-02-08,R-004,T-0016,바퀴 소음,바퀴 청소,,closed\n28,2025-02-13,R-006,T-0017,바퀴 소음,바퀴 베어링 교체,P-013,open\n29,2025-02-16,R-010,T-0018,센서 오류,센서 재보정,,closed\n30,2025-02-19,R-010,T-0019,센서 오류,센서 재보정,,closed\n31,2025-03-02,R-005,T-0020,벨트 마모,벨트 교체,P-005,closed\n32,2025-03-06,R-004,T-0022,배터리 저하,배터리 저하 점검,,closed\n33,2025-03-06,R-007,T-0023,바퀴 소음,바퀴 소음 점검,,open\n34,2025-03-06,R-007,T-0023,바퀴 소음,바퀴 청소,,open\n35,2025-03-06,R-010,T-0021,배터리 저하,배터리 저하 점검,,open\n36,2025-03-06,R-010,T-0021,배터리 저하,배터리 점검,,open\n37,2025-03-07,R-001,T-0022,배터리 저하,배터리 교체,P-006,closed\n38,2025-03-07,R-006,T-0024,통신 끊김,통신 모듈 재시작,,open\n39,2025-03-07,R-007,T-0025,배터리 저하,배터리 저하 점검,,open\n40,2025-03-07,R-007,T-0025,배터리 저하,배터리 점검,,open\n41,2025-03-11,R-004,T-0026,센서 오류,센서 재보정,,closed\n42,2025-03-11,R-005,T-0027,바퀴 소음,바퀴 소음 점검,,closed\n43,2025-03-12,R-005,T-0027,바퀴 소음,바퀴 모터 교체,P-001,closed\n44,2025-03-12,R-005,T-0028,센서 오류,센서 오류 점검,,open\n45,2025-03-12,R-005,T-0028,센서 오류,센서 재보정,,open\n46,2025-03-13,R-008,T-0030,바퀴 소음,바퀴 소음 점검,,open\n47,2025-03-14,R-008,T-0029,센서 오류,센서 교체,P-012,open\n48,2025-03-14,R-008,T-0030,바퀴 소음,바퀴 청소,,open\n49,2025-03-15,R-006,T-0031,벨트 마모,벨트 마모 점검,,open\n50,2025-03-15,R-006,T-0031,벨트 마모,벨트 장력 조정,,open\n51,2025-03-16,R-004,T-0033,센서 오류,센서 재보정,,open\n52,2025-03-18,R-002,T-0034,통신 끊김,통신 모듈 재시작,,open\n53,2025-03-19,R-006,T-0035,충전 실패,충전 단자 청소,,open\n54,2025-03-22,R-001,T-0036,센서 오류,센서 오류 점검,,open\n55,2025-03-22,R-001,T-0036,센서 오류,센서 재보정,,open\n56,2025-03-25,R-008,T-0037,배터리 저하,배터리 점검,,open\n57,2025-03-26,R-001,T-0039,배터리 저하,배터리 점검,,open\n58,2025-03-26,R-010,T-0038,벨트 마모,벨트 마모 점검,,open\n59,2025-03-26,R-010,T-0038,벨트 마모,벨트 장력 조정,,open\n60,2025-03-27,R-004,T-0040,벨트 마모,벨트 장력 조정,,open\n", "data/fixtures/source.json": "{\n  \"equipment\": [\n    {\n      \"equipment_id\": \"R-001\",\n      \"in_service_date\": \"2024-01-02\"\n    },\n    {\n      \"equipment_id\": \"R-002\",\n      \"in_service_date\": \"2023-12-08\"\n    },\n    {\n      \"equipment_id\": \"R-003\",\n      \"in_service_date\": \"2023-12-31\"\n    },\n    {\n      \"equipment_id\": \"R-004\",\n      \"in_service_date\": \"2024-04-28\"\n    },\n    {\n      \"equipment_id\": \"R-005\",\n      \"in_service_date\": \"2024-09-12\"\n    },\n    {\n      \"equipment_id\": \"R-006\",\n      \"in_service_date\": \"2024-10-26\"\n    },\n    {\n      \"equipment_id\": \"R-007\",\n      \"in_service_date\": \"2024-08-23\"\n    },\n    {\n      \"equipment_id\": \"R-008\",\n      \"in_service_date\": \"2024-03-31\"\n    },\n    {\n      \"equipment_id\": \"R-009\",\n      \"in_service_date\": \"2024-07-24\"\n    },\n    {\n      \"equipment_id\": \"R-010\",\n      \"in_service_date\": \"2024-10-16\"\n    }\n  ],\n  \"maintenance_request\": [\n    {\n      \"request_id\": \"T-0001\",\n      \"equipment_id\": \"R-003\",\n      \"opened_at\": \"2025-01-04T09:39:00\",\n      \"symptom\": \"센서 오류\",\n      \"status\": \"closed\",\n      \"closed_at\": \"2025-01-05T15:19:00\",\n      \"close_text\": \"R-003 | 센서 오류 | 센서 교체 | P-004 | 2025-01-05\"\n    },\n    {\n      \"request_id\": \"T-0002\",\n      \"equipment_id\": \"R-003\",\n      \"opened_at\": \"2025-01-05T11:43:00\",\n      \"symptom\": \"통신 끊김\",\n      \"status\": \"closed\",\n      \"closed_at\": \"2025-01-06T16:37:00\",\n      \"close_text\": \"R-003 | 통신 끊김 | 안테나 교체 | P-008 | 2025-01-06\"\n    },\n    {\n      \"request_id\": \"T-0003\",\n      \"equipment_id\": \"R-007\",\n      \"opened_at\": \"2025-01-06T11:40:00\",\n      \"symptom\": \"벨트 마모\",\n      \"status\": \"closed\",\n      \"closed_at\": \"2025-01-07T15:39:00\",\n      \"close_text\": \"R-007 | 벨트 마모 | 벨트 장력 조정 | 없음 | 2025-01-07\"\n    },\n    {\n      \"request_id\": \"T-0004\",\n      \"equipment_id\": \"R-009\",\n      \"opened_at\": \"2025-01-09T11:17:00\",\n      \"symptom\": \"배터리 저하\",\n      \"status\": \"closed\",\n      \"closed_at\": \"2025-01-10T17:25:00\",\n      \"close_text\": \"R-009 | 배터리 저하 | 배터리 점검 | 없음 | 2025-01-10\"\n    },\n    {\n      \"request_id\": \"T-0005\",\n      \"equipment_id\": \"R-001\",\n      \"opened_at\": \"2025-01-11T10:54:00\",\n      \"symptom\": \"바퀴 소음\",\n      \"status\": \"closed\",\n      \"closed_at\": \"2025-01-20T17:23:00\",\n      \"close_text\": \"R-001 | 바퀴 소음 | 바퀴 청소 | 없음 | 2025-01-11\"\n    },\n    {\n      \"request_id\": \"T-0006\",\n      \"equipment_id\": \"R-005\",\n      \"opened_at\": \"2025-01-20T10:14:00\",\n      \"symptom\": \"충전 실패\",\n      \"status\": \"closed\",\n      \"closed_at\": \"2025-01-21T15:16:00\",\n      \"close_text\": \"R-005 | 충전 실패 | 충전 모듈 교체 | P-003 | 2025-01-21\"\n    },\n    {\n      \"request_id\": \"T-0007\",\n      \"equipment_id\": \"R-001\",\n      \"opened_at\": \"2025-01-25T09:36:00\",\n      \"symptom\": \"바퀴 소음\",\n      \"status\": \"closed\",\n      \"closed_at\": \"2025-01-26T17:47:00\",\n      \"close_text\": \"R-001 | 바퀴 소음 | 바퀴 청소 | 없음 | 2025-01-26\"\n    },\n    {\n      \"request_id\": \"T-0008\",\n      \"equipment_id\": \"R-003\",\n      \"opened_at\": \"2025-01-25T09:44:00\",\n      \"symptom\": \"바퀴 소음\",\n      \"status\": \"closed\",\n      \"closed_at\": \"2025-01-26T17:40:00\",\n      \"close_text\": \"R-003 | 바퀴 소음 | 바퀴 모터 교체 | P-007 | 2025-01-26\"\n    },\n    {\n      \"request_id\": \"T-0009\",\n      \"equipment_id\": \"R-007\",\n      \"opened_at\": \"2025-01-27T09:33:00\",\n      \"symptom\": \"벨트 마모\",\n      \"status\": \"closed\",\n      \"closed_at\": \"2025-01-27T15:01:00\",\n      \"close_text\": \"R-007 | 벨트 마모 | 벨트 장력 조정 | 없음 | 2025-01-27\"\n    },\n    {\n      \"request_id\": \"T-0010\",\n      \"equipment_id\": \"R-002\",\n      \"opened_at\": \"2025-01-30T08:40:00\",\n      \"symptom\": \"벨트 마모\",\n      \"status\": \"closed\",\n      \"closed_at\": \"2025-01-30T18:22:00\",\n      \"close_text\": \"R-002 | 벨트 마모 | 벨트 장력 조정 | 없음 | 2025-01-30\"\n    },\n    {\n      \"request_id\": \"T-0011\",\n      \"equipment_id\": \"R-005\",\n      \"opened_at\": \"2025-01-30T09:07:00\",\n      \"symptom\": \"배터리 저하\",\n      \"status\": \"closed\",\n      \"closed_at\": \"2025-01-31T16:54:00\",\n      \"close_text\": \"R-005 | 배터리 저하 | 배터리 점검 | 없음 | 2025-01-31\"\n    },\n    {\n      \"request_id\": \"T-0012\",\n      \"equipment_id\": \"R-004\",\n      \"opened_at\": \"2025-01-31T08:39:00\",\n      \"symptom\": \"바퀴 소음\",\n      \"status\": \"closed\",\n      \"closed_at\": \"2025-02-01T16:10:00\",\n      \"close_text\": \"R-004 | 바퀴 소음 | 바퀴 청소 | 없음 | 2025-02-01\"\n    },\n    {\n      \"request_id\": \"T-0013\",\n      \"equipment_id\": \"R-003\",\n      \"opened_at\": \"2025-02-02T08:17:00\",\n      \"symptom\": \"배터리 저하\",\n      \"status\": \"closed\",\n      \"closed_at\": \"2025-02-03T16:56:00\",\n      \"close_text\": \"R-003 | 배터리 저하 | 배터리 점검 | 없음 | 2025-02-03\"\n    },\n    {\n      \"request_id\": \"T-0014\",\n      \"equipment_id\": \"R-002\",\n      \"opened_at\": \"2025-02-06T09:56:00\",\n      \"symptom\": \"바퀴 소음\",\n      \"status\": \"closed\",\n      \"closed_at\": \"2025-02-06T16:36:00\",\n      \"close_text\": \"R-002 | 바퀴 소음 | 바퀴 모터 교체 | P-014 | 2025-02-06\"\n    },\n    {\n      \"request_id\": \"T-0015\",\n      \"equipment_id\": \"R-010\",\n      \"opened_at\": \"2025-02-06T10:01:00\",\n      \"symptom\": \"충전 실패\",\n      \"status\": \"closed\",\n      \"closed_at\": \"2025-02-06T17:57:00\",\n      \"close_text\": \"R-010 | 충전 실패 | 충전 단자 청소 | 없음 | 2025-02-06\"\n    },\n    {\n      \"request_id\": \"T-0016\",\n      \"equipment_id\": \"R-004\",\n      \"opened_at\": \"2025-02-07T10:58:00\",\n      \"symptom\": \"바퀴 소음\",\n      \"status\": \"closed\",\n      \"closed_at\": \"2025-02-08T16:41:00\",\n      \"close_text\": \"R-004 | 바퀴 소음 | 바퀴 청소 | 없음 | 2025-02-08\"\n    },\n    {\n      \"request_id\": \"T-0017\",\n      \"equipment_id\": \"R-006\",\n      \"opened_at\": \"2025-02-12T08:04:00\",\n      \"symptom\": \"바퀴 소음\",\n      \"status\": \"closed\",\n      \"closed_at\": \"2025-02-13T15:14:00\",\n      \"close_text\": \"R-006 | 바퀴 소음 | 바퀴 베어링 교체 | P-013 | 2025-02-13\"\n    },\n    {\n      \"request_id\": \"T-0018\",\n      \"equipment_id\": \"R-010\",\n      \"opened_at\": \"2025-02-15T10:49:00\",\n      \"symptom\": \"센서 오류\",\n      \"status\": \"closed\",\n      \"closed_at\": \"2025-02-16T17:34:00\",\n      \"close_text\": \"R-010 | 센서 오류 | 센서 재보정 | 없음 | 2025-02-16\"\n    },\n    {\n      \"request_id\": \"T-0019\",\n      \"equipment_id\": \"R-010\",\n      \"opened_at\": \"2025-02-19T11:06:00\",\n      \"symptom\": \"센서 오류\",\n      \"status\": \"closed\",\n      \"closed_at\": \"2025-02-19T16:22:00\",\n      \"close_text\": \"R-010 | 센서 오류 | 센서 재보정 | 없음 | 2025-02-19\"\n    },\n    {\n      \"request_id\": \"T-0020\",\n      \"equipment_id\": \"R-005\",\n      \"opened_at\": \"2025-03-01T08:50:00\",\n      \"symptom\": \"벨트 마모\",\n      \"status\": \"closed\",\n      \"closed_at\": \"2025-03-02T17:49:00\",\n      \"close_text\": \"R-005 | 벨트 마모 | 벨트 교체 | P-005 | 2025-03-02\"\n    },\n    {\n      \"request_id\": \"T-0021\",\n      \"equipment_id\": \"R-010\",\n      \"opened_at\": \"2025-03-06T08:39:00\",\n      \"symptom\": \"배터리 저하\",\n      \"status\": \"open\",\n      \"closed_at\": null,\n      \"close_text\": null\n    },\n    {\n      \"request_id\": \"T-0022\",\n      \"equipment_id\": \"R-004\",\n      \"opened_at\": \"2025-03-06T08:53:00\",\n      \"symptom\": \"배터리 저하\",\n      \"status\": \"closed\",\n      \"closed_at\": \"2025-03-07T18:07:00\",\n      \"close_text\": \"R-004 | 배터리 저하 | 배터리 교체 | P-006 | 2025-03-07\"\n    },\n    {\n      \"request_id\": \"T-0023\",\n      \"equipment_id\": \"R-007\",\n      \"opened_at\": \"2025-03-06T11:59:00\",\n      \"symptom\": \"바퀴 소음\",\n      \"status\": \"open\",\n      \"closed_at\": null,\n      \"close_text\": null\n    },\n    {\n      \"request_id\": \"T-0024\",\n      \"equipment_id\": \"R-006\",\n      \"opened_at\": \"2025-03-07T08:58:00\",\n      \"symptom\": \"통신 끊김\",\n      \"status\": \"open\",\n      \"closed_at\": null,\n      \"close_text\": null\n    },\n    {\n      \"request_id\": \"T-0025\",\n      \"equipment_id\": \"R-007\",\n      \"opened_at\": \"2025-03-07T11:19:00\",\n      \"symptom\": \"배터리 저하\",\n      \"status\": \"open\",\n      \"closed_at\": null,\n      \"close_text\": null\n    },\n    {\n      \"request_id\": \"T-0026\",\n      \"equipment_id\": \"R-004\",\n      \"opened_at\": \"2025-03-10T08:54:00\",\n      \"symptom\": \"센서 오류\",\n      \"status\": \"closed\",\n      \"closed_at\": \"2025-03-11T16:00:00\",\n      \"close_text\": \"R-004 | 센서 오류 | 센서 재보정 | 없음 | 2025-03-11\"\n    },\n    {\n      \"request_id\": \"T-0027\",\n      \"equipment_id\": \"R-005\",\n      \"opened_at\": \"2025-03-11T09:30:00\",\n      \"symptom\": \"바퀴 소음\",\n      \"status\": \"closed\",\n      \"closed_at\": \"2025-03-12T16:47:00\",\n      \"close_text\": \"R-005 | 바퀴 소음 | 바퀴 모터 교체 | P-001 | 2025-03-12\"\n    },\n    {\n      \"request_id\": \"T-0028\",\n      \"equipment_id\": \"R-005\",\n      \"opened_at\": \"2025-03-12T11:30:00\",\n      \"symptom\": \"센서 오류\",\n      \"status\": \"open\",\n      \"closed_at\": null,\n      \"close_text\": null\n    },\n    {\n      \"request_id\": \"T-0029\",\n      \"equipment_id\": \"R-008\",\n      \"opened_at\": \"2025-03-13T08:41:00\",\n      \"symptom\": \"센서 오류\",\n      \"status\": \"open\",\n      \"closed_at\": null,\n      \"close_text\": null\n    },\n    {\n      \"request_id\": \"T-0030\",\n      \"equipment_id\": \"R-008\",\n      \"opened_at\": \"2025-03-13T09:27:00\",\n      \"symptom\": \"바퀴 소음\",\n      \"status\": \"open\",\n      \"closed_at\": null,\n      \"close_text\": null\n    },\n    {\n      \"request_id\": \"T-0031\",\n      \"equipment_id\": \"R-006\",\n      \"opened_at\": \"2025-03-15T08:23:00\",\n      \"symptom\": \"벨트 마모\",\n      \"status\": \"open\",\n      \"closed_at\": null,\n      \"close_text\": null\n    },\n    {\n      \"request_id\": \"T-0032\",\n      \"equipment_id\": \"R-009\",\n      \"opened_at\": \"2025-03-15T08:34:00\",\n      \"symptom\": \"통신 끊김\",\n      \"status\": \"closed\",\n      \"closed_at\": \"2025-03-15T16:19:00\",\n      \"close_text\": \"R-009 | 통신 끊김 | 통신 모듈 재시작 | 없음 | 2025-03-15\"\n    },\n    {\n      \"request_id\": \"T-0033\",\n      \"equipment_id\": \"R-004\",\n      \"opened_at\": \"2025-03-15T09:50:00\",\n      \"symptom\": \"센서 오류\",\n      \"status\": \"open\",\n      \"closed_at\": null,\n      \"close_text\": null\n    },\n    {\n      \"request_id\": \"T-0034\",\n      \"equipment_id\": \"R-002\",\n      \"opened_at\": \"2025-03-17T10:36:00\",\n      \"symptom\": \"통신 끊김\",\n      \"status\": \"open\",\n      \"closed_at\": null,\n      \"close_text\": null\n    },\n    {\n      \"request_id\": \"T-0035\",\n      \"equipment_id\": \"R-006\",\n      \"opened_at\": \"2025-03-19T09:24:00\",\n      \"symptom\": \"충전 실패\",\n      \"status\": \"open\",\n      \"closed_at\": null,\n      \"close_text\": null\n    },\n    {\n      \"request_id\": \"T-0036\",\n      \"equipment_id\": \"R-001\",\n      \"opened_at\": \"2025-03-22T10:52:00\",\n      \"symptom\": \"센서 오류\",\n      \"status\": \"open\",\n      \"closed_at\": null,\n      \"close_text\": null\n    },\n    {\n      \"request_id\": \"T-0037\",\n      \"equipment_id\": \"R-008\",\n      \"opened_at\": \"2025-03-24T08:14:00\",\n      \"symptom\": \"배터리 저하\",\n      \"status\": \"open\",\n      \"closed_at\": null,\n      \"close_text\": null\n    },\n    {\n      \"request_id\": \"T-0038\",\n      \"equipment_id\": \"R-010\",\n      \"opened_at\": \"2025-03-26T09:12:00\",\n      \"symptom\": \"벨트 마모\",\n      \"status\": \"open\",\n      \"closed_at\": null,\n      \"close_text\": null\n    },\n    {\n      \"request_id\": \"T-0039\",\n      \"equipment_id\": \"R-001\",\n      \"opened_at\": \"2025-03-26T11:01:00\",\n      \"symptom\": \"배터리 저하\",\n      \"status\": \"open\",\n      \"closed_at\": null,\n      \"close_text\": null\n    },\n    {\n      \"request_id\": \"T-0040\",\n      \"equipment_id\": \"R-004\",\n      \"opened_at\": \"2025-03-26T11:44:00\",\n      \"symptom\": \"벨트 마모\",\n      \"status\": \"open\",\n      \"closed_at\": null,\n      \"close_text\": null\n    }\n  ],\n  \"part\": [\n    {\n      \"part_id\": \"P-001\",\n      \"part_name\": \"바퀴 모터\"\n    },\n    {\n      \"part_id\": \"P-002\",\n      \"part_name\": \"바퀴 모터\"\n    },\n    {\n      \"part_id\": \"P-003\",\n      \"part_name\": \"충전 모듈\"\n    },\n    {\n      \"part_id\": \"P-004\",\n      \"part_name\": \"센서\"\n    },\n    {\n      \"part_id\": \"P-005\",\n      \"part_name\": \"벨트\"\n    },\n    {\n      \"part_id\": \"P-006\",\n      \"part_name\": \"배터리\"\n    },\n    {\n      \"part_id\": \"P-007\",\n      \"part_name\": \"바퀴 모터\"\n    },\n    {\n      \"part_id\": \"P-008\",\n      \"part_name\": \"안테나\"\n    },\n    {\n      \"part_id\": \"P-009\",\n      \"part_name\": \"센서\"\n    },\n    {\n      \"part_id\": \"P-010\",\n      \"part_name\": \"벨트\"\n    },\n    {\n      \"part_id\": \"P-011\",\n      \"part_name\": \"배터리\"\n    },\n    {\n      \"part_id\": \"P-012\",\n      \"part_name\": \"센서\"\n    },\n    {\n      \"part_id\": \"P-013\",\n      \"part_name\": \"바퀴 베어링\"\n    },\n    {\n      \"part_id\": \"P-014\",\n      \"part_name\": \"바퀴 모터\"\n    },\n    {\n      \"part_id\": \"P-015\",\n      \"part_name\": \"센서\"\n    }\n  ],\n  \"maintenance_record\": [\n    {\n      \"record_id\": 1,\n      \"request_id\": \"T-0001\",\n      \"equipment_id\": \"R-003\",\n      \"performed_at\": \"2025-01-04T10:39:00\",\n      \"action\": \"센서 오류 점검\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 2,\n      \"request_id\": \"T-0001\",\n      \"equipment_id\": \"R-003\",\n      \"performed_at\": \"2025-01-05T13:19:00\",\n      \"action\": \"센서 교체\",\n      \"part_id\": \"P-004\"\n    },\n    {\n      \"record_id\": 3,\n      \"request_id\": \"T-0002\",\n      \"equipment_id\": \"R-003\",\n      \"performed_at\": \"2025-01-06T14:37:00\",\n      \"action\": \"안테나 교체\",\n      \"part_id\": \"P-008\"\n    },\n    {\n      \"record_id\": 4,\n      \"request_id\": \"T-0003\",\n      \"equipment_id\": \"R-007\",\n      \"performed_at\": \"2025-01-07T13:39:00\",\n      \"action\": \"벨트 장력 조정\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 5,\n      \"request_id\": \"T-0004\",\n      \"equipment_id\": \"R-009\",\n      \"performed_at\": \"2025-01-10T15:25:00\",\n      \"action\": \"배터리 점검\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 6,\n      \"request_id\": \"T-0005\",\n      \"equipment_id\": \"R-001\",\n      \"performed_at\": \"2025-01-11T15:23:00\",\n      \"action\": \"바퀴 청소\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 7,\n      \"request_id\": \"T-0006\",\n      \"equipment_id\": \"R-005\",\n      \"performed_at\": \"2025-01-20T11:14:00\",\n      \"action\": \"충전 실패 점검\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 8,\n      \"request_id\": \"T-0006\",\n      \"equipment_id\": \"R-005\",\n      \"performed_at\": \"2025-01-21T13:16:00\",\n      \"action\": \"충전 모듈 교체\",\n      \"part_id\": \"P-003\"\n    },\n    {\n      \"record_id\": 9,\n      \"request_id\": \"T-0007\",\n      \"equipment_id\": \"R-001\",\n      \"performed_at\": \"2025-01-25T10:36:00\",\n      \"action\": \"바퀴 소음 점검\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 10,\n      \"request_id\": \"T-0008\",\n      \"equipment_id\": \"R-003\",\n      \"performed_at\": \"2025-01-25T10:44:00\",\n      \"action\": \"바퀴 소음 점검\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 11,\n      \"request_id\": \"T-0008\",\n      \"equipment_id\": \"R-003\",\n      \"performed_at\": \"2025-01-26T15:40:00\",\n      \"action\": \"바퀴 모터 교체\",\n      \"part_id\": \"P-007\"\n    },\n    {\n      \"record_id\": 12,\n      \"request_id\": \"T-0007\",\n      \"equipment_id\": \"R-001\",\n      \"performed_at\": \"2025-01-26T15:47:00\",\n      \"action\": \"바퀴 청소\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 13,\n      \"request_id\": \"T-0009\",\n      \"equipment_id\": \"R-007\",\n      \"performed_at\": \"2025-01-27T10:33:00\",\n      \"action\": \"벨트 마모 점검\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 14,\n      \"request_id\": \"T-0009\",\n      \"equipment_id\": \"R-007\",\n      \"performed_at\": \"2025-01-27T13:01:00\",\n      \"action\": \"벨트 장력 조정\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 15,\n      \"request_id\": \"T-0010\",\n      \"equipment_id\": \"R-002\",\n      \"performed_at\": \"2025-01-30T09:40:00\",\n      \"action\": \"벨트 마모 점검\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 16,\n      \"request_id\": \"T-0010\",\n      \"equipment_id\": \"R-002\",\n      \"performed_at\": \"2025-01-30T16:22:00\",\n      \"action\": \"벨트 장력 조정\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 17,\n      \"request_id\": \"T-0012\",\n      \"equipment_id\": \"R-004\",\n      \"performed_at\": \"2025-01-31T09:39:00\",\n      \"action\": \"바퀴 소음 점검\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 18,\n      \"request_id\": \"T-0011\",\n      \"equipment_id\": \"R-005\",\n      \"performed_at\": \"2025-01-31T14:54:00\",\n      \"action\": \"배터리 점검\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 19,\n      \"request_id\": \"T-0012\",\n      \"equipment_id\": \"R-004\",\n      \"performed_at\": \"2025-02-01T14:10:00\",\n      \"action\": \"바퀴 청소\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 20,\n      \"request_id\": \"T-0013\",\n      \"equipment_id\": \"R-003\",\n      \"performed_at\": \"2025-02-02T09:17:00\",\n      \"action\": \"배터리 저하 점검\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 21,\n      \"request_id\": \"T-0013\",\n      \"equipment_id\": \"R-003\",\n      \"performed_at\": \"2025-02-03T14:56:00\",\n      \"action\": \"배터리 점검\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 22,\n      \"request_id\": \"T-0014\",\n      \"equipment_id\": \"R-002\",\n      \"performed_at\": \"2025-02-06T10:56:00\",\n      \"action\": \"바퀴 소음 점검\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 23,\n      \"request_id\": \"T-0015\",\n      \"equipment_id\": \"R-010\",\n      \"performed_at\": \"2025-02-06T11:01:00\",\n      \"action\": \"충전 실패 점검\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 24,\n      \"request_id\": \"T-0014\",\n      \"equipment_id\": \"R-002\",\n      \"performed_at\": \"2025-02-06T14:36:00\",\n      \"action\": \"바퀴 모터 교체\",\n      \"part_id\": \"P-014\"\n    },\n    {\n      \"record_id\": 25,\n      \"request_id\": \"T-0015\",\n      \"equipment_id\": \"R-010\",\n      \"performed_at\": \"2025-02-06T15:57:00\",\n      \"action\": \"충전 단자 청소\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 26,\n      \"request_id\": \"T-0016\",\n      \"equipment_id\": \"R-004\",\n      \"performed_at\": \"2025-02-08T14:41:00\",\n      \"action\": \"바퀴 청소\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 27,\n      \"request_id\": \"T-0017\",\n      \"equipment_id\": \"R-006\",\n      \"performed_at\": \"2025-02-13T13:14:00\",\n      \"action\": \"바퀴 베어링 교체\",\n      \"part_id\": \"P-013\"\n    },\n    {\n      \"record_id\": 28,\n      \"request_id\": \"T-0018\",\n      \"equipment_id\": \"R-010\",\n      \"performed_at\": \"2025-02-16T15:34:00\",\n      \"action\": \"센서 재보정\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 29,\n      \"request_id\": \"T-0019\",\n      \"equipment_id\": \"R-010\",\n      \"performed_at\": \"2025-02-19T14:22:00\",\n      \"action\": \"센서 재보정\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 30,\n      \"request_id\": \"T-0020\",\n      \"equipment_id\": \"R-005\",\n      \"performed_at\": \"2025-03-02T15:49:00\",\n      \"action\": \"벨트 교체\",\n      \"part_id\": \"P-005\"\n    },\n    {\n      \"record_id\": 31,\n      \"request_id\": \"T-0021\",\n      \"equipment_id\": \"R-010\",\n      \"performed_at\": \"2025-03-06T09:39:00\",\n      \"action\": \"배터리 저하 점검\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 32,\n      \"request_id\": \"T-0022\",\n      \"equipment_id\": \"R-004\",\n      \"performed_at\": \"2025-03-06T09:53:00\",\n      \"action\": \"배터리 저하 점검\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 33,\n      \"request_id\": \"T-0023\",\n      \"equipment_id\": \"R-007\",\n      \"performed_at\": \"2025-03-06T12:59:00\",\n      \"action\": \"바퀴 소음 점검\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 34,\n      \"request_id\": \"T-0021\",\n      \"equipment_id\": \"R-010\",\n      \"performed_at\": \"2025-03-06T13:28:00\",\n      \"action\": \"배터리 점검\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 35,\n      \"request_id\": \"T-0023\",\n      \"equipment_id\": \"R-007\",\n      \"performed_at\": \"2025-03-06T14:40:00\",\n      \"action\": \"바퀴 청소\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 36,\n      \"request_id\": \"T-0025\",\n      \"equipment_id\": \"R-007\",\n      \"performed_at\": \"2025-03-07T12:19:00\",\n      \"action\": \"배터리 저하 점검\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 37,\n      \"request_id\": \"T-0025\",\n      \"equipment_id\": \"R-007\",\n      \"performed_at\": \"2025-03-07T14:16:00\",\n      \"action\": \"배터리 점검\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 38,\n      \"request_id\": \"T-0024\",\n      \"equipment_id\": \"R-006\",\n      \"performed_at\": \"2025-03-07T14:51:00\",\n      \"action\": \"통신 모듈 재시작\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 39,\n      \"request_id\": \"T-0022\",\n      \"equipment_id\": \"R-004\",\n      \"performed_at\": \"2025-03-07T16:07:00\",\n      \"action\": \"배터리 교체\",\n      \"part_id\": \"P-006\"\n    },\n    {\n      \"record_id\": 40,\n      \"request_id\": \"T-0027\",\n      \"equipment_id\": \"R-005\",\n      \"performed_at\": \"2025-03-11T10:30:00\",\n      \"action\": \"바퀴 소음 점검\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 41,\n      \"request_id\": \"T-0026\",\n      \"equipment_id\": \"R-004\",\n      \"performed_at\": \"2025-03-11T14:00:00\",\n      \"action\": \"센서 재보정\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 42,\n      \"request_id\": \"T-0028\",\n      \"equipment_id\": \"R-005\",\n      \"performed_at\": \"2025-03-12T12:30:00\",\n      \"action\": \"센서 오류 점검\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 43,\n      \"request_id\": \"T-0027\",\n      \"equipment_id\": \"R-005\",\n      \"performed_at\": \"2025-03-12T14:47:00\",\n      \"action\": \"바퀴 모터 교체\",\n      \"part_id\": \"P-001\"\n    },\n    {\n      \"record_id\": 44,\n      \"request_id\": \"T-0028\",\n      \"equipment_id\": \"R-005\",\n      \"performed_at\": \"2025-03-12T15:04:00\",\n      \"action\": \"센서 재보정\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 45,\n      \"request_id\": \"T-0030\",\n      \"equipment_id\": \"R-008\",\n      \"performed_at\": \"2025-03-13T10:27:00\",\n      \"action\": \"바퀴 소음 점검\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 46,\n      \"request_id\": \"T-0029\",\n      \"equipment_id\": \"R-008\",\n      \"performed_at\": \"2025-03-14T14:12:00\",\n      \"action\": \"센서 교체\",\n      \"part_id\": \"P-015\"\n    },\n    {\n      \"record_id\": 47,\n      \"request_id\": \"T-0030\",\n      \"equipment_id\": \"R-008\",\n      \"performed_at\": \"2025-03-14T15:47:00\",\n      \"action\": \"바퀴 청소\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 48,\n      \"request_id\": \"T-0031\",\n      \"equipment_id\": \"R-006\",\n      \"performed_at\": \"2025-03-15T09:23:00\",\n      \"action\": \"벨트 마모 점검\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 49,\n      \"request_id\": \"T-0031\",\n      \"equipment_id\": \"R-006\",\n      \"performed_at\": \"2025-03-15T13:50:00\",\n      \"action\": \"벨트 장력 조정\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 50,\n      \"request_id\": \"T-0032\",\n      \"equipment_id\": \"R-009\",\n      \"performed_at\": \"2025-03-15T14:19:00\",\n      \"action\": \"통신 모듈 재시작\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 51,\n      \"request_id\": \"T-0033\",\n      \"equipment_id\": \"R-004\",\n      \"performed_at\": \"2025-03-16T15:39:00\",\n      \"action\": \"센서 재보정\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 52,\n      \"request_id\": \"T-0034\",\n      \"equipment_id\": \"R-002\",\n      \"performed_at\": \"2025-03-18T14:33:00\",\n      \"action\": \"통신 모듈 재시작\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 53,\n      \"request_id\": \"T-0035\",\n      \"equipment_id\": \"R-006\",\n      \"performed_at\": \"2025-03-19T13:22:00\",\n      \"action\": \"충전 단자 청소\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 54,\n      \"request_id\": \"T-0036\",\n      \"equipment_id\": \"R-001\",\n      \"performed_at\": \"2025-03-22T11:52:00\",\n      \"action\": \"센서 오류 점검\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 55,\n      \"request_id\": \"T-0036\",\n      \"equipment_id\": \"R-001\",\n      \"performed_at\": \"2025-03-22T16:32:00\",\n      \"action\": \"센서 재보정\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 56,\n      \"request_id\": \"T-0037\",\n      \"equipment_id\": \"R-008\",\n      \"performed_at\": \"2025-03-25T14:52:00\",\n      \"action\": \"배터리 점검\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 57,\n      \"request_id\": \"T-0038\",\n      \"equipment_id\": \"R-010\",\n      \"performed_at\": \"2025-03-26T10:12:00\",\n      \"action\": \"벨트 마모 점검\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 58,\n      \"request_id\": \"T-0039\",\n      \"equipment_id\": \"R-001\",\n      \"performed_at\": \"2025-03-26T14:17:00\",\n      \"action\": \"배터리 점검\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 59,\n      \"request_id\": \"T-0038\",\n      \"equipment_id\": \"R-010\",\n      \"performed_at\": \"2025-03-26T16:14:00\",\n      \"action\": \"벨트 장력 조정\",\n      \"part_id\": null\n    },\n    {\n      \"record_id\": 60,\n      \"request_id\": \"T-0040\",\n      \"equipment_id\": \"R-004\",\n      \"performed_at\": \"2025-03-27T13:55:00\",\n      \"action\": \"벨트 장력 조정\",\n      \"part_id\": null\n    }\n  ],\n  \"correction\": [\n    {\n      \"correction_id\": 1,\n      \"record_id\": 6,\n      \"field\": \"performed_at\",\n      \"old_value\": \"2025-01-11T15:23:00\",\n      \"new_value\": \"2025-01-20T15:23:00\",\n      \"reason\": \"정비 날짜를 잘못 적음\",\n      \"corrected_at\": \"2025-01-26T15:23:00\"\n    },\n    {\n      \"correction_id\": 2,\n      \"record_id\": 21,\n      \"field\": \"action\",\n      \"old_value\": \"배터리 점검\",\n      \"new_value\": \"배터리 완전 충전\",\n      \"reason\": \"조치 이름을 잘못 적음\",\n      \"corrected_at\": \"2025-02-06T14:56:00\"\n    },\n    {\n      \"correction_id\": 3,\n      \"record_id\": 46,\n      \"field\": \"part_id\",\n      \"old_value\": \"P-015\",\n      \"new_value\": \"P-012\",\n      \"reason\": \"부품 번호를 잘못 적음\",\n      \"corrected_at\": \"2025-03-14T16:12:00\"\n    }\n  ],\n  \"part_movement\": [\n    {\n      \"part_id\": \"P-001\",\n      \"from_location\": null,\n      \"to_location\": \"보관함 A\",\n      \"equipment_id\": null,\n      \"moved_at\": \"2025-01-01T08:00:00\",\n      \"movement_id\": 1\n    },\n    {\n      \"part_id\": \"P-002\",\n      \"from_location\": null,\n      \"to_location\": \"보관함 B\",\n      \"equipment_id\": null,\n      \"moved_at\": \"2025-01-01T08:01:00\",\n      \"movement_id\": 2\n    },\n    {\n      \"part_id\": \"P-003\",\n      \"from_location\": null,\n      \"to_location\": \"보관함 A\",\n      \"equipment_id\": null,\n      \"moved_at\": \"2025-01-01T08:02:00\",\n      \"movement_id\": 3\n    },\n    {\n      \"part_id\": \"P-004\",\n      \"from_location\": null,\n      \"to_location\": \"보관함 B\",\n      \"equipment_id\": null,\n      \"moved_at\": \"2025-01-01T08:03:00\",\n      \"movement_id\": 4\n    },\n    {\n      \"part_id\": \"P-005\",\n      \"from_location\": null,\n      \"to_location\": \"보관함 A\",\n      \"equipment_id\": null,\n      \"moved_at\": \"2025-01-01T08:04:00\",\n      \"movement_id\": 5\n    },\n    {\n      \"part_id\": \"P-006\",\n      \"from_location\": null,\n      \"to_location\": \"보관함 B\",\n      \"equipment_id\": null,\n      \"moved_at\": \"2025-01-01T08:05:00\",\n      \"movement_id\": 6\n    },\n    {\n      \"part_id\": \"P-007\",\n      \"from_location\": null,\n      \"to_location\": \"보관함 B\",\n      \"equipment_id\": null,\n      \"moved_at\": \"2025-01-01T08:06:00\",\n      \"movement_id\": 7\n    },\n    {\n      \"part_id\": \"P-008\",\n      \"from_location\": null,\n      \"to_location\": \"보관함 B\",\n      \"equipment_id\": null,\n      \"moved_at\": \"2025-01-01T08:07:00\",\n      \"movement_id\": 8\n    },\n    {\n      \"part_id\": \"P-009\",\n      \"from_location\": null,\n      \"to_location\": \"보관함 B\",\n      \"equipment_id\": null,\n      \"moved_at\": \"2025-01-01T08:08:00\",\n      \"movement_id\": 9\n    },\n    {\n      \"part_id\": \"P-010\",\n      \"from_location\": null,\n      \"to_location\": \"보관함 A\",\n      \"equipment_id\": null,\n      \"moved_at\": \"2025-01-01T08:09:00\",\n      \"movement_id\": 10\n    },\n    {\n      \"part_id\": \"P-011\",\n      \"from_location\": null,\n      \"to_location\": \"보관함 A\",\n      \"equipment_id\": null,\n      \"moved_at\": \"2025-01-01T08:10:00\",\n      \"movement_id\": 11\n    },\n    {\n      \"part_id\": \"P-012\",\n      \"from_location\": null,\n      \"to_location\": \"보관함 B\",\n      \"equipment_id\": null,\n      \"moved_at\": \"2025-01-01T08:11:00\",\n      \"movement_id\": 12\n    },\n    {\n      \"part_id\": \"P-013\",\n      \"from_location\": null,\n      \"to_location\": \"보관함 B\",\n      \"equipment_id\": null,\n      \"moved_at\": \"2025-01-01T08:12:00\",\n      \"movement_id\": 13\n    },\n    {\n      \"part_id\": \"P-014\",\n      \"from_location\": null,\n      \"to_location\": \"보관함 B\",\n      \"equipment_id\": null,\n      \"moved_at\": \"2025-01-01T08:13:00\",\n      \"movement_id\": 14\n    },\n    {\n      \"part_id\": \"P-015\",\n      \"from_location\": null,\n      \"to_location\": \"보관함 A\",\n      \"equipment_id\": null,\n      \"moved_at\": \"2025-01-01T08:14:00\",\n      \"movement_id\": 15\n    },\n    {\n      \"part_id\": \"P-004\",\n      \"from_location\": \"보관함 B\",\n      \"to_location\": \"작업대 1\",\n      \"equipment_id\": null,\n      \"moved_at\": \"2025-01-05T09:39:00\",\n      \"movement_id\": 16\n    },\n    {\n      \"part_id\": \"P-004\",\n      \"from_location\": \"작업대 1\",\n      \"to_location\": \"장비 장착\",\n      \"equipment_id\": \"R-003\",\n      \"moved_at\": \"2025-01-05T13:19:00\",\n      \"movement_id\": 17\n    },\n    {\n      \"part_id\": \"P-008\",\n      \"from_location\": \"보관함 B\",\n      \"to_location\": \"작업대 1\",\n      \"equipment_id\": null,\n      \"moved_at\": \"2025-01-06T11:43:00\",\n      \"movement_id\": 18\n    },\n    {\n      \"part_id\": \"P-008\",\n      \"from_location\": \"작업대 1\",\n      \"to_location\": \"장비 장착\",\n      \"equipment_id\": \"R-003\",\n      \"moved_at\": \"2025-01-06T14:37:00\",\n      \"movement_id\": 19\n    },\n    {\n      \"part_id\": \"P-003\",\n      \"from_location\": \"보관함 A\",\n      \"to_location\": \"작업대 2\",\n      \"equipment_id\": null,\n      \"moved_at\": \"2025-01-21T10:14:00\",\n      \"movement_id\": 20\n    },\n    {\n      \"part_id\": \"P-003\",\n      \"from_location\": \"작업대 2\",\n      \"to_location\": \"장비 장착\",\n      \"equipment_id\": \"R-005\",\n      \"moved_at\": \"2025-01-21T13:16:00\",\n      \"movement_id\": 21\n    },\n    {\n      \"part_id\": \"P-007\",\n      \"from_location\": \"보관함 B\",\n      \"to_location\": \"작업대 2\",\n      \"equipment_id\": null,\n      \"moved_at\": \"2025-01-26T09:44:00\",\n      \"movement_id\": 22\n    },\n    {\n      \"part_id\": \"P-007\",\n      \"from_location\": \"작업대 2\",\n      \"to_location\": \"장비 장착\",\n      \"equipment_id\": \"R-003\",\n      \"moved_at\": \"2025-01-26T15:40:00\",\n      \"movement_id\": 23\n    },\n    {\n      \"part_id\": \"P-014\",\n      \"from_location\": \"보관함 B\",\n      \"to_location\": \"장비 장착\",\n      \"equipment_id\": \"R-002\",\n      \"moved_at\": \"2025-02-06T14:36:00\",\n      \"movement_id\": 24\n    },\n    {\n      \"part_id\": \"P-013\",\n      \"from_location\": \"보관함 B\",\n      \"to_location\": \"작업대 1\",\n      \"equipment_id\": null,\n      \"moved_at\": \"2025-02-13T08:04:00\",\n      \"movement_id\": 25\n    },\n    {\n      \"part_id\": \"P-013\",\n      \"from_location\": \"작업대 1\",\n      \"to_location\": \"장비 장착\",\n      \"equipment_id\": \"R-006\",\n      \"moved_at\": \"2025-02-13T13:14:00\",\n      \"movement_id\": 26\n    },\n    {\n      \"part_id\": \"P-005\",\n      \"from_location\": \"보관함 A\",\n      \"to_location\": \"작업대 2\",\n      \"equipment_id\": null,\n      \"moved_at\": \"2025-03-02T08:50:00\",\n      \"movement_id\": 27\n    },\n    {\n      \"part_id\": \"P-005\",\n      \"from_location\": \"작업대 2\",\n      \"to_location\": \"장비 장착\",\n      \"equipment_id\": \"R-005\",\n      \"moved_at\": \"2025-03-02T15:49:00\",\n      \"movement_id\": 28\n    },\n    {\n      \"part_id\": \"P-011\",\n      \"from_location\": \"보관함 A\",\n      \"to_location\": \"작업대 1\",\n      \"equipment_id\": null,\n      \"moved_at\": \"2025-03-07T08:39:00\",\n      \"movement_id\": 29\n    },\n    {\n      \"part_id\": \"P-006\",\n      \"from_location\": \"보관함 B\",\n      \"to_location\": \"작업대 2\",\n      \"equipment_id\": null,\n      \"moved_at\": \"2025-03-07T08:53:00\",\n      \"movement_id\": 30\n    },\n    {\n      \"part_id\": \"P-006\",\n      \"from_location\": \"작업대 2\",\n      \"to_location\": \"장비 장착\",\n      \"equipment_id\": \"R-004\",\n      \"moved_at\": \"2025-03-07T16:07:00\",\n      \"movement_id\": 31\n    },\n    {\n      \"part_id\": \"P-001\",\n      \"from_location\": \"보관함 A\",\n      \"to_location\": \"작업대 1\",\n      \"equipment_id\": null,\n      \"moved_at\": \"2025-03-12T09:30:00\",\n      \"movement_id\": 32\n    },\n    {\n      \"part_id\": \"P-001\",\n      \"from_location\": \"작업대 1\",\n      \"to_location\": \"장비 장착\",\n      \"equipment_id\": \"R-005\",\n      \"moved_at\": \"2025-03-12T14:47:00\",\n      \"movement_id\": 33\n    },\n    {\n      \"part_id\": \"P-012\",\n      \"from_location\": \"보관함 B\",\n      \"to_location\": \"장비 장착\",\n      \"equipment_id\": \"R-008\",\n      \"moved_at\": \"2025-03-14T14:12:00\",\n      \"movement_id\": 34\n    },\n    {\n      \"part_id\": \"P-010\",\n      \"from_location\": \"보관함 A\",\n      \"to_location\": \"작업대 2\",\n      \"equipment_id\": null,\n      \"moved_at\": \"2025-03-27T09:12:00\",\n      \"movement_id\": 35\n    }\n  ],\n  \"part_request\": [\n    {\n      \"request_no\": \"PR-0001\",\n      \"part_id\": \"P-004\",\n      \"request_id\": \"T-0001\",\n      \"requested_at\": \"2025-01-04T10:39:00\",\n      \"status\": \"received\",\n      \"received_at\": \"2025-01-05T13:19:00\"\n    },\n    {\n      \"request_no\": \"PR-0002\",\n      \"part_id\": \"P-008\",\n      \"request_id\": \"T-0002\",\n      \"requested_at\": \"2025-01-05T12:43:00\",\n      \"status\": \"received\",\n      \"received_at\": \"2025-01-06T14:37:00\"\n    },\n    {\n      \"request_no\": \"PR-0003\",\n      \"part_id\": \"P-003\",\n      \"request_id\": \"T-0006\",\n      \"requested_at\": \"2025-01-20T11:14:00\",\n      \"status\": \"received\",\n      \"received_at\": \"2025-01-21T13:16:00\"\n    },\n    {\n      \"request_no\": \"PR-0004\",\n      \"part_id\": \"P-007\",\n      \"request_id\": \"T-0008\",\n      \"requested_at\": \"2025-01-25T10:44:00\",\n      \"status\": \"received\",\n      \"received_at\": \"2025-01-26T15:40:00\"\n    },\n    {\n      \"request_no\": \"PR-0005\",\n      \"part_id\": \"P-013\",\n      \"request_id\": \"T-0017\",\n      \"requested_at\": \"2025-02-12T09:04:00\",\n      \"status\": \"received\",\n      \"received_at\": \"2025-02-13T13:14:00\"\n    },\n    {\n      \"request_no\": \"PR-0006\",\n      \"part_id\": \"P-005\",\n      \"request_id\": \"T-0020\",\n      \"requested_at\": \"2025-03-01T09:50:00\",\n      \"status\": \"received\",\n      \"received_at\": \"2025-03-02T15:49:00\"\n    },\n    {\n      \"request_no\": \"PR-0007\",\n      \"part_id\": \"P-011\",\n      \"request_id\": \"T-0021\",\n      \"requested_at\": \"2025-03-06T09:39:00\",\n      \"status\": \"shipped\",\n      \"received_at\": null\n    },\n    {\n      \"request_no\": \"PR-0008\",\n      \"part_id\": \"P-006\",\n      \"request_id\": \"T-0022\",\n      \"requested_at\": \"2025-03-06T09:53:00\",\n      \"status\": \"received\",\n      \"received_at\": \"2025-03-07T16:07:00\"\n    },\n    {\n      \"request_no\": \"PR-0009\",\n      \"part_id\": \"P-002\",\n      \"request_id\": \"T-0023\",\n      \"requested_at\": \"2025-03-06T12:59:00\",\n      \"status\": \"requested\",\n      \"received_at\": null\n    },\n    {\n      \"request_no\": \"PR-0010\",\n      \"part_id\": \"P-001\",\n      \"request_id\": \"T-0027\",\n      \"requested_at\": \"2025-03-11T10:30:00\",\n      \"status\": \"received\",\n      \"received_at\": \"2025-03-12T14:47:00\"\n    },\n    {\n      \"request_no\": \"PR-0011\",\n      \"part_id\": \"P-009\",\n      \"request_id\": \"T-0036\",\n      \"requested_at\": \"2025-03-22T11:52:00\",\n      \"status\": \"requested\",\n      \"received_at\": null\n    },\n    {\n      \"request_no\": \"PR-0012\",\n      \"part_id\": \"P-010\",\n      \"request_id\": \"T-0038\",\n      \"requested_at\": \"2025-03-26T10:12:00\",\n      \"status\": \"shipped\",\n      \"received_at\": null\n    }\n  ],\n  \"close_draft\": [\n    {\n      \"request_id\": \"T-0023\",\n      \"draft_text\": \"R-007 | 바퀴 소음 | 바퀴 청소 | 없음 | 2025-03-06\",\n      \"drafted_at\": \"2025-03-06T17:40:00\"\n    },\n    {\n      \"request_id\": \"T-0024\",\n      \"draft_text\": \"R-006 | 통신 끊김 | 통신 모듈 재시작 | 없음 | 2025-03-06\",\n      \"drafted_at\": \"2025-03-07T17:51:00\"\n    },\n    {\n      \"request_id\": \"T-0025\",\n      \"draft_text\": \"R-007 | 배터리 저하 | 배터리 완전 충전 | 없음 | 2025-03-07\",\n      \"drafted_at\": \"2025-03-07T17:16:00\"\n    },\n    {\n      \"request_id\": \"T-0028\",\n      \"draft_text\": \"R-005 | 센서 오류 | 센서 재보정 | 없음 | 2025-03-12\",\n      \"drafted_at\": \"2025-03-12T18:04:00\"\n    },\n    {\n      \"request_id\": \"T-0029\",\n      \"draft_text\": \"R-008 | 센서 오류 | 센서 교체 | P-012 | 2025-03-14\",\n      \"drafted_at\": \"2025-03-14T17:12:00\"\n    },\n    {\n      \"request_id\": \"T-0030\",\n      \"draft_text\": \"R-004 | 바퀴 소음 | 바퀴 청소 | 없음 | 2025-03-14\",\n      \"drafted_at\": \"2025-03-14T18:47:00\"\n    },\n    {\n      \"request_id\": \"T-0031\",\n      \"draft_text\": \"R-006 | 센서 오류 | 벨트 장력 조정 | 없음 | 2025-03-15\",\n      \"drafted_at\": \"2025-03-15T16:50:00\"\n    },\n    {\n      \"request_id\": \"T-0033\",\n      \"draft_text\": \"R-004 | 센서 오류 | 센서 재보정 | 없음 | 2025-03-16\",\n      \"drafted_at\": \"2025-03-16T18:39:00\"\n    },\n    {\n      \"request_id\": \"T-0034\",\n      \"draft_text\": \"R-002 | 통신 끊김 | 통신 모듈 재시작 | 없음 | 2025-03-18\",\n      \"drafted_at\": \"2025-03-18T17:33:00\"\n    },\n    {\n      \"request_id\": \"T-0035\",\n      \"draft_text\": \"R-006 | 충전 실패 | 충전 단자 청소 | 없음 | 2025-03-19\",\n      \"drafted_at\": \"2025-03-19T16:22:00\"\n    },\n    {\n      \"request_id\": \"T-0037\",\n      \"draft_text\": \"R-008 | 배터리 저하 | 배터리 점검 | P-008 | 2025-03-25\",\n      \"drafted_at\": \"2025-03-25T17:52:00\"\n    },\n    {\n      \"request_id\": \"T-0039\",\n      \"draft_text\": \"R-001 | 배터리 저하 | 배터리 점검 | 없음 | 2025-03-26\",\n      \"drafted_at\": \"2025-03-26T17:17:00\"\n    }\n  ]\n}\n", "docs/page/py/demo_close.py": "\"\"\"닫는 문구 검사기: 초안 다섯 칸을 고쳐 독립 검사와 같은 함수(find_failures)로 본다.\"\"\"\n\nimport json\n\nfrom demo_runtime import to_json\nfrom maintenance_audit.constants import CLOSE_TEXT_SEPARATOR, WRONG_CLOSE_TEXT_KINDS\nfrom maintenance_audit.db import connect_readonly, run_sql\nfrom maintenance_audit.pipeline.close_text import expected_fields, find_failures, split_close_text\n\n_DRAFTS_SQL = \"\"\"\nSELECT d.request_id, d.draft_text, r.equipment_id, r.symptom\nFROM close_draft AS d JOIN maintenance_request AS r ON r.request_id = d.request_id\nORDER BY d.request_id\n\"\"\"\n\n\ndef _with_conn(work):\n    conn = connect_readonly()\n    try:\n        return work(conn)\n    finally:\n        conn.close()\n\n\ndef drafts():\n    return to_json(_with_conn(lambda conn: run_sql(conn, _DRAFTS_SQL)))\n\n\ndef draft(request_id):\n    \"\"\"초안 문구, 다섯 칸으로 나눈 값, 원자료에서 읽은 맞는 값, 칸별 틀림 코드.\"\"\"\n\n    def work(conn):\n        rows = run_sql(conn, \"SELECT draft_text FROM close_draft WHERE request_id = :request_id\",\n                       {\"request_id\": request_id})\n        text = rows[0][\"draft_text\"] if rows else None\n        return {\"request_id\": request_id, \"draft_text\": text,\n                \"fields\": split_close_text(text), \"expected\": expected_fields(conn, request_id),\n                \"field_codes\": list(WRONG_CLOSE_TEXT_KINDS), \"separator\": CLOSE_TEXT_SEPARATOR}\n\n    return to_json(_with_conn(work))\n\n\ndef check_text(request_id, fields_json):\n    \"\"\"다섯 칸을 구분자로 이어 붙인 문구를 검사한다. 돌려줌: {text, passed, failures}.\"\"\"\n    text = CLOSE_TEXT_SEPARATOR.join(json.loads(fields_json))\n    failures = _with_conn(lambda conn: find_failures(conn, request_id, text))\n    return to_json({\"request_id\": request_id, \"text\": text, \"passed\": not failures,\n                    \"failures\": failures})\n", "docs/page/py/demo_pipeline.py": "\"\"\"파이프라인 실행: 판정 → 검사 → 실행 → 사후 검사를 브라우저 안 복사본에서 돌린다.\n\nrun_pipeline을 그대로 부른다(두 번째 판정기는 끔). 건별 표를 위해\n두 복사본(검사 뒤 실행, 검사 없이 실행)에 저장된 값을 같은 검사 함수로 다시 읽는다.\n\"\"\"\n\nimport time\n\nfrom demo_runtime import paths, to_json\nfrom maintenance_audit.constants import (DEMO_AS_OF, PIPELINE_DB_NAME,\n                                         PIPELINE_WITHOUT_CHECK_DB_NAME, VERDICT_CLOSE)\nfrom maintenance_audit.db import connect_readonly, run_sql\nfrom maintenance_audit.pipeline.close_text import find_failures\nfrom maintenance_audit.pipeline.run import run_pipeline\n\n_STORED_SQL = (\"SELECT status, close_text FROM maintenance_request \"\n               \"WHERE request_id = :request_id\")\n\n\ndef _stored(db_path, request_ids):\n    \"\"\"복사본에 저장된 상태와 저장된 문구의 틀림 코드.\"\"\"\n    conn = connect_readonly(db_path)\n    try:\n        stored = {}\n        for request_id in request_ids:\n            row = run_sql(conn, _STORED_SQL, {\"request_id\": request_id})[0]\n            failures = find_failures(conn, request_id, row[\"close_text\"]) \\\n                if row[\"status\"] == \"closed\" else None\n            stored[request_id] = {\"status\": row[\"status\"], \"failures\": failures}\n        return stored\n    finally:\n        conn.close()\n\n\ndef run():\n    started = time.perf_counter()\n    build = paths()[\"build\"]\n    summary, detail = run_pipeline(paths()[\"db\"], DEMO_AS_OF, build, opinion=False)\n    ids = [d[\"request_id\"] for d in detail[\"decisions\"]]\n    checks = {c[\"request_id\"]: c for c in detail[\"checks\"]}\n    checked_copy = _stored(build / PIPELINE_DB_NAME, ids)\n    unchecked_copy = _stored(build / PIPELINE_WITHOUT_CHECK_DB_NAME, ids)\n    rows = []\n    for decision in detail[\"decisions\"]:\n        request_id = decision[\"request_id\"]\n        check = checks.get(request_id)\n        rows.append({\n            \"request_id\": request_id, \"verdict\": decision[\"verdict\"],\n            \"reasons\": decision[\"reasons\"],\n            \"check_passed\": None if check is None else check[\"passed\"],\n            \"check_failures\": None if check is None else check[\"failures\"],\n            \"executed\": request_id in detail[\"executed\"],\n            \"stored_status\": checked_copy[request_id][\"status\"],\n            \"without_check_executed\": decision[\"verdict\"] == VERDICT_CLOSE,\n            \"without_check_failures\": unchecked_copy[request_id][\"failures\"],\n        })\n    return to_json({\"summary\": summary, \"rows\": rows, \"as_of\": DEMO_AS_OF,\n                    \"elapsed_ms\": round((time.perf_counter() - started) * 1000, 1)})\n\n\ndef reset():\n    \"\"\"두 복사본을 지워 처음 상태로 돌린다. 원본 데이터베이스는 건드리지 않았다.\"\"\"\n    removed = []\n    for name in (PIPELINE_DB_NAME, PIPELINE_WITHOUT_CHECK_DB_NAME):\n        path = paths()[\"build\"] / name\n        if path.exists():\n            path.unlink()\n            removed.append(name)\n    return to_json({\"removed\": removed})\n", "docs/page/py/demo_runtime.py": "\"\"\"브라우저(Pyodide) 안에서 저장소 코드를 부르는 연결 모듈: 준비 단계.\n\n페이지에 넣은 저장소 파일을 가상 파일 시스템에 풀어 둔 뒤 setup(root)를 부른다.\n판정·검사 규칙은 여기서 다시 쓰지 않는다. 저장소의 같은 함수를 그대로 부른다.\nJS와 주고받는 값은 모두 JSON 글이다(브라우저 쪽에 Python 객체를 남기지 않는다).\n\"\"\"\n\nimport csv\nimport json\nimport os\nimport sqlite3\nimport sys\nfrom pathlib import Path\n\nDB_RELATIVE = \"data/maintenance.db\"\nBUILD_RELATIVE = \"build\"\nSOURCE_FIXTURE = \"data/fixtures/source.json\"\nSHEET_FIXTURE = \"data/fixtures/maintenance_sheet.csv\"\n# CSV에서 정수로 읽을 칸. 빈 칸은 NULL로 읽는다(생성기가 None을 빈 칸으로 썼다).\nINTEGER_SHEET_COLUMNS = (\"row_no\",)\n\n_paths = {}\n\n\ndef to_json(value):\n    return json.dumps(value, ensure_ascii=False)\n\n\ndef describe_error(exc):\n    \"\"\"예외를 실제 꼴 그대로 보인다: 모듈.클래스 이름과 메시지.\"\"\"\n    kind = type(exc)\n    module = \"\" if kind.__module__ == \"builtins\" else kind.__module__ + \".\"\n    return {\"type\": module + kind.__name__, \"message\": str(exc)}\n\n\ndef sheet_rows(path):\n    with open(path, encoding=\"utf-8\", newline=\"\") as handle:\n        rows = list(csv.DictReader(handle))\n    return [{key: (int(value) if key in INTEGER_SHEET_COLUMNS else (value if value != \"\" else None))\n             for key, value in row.items()} for row in rows]\n\n\ndef paths():\n    if not _paths:\n        raise RuntimeError(\"setup(root)를 먼저 불러야 한다\")\n    return _paths\n\n\ndef setup(root):\n    \"\"\"저장소 고정 파일로 데이터베이스를 만들고, 도구가 그 파일을 읽게 환경 변수를 둔다.\"\"\"\n    root = Path(root)\n    source_dir = str(root / \"src\")\n    if source_dir not in sys.path:\n        sys.path.insert(0, source_dir)\n    from maintenance_audit.constants import DB_PATH_ENV\n    from maintenance_audit.sample.output import write_database\n\n    source = json.loads((root / SOURCE_FIXTURE).read_text(encoding=\"utf-8\"))\n    db_path = root / DB_RELATIVE\n    db_path.parent.mkdir(parents=True, exist_ok=True)\n    write_database(db_path, source, sheet_rows(root / SHEET_FIXTURE))\n    os.environ[DB_PATH_ENV] = str(db_path)\n    _paths.update(root=root, db=db_path, build=root / BUILD_RELATIVE)\n    return to_json({\"python\": sys.version.split()[0], \"sqlite\": sqlite3.sqlite_version,\n                    \"db\": DB_RELATIVE})\n", "docs/page/py/demo_sql.py": "\"\"\"SQL 실험대: 저장소의 읽기 전용 연결 또는 쓰기 가능한 연습 복사본에서 SQL 한 문장을 돌린다.\n\n읽기 전용 연결은 도구가 쓰는 connect_readonly 그대로다(파일 모드 ro + query_only).\n연습 복사본은 원본을 복사한 파일에 connect_writable로 붙는다. 불변 트리거는 그대로 살아 있다.\n모두 사용자 브라우저 메모리 안 파일이다.\n\"\"\"\n\nimport json\nimport re\nimport shutil\nimport time\n\nfrom demo_runtime import describe_error, paths, to_json\nfrom maintenance_audit.db import connect_readonly, connect_writable\n\nROW_LIMIT = 200\nPRACTICE_DB_NAME = \"practice.db\"\nTARGET_READONLY = \"readonly\"\nTARGET_PRACTICE = \"practice\"\n_INTEGER_TEXT = re.compile(r\"-?\\d+\")\n\n\ndef _params(params_json):\n    \"\"\"빈 칸은 NULL, 숫자 글은 정수, 그 밖은 글 그대로.\"\"\"\n    params = {}\n    for key, value in json.loads(params_json).items():\n        if value == \"\":\n            params[key] = None\n        elif isinstance(value, str) and _INTEGER_TEXT.fullmatch(value.strip()):\n            params[key] = int(value.strip())\n        else:\n            params[key] = value\n    return params\n\n\ndef practice_path():\n    return paths()[\"build\"] / PRACTICE_DB_NAME\n\n\ndef _practice_connection():\n    path = practice_path()\n    if not path.exists():\n        path.parent.mkdir(parents=True, exist_ok=True)\n        shutil.copyfile(paths()[\"db\"], path)\n    return connect_writable(path)\n\n\ndef reset_practice():\n    path = practice_path()\n    existed = path.exists()\n    if existed:\n        path.unlink()\n    return to_json({\"removed\": existed})\n\n\ndef run_sql(sql, params_json, target):\n    \"\"\"돌려줌: {target, columns, rows(목록의 목록), count, truncated, row_limit, elapsed_ms}\n    또는 {target, raised, elapsed_ms}.\"\"\"\n    started = time.perf_counter()\n    reply = {\"target\": target, \"row_limit\": ROW_LIMIT}\n    try:\n        conn = _practice_connection() if target == TARGET_PRACTICE else connect_readonly()\n    except Exception as exc:\n        reply.update(raised=describe_error(exc), elapsed_ms=0.0)\n        return to_json(reply)\n    try:\n        cursor = conn.execute(sql, _params(params_json))\n        columns = [item[0] for item in cursor.description or ()]\n        fetched = cursor.fetchmany(ROW_LIMIT + 1) if columns else []\n        if target == TARGET_PRACTICE:\n            conn.commit()\n        rows = [list(row) for row in fetched[:ROW_LIMIT]]\n        reply.update(columns=columns, rows=rows, count=len(rows),\n                     truncated=len(fetched) > ROW_LIMIT, changes=conn.total_changes)\n    except Exception as exc:  # sqlite3 오류를 화면에 그대로 보인다\n        reply.update(raised=describe_error(exc))\n    finally:\n        conn.close()\n    reply[\"elapsed_ms\"] = round((time.perf_counter() - started) * 1000, 1)\n    return to_json(reply)\n", "docs/page/py/demo_tools.py": "\"\"\"도구 실험대: MCP 도구 함수 6개를 입력 글 그대로 부른다.\n\nMCP 프로토콜(stdio 서버)은 띄우지 않는다. 서버가 등록하는 같은 함수를 직접 부른다.\n빈 칸이고 기본값이 있으면 기본값을 쓴다. 정수 칸은 숫자 글만 정수로 바꾸고,\n그 밖의 글은 그대로 넘겨 저장소 코드가 내는 오류 꼴을 그대로 보인다.\n\"\"\"\n\nimport inspect\nimport json\nimport re\n\nfrom demo_runtime import describe_error, to_json\nfrom maintenance_audit.tools import ALL_TOOLS\n\n_TOOLS = {tool.__name__: tool for tool in ALL_TOOLS}\n_INTEGER_TEXT = re.compile(r\"-?\\d+\")\n\n\ndef _annotation_text(annotation):\n    if annotation is inspect.Parameter.empty:\n        return \"\"\n    return getattr(annotation, \"__name__\", None) or str(annotation)\n\n\ndef tool_specs():\n    \"\"\"도구마다 이름·설명·매개변수(이름, 형, 기본값, 필수 여부)를 함수 서명에서 읽는다.\"\"\"\n    specs = []\n    for name, tool in _TOOLS.items():\n        params = []\n        for param in inspect.signature(tool).parameters.values():\n            required = param.default is inspect.Parameter.empty\n            params.append({\"name\": param.name, \"type\": _annotation_text(param.annotation),\n                           \"required\": required, \"default\": None if required else param.default})\n        specs.append({\"name\": name, \"doc\": inspect.getdoc(tool), \"params\": params})\n    return to_json(specs)\n\n\ndef _coerce(param, value):\n    if param.annotation is int and isinstance(value, str) and _INTEGER_TEXT.fullmatch(value.strip()):\n        return int(value.strip())\n    return value\n\n\ndef _call_text(name, kwargs):\n    args = \", \".join(f\"{key}={value!r}\" for key, value in kwargs.items())\n    return f\"{name}({args})\"\n\n\ndef call_tool(name, args_json):\n    \"\"\"args_json: {매개변수 이름: 입력 글}. 돌려줌: {call, result} 또는 {call, raised}.\"\"\"\n    tool = _TOOLS.get(name)\n    if tool is None:\n        return to_json({\"call\": name, \"raised\": {\"type\": \"KeyError\", \"message\": f\"없는 도구: {name}\"}})\n    given = json.loads(args_json)\n    kwargs = {}\n    for param in inspect.signature(tool).parameters.values():\n        if param.name not in given:\n            continue\n        value = given[param.name]\n        if value == \"\" and param.default is not inspect.Parameter.empty:\n            continue\n        kwargs[param.name] = _coerce(param, value)\n    call = _call_text(name, kwargs)\n    try:\n        return to_json({\"call\": call, \"result\": tool(**kwargs)})\n    except Exception as exc:  # 저장소 코드가 낸 예외를 화면에 그대로 보인다\n        return to_json({\"call\": call, \"raised\": describe_error(exc)})\n", "sql/queries/01_equipment_history.sql": "-- 장비 한 대의 정비 이력(정정 기록을 반영한 정비 기록 기준)\nSELECT r.request_id, r.opened_at, r.symptom, r.status,\n       e.performed_at, e.action, e.part_id, r.closed_at\nFROM maintenance_request AS r\nLEFT JOIN v_effective_record AS e ON e.request_id = r.request_id\nWHERE r.equipment_id = :equipment_id\nORDER BY r.opened_at, e.performed_at, e.record_id;\n", "sql/queries/02_part_location.sql": "-- 부품의 지금 위치(가장 늦은 이동 기준). part_id가 NULL이면 모든 부품\nSELECT part_id, part_name, location, equipment_id, moved_at\nFROM v_part_location\nWHERE :part_id IS NULL OR part_id = :part_id\nORDER BY part_id;\n", "sql/queries/03_recurrence.sql": "-- 재발: 같은 장비·같은 증상에서 앞 요청의 마지막 정비 일시(정정 반영) 뒤\n-- window_days일 안에 바로 다음 요청이 열린 경우\nWITH last_work AS (\n    SELECT request_id, MAX(performed_at) AS last_performed_at\n    FROM v_effective_record\n    GROUP BY request_id\n),\nreq AS (\n    SELECT r.request_id, r.equipment_id, r.symptom, r.opened_at, w.last_performed_at\n    FROM maintenance_request AS r\n    JOIN last_work AS w ON w.request_id = r.request_id\n)\nSELECT a.equipment_id, a.symptom,\n       a.request_id AS first_request_id, b.request_id AS next_request_id,\n       a.last_performed_at AS first_performed_at, b.opened_at AS next_opened_at,\n       ROUND(julianday(b.opened_at) - julianday(a.last_performed_at), 1) AS gap_days\nFROM req AS a\nJOIN maintenance_request AS b\n  ON b.equipment_id = a.equipment_id\n AND b.symptom = a.symptom\n AND b.opened_at > a.opened_at\nWHERE b.opened_at > a.last_performed_at\n  AND julianday(b.opened_at) - julianday(a.last_performed_at) <= :window_days\n  AND NOT EXISTS (\n      SELECT 1 FROM maintenance_request AS c\n      WHERE c.equipment_id = a.equipment_id AND c.symptom = a.symptom\n        AND c.opened_at > a.opened_at AND c.opened_at < b.opened_at\n  )\nORDER BY a.equipment_id, a.symptom, a.opened_at;\n", "sql/queries/04_sheet_mismatch.sql": "-- 정비 시트 행과 정비 요청의 어긋남 4종\nSELECT 'missing_in_sheet' AS kind, NULL AS row_no, r.request_id,\n       NULL AS sheet_value, r.equipment_id AS request_value\nFROM maintenance_request AS r\nWHERE NOT EXISTS (SELECT 1 FROM sheet_row AS s WHERE s.request_id = r.request_id)\nUNION ALL\nSELECT 'unknown_request', s.row_no, s.request_id, s.request_id, NULL\nFROM sheet_row AS s\nLEFT JOIN maintenance_request AS r ON r.request_id = s.request_id\nWHERE s.request_id IS NOT NULL AND r.request_id IS NULL\nUNION ALL\nSELECT 'equipment_mismatch', s.row_no, s.request_id, s.equipment_id, r.equipment_id\nFROM sheet_row AS s\nJOIN maintenance_request AS r ON r.request_id = s.request_id\nWHERE s.equipment_id <> r.equipment_id\nUNION ALL\nSELECT 'status_mismatch', s.row_no, s.request_id, s.status, r.status\nFROM sheet_row AS s\nJOIN maintenance_request AS r ON r.request_id = s.request_id\nWHERE s.status <> r.status\nORDER BY kind, row_no, request_id;\n", "sql/queries/05_waiting_parts.sql": "-- as_of 날짜 끝까지 받지 않은 부품 신청\nSELECT pr.request_no, pr.part_id, p.part_name, pr.request_id, r.equipment_id,\n       pr.requested_at, pr.status,\n       CAST(julianday(:as_of) - julianday(date(pr.requested_at)) AS INTEGER) AS waiting_days\nFROM part_request AS pr\nJOIN part AS p ON p.part_id = pr.part_id\nJOIN maintenance_request AS r ON r.request_id = pr.request_id\nWHERE date(pr.requested_at) <= :as_of\n  AND (pr.received_at IS NULL OR date(pr.received_at) > :as_of)\nORDER BY waiting_days DESC, pr.request_no;\n", "sql/schema.sql": "-- 가짜 정비 기록 저장소 스키마\n-- 정비 기록·정정 기록·부품 이동은 쌓기만 하고 고치거나 지우지 않는다(트리거로 막음).\n\nPRAGMA foreign_keys = ON;\n\nCREATE TABLE equipment (\n    equipment_id    TEXT PRIMARY KEY,\n    in_service_date TEXT NOT NULL\n);\n\nCREATE TABLE maintenance_request (\n    request_id   TEXT PRIMARY KEY,\n    equipment_id TEXT NOT NULL REFERENCES equipment(equipment_id),\n    opened_at    TEXT NOT NULL,\n    symptom      TEXT NOT NULL,\n    status       TEXT NOT NULL CHECK (status IN ('open', 'closed')),\n    closed_at    TEXT,\n    close_text   TEXT\n);\n\nCREATE TABLE part (\n    part_id   TEXT PRIMARY KEY,\n    part_name TEXT NOT NULL\n);\n\nCREATE TABLE maintenance_record (\n    record_id    INTEGER PRIMARY KEY,\n    request_id   TEXT NOT NULL REFERENCES maintenance_request(request_id),\n    equipment_id TEXT NOT NULL REFERENCES equipment(equipment_id),\n    performed_at TEXT NOT NULL,\n    action       TEXT NOT NULL,\n    part_id      TEXT REFERENCES part(part_id)\n);\n\nCREATE TABLE correction (\n    correction_id INTEGER PRIMARY KEY,\n    record_id     INTEGER NOT NULL REFERENCES maintenance_record(record_id),\n    field         TEXT NOT NULL CHECK (field IN ('action', 'part_id', 'performed_at')),\n    old_value     TEXT,\n    new_value     TEXT,\n    reason        TEXT NOT NULL,\n    corrected_at  TEXT NOT NULL\n);\n\nCREATE TABLE part_movement (\n    movement_id   INTEGER PRIMARY KEY,\n    part_id       TEXT NOT NULL REFERENCES part(part_id),\n    from_location TEXT,\n    to_location   TEXT NOT NULL,\n    equipment_id  TEXT REFERENCES equipment(equipment_id),\n    moved_at      TEXT NOT NULL\n);\n\nCREATE TABLE part_request (\n    request_no   TEXT PRIMARY KEY,\n    part_id      TEXT NOT NULL REFERENCES part(part_id),\n    request_id   TEXT NOT NULL REFERENCES maintenance_request(request_id),\n    requested_at TEXT NOT NULL,\n    status       TEXT NOT NULL CHECK (status IN ('requested', 'shipped', 'received')),\n    received_at  TEXT\n);\n\n-- 정비 시트는 사람이 손으로 쓴 표라서 어긋남을 담을 수 있게 외래 키를 두지 않는다.\nCREATE TABLE sheet_row (\n    row_no       INTEGER PRIMARY KEY,\n    sheet_date   TEXT NOT NULL,\n    equipment_id TEXT NOT NULL,\n    request_id   TEXT,\n    symptom      TEXT NOT NULL,\n    action       TEXT NOT NULL,\n    part_id      TEXT,\n    status       TEXT NOT NULL\n);\n\nCREATE TABLE close_draft (\n    request_id TEXT PRIMARY KEY REFERENCES maintenance_request(request_id),\n    draft_text TEXT NOT NULL,\n    drafted_at TEXT NOT NULL\n);\n\n-- 칸마다 가장 늦은 정정 값을 덮어쓴 정비 기록\nCREATE VIEW v_effective_record AS\nWITH latest AS (\n    SELECT record_id, field, new_value,\n           ROW_NUMBER() OVER (\n               PARTITION BY record_id, field\n               ORDER BY corrected_at DESC, correction_id DESC\n           ) AS rank_no\n    FROM correction\n)\nSELECT\n    m.record_id,\n    m.request_id,\n    m.equipment_id,\n    CASE WHEN p.record_id IS NULL THEN m.performed_at ELSE p.new_value END AS performed_at,\n    CASE WHEN a.record_id IS NULL THEN m.action ELSE a.new_value END AS action,\n    CASE WHEN q.record_id IS NULL THEN m.part_id ELSE q.new_value END AS part_id\nFROM maintenance_record AS m\nLEFT JOIN latest AS p ON p.record_id = m.record_id AND p.field = 'performed_at' AND p.rank_no = 1\nLEFT JOIN latest AS a ON a.record_id = m.record_id AND a.field = 'action' AND a.rank_no = 1\nLEFT JOIN latest AS q ON q.record_id = m.record_id AND q.field = 'part_id' AND q.rank_no = 1;\n\n-- 부품마다 가장 늦은 이동 한 줄\nCREATE VIEW v_part_location AS\nWITH ranked AS (\n    SELECT part_id, to_location, equipment_id, moved_at,\n           ROW_NUMBER() OVER (\n               PARTITION BY part_id ORDER BY moved_at DESC, movement_id DESC\n           ) AS rank_no\n    FROM part_movement\n)\nSELECT p.part_id, p.part_name, r.to_location AS location, r.equipment_id, r.moved_at\nFROM part AS p\nJOIN ranked AS r ON r.part_id = p.part_id AND r.rank_no = 1;\n\nCREATE VIEW v_open_request AS\nSELECT * FROM maintenance_request WHERE status = 'open';\n\n-- 불변 트리거\nCREATE TRIGGER trg_maintenance_record_no_update BEFORE UPDATE ON maintenance_record\nBEGIN SELECT RAISE(ABORT, 'immutable: maintenance_record'); END;\nCREATE TRIGGER trg_maintenance_record_no_delete BEFORE DELETE ON maintenance_record\nBEGIN SELECT RAISE(ABORT, 'immutable: maintenance_record'); END;\nCREATE TRIGGER trg_correction_no_update BEFORE UPDATE ON correction\nBEGIN SELECT RAISE(ABORT, 'immutable: correction'); END;\nCREATE TRIGGER trg_correction_no_delete BEFORE DELETE ON correction\nBEGIN SELECT RAISE(ABORT, 'immutable: correction'); END;\nCREATE TRIGGER trg_part_movement_no_update BEFORE UPDATE ON part_movement\nBEGIN SELECT RAISE(ABORT, 'immutable: part_movement'); END;\nCREATE TRIGGER trg_part_movement_no_delete BEFORE DELETE ON part_movement\nBEGIN SELECT RAISE(ABORT, 'immutable: part_movement'); END;\n\n-- 정비 요청은 상태·닫은 일시·닫는 문구만 바꿀 수 있다.\nCREATE TRIGGER trg_maintenance_request_fixed BEFORE UPDATE ON maintenance_request\nWHEN NEW.request_id IS NOT OLD.request_id\n  OR NEW.equipment_id IS NOT OLD.equipment_id\n  OR NEW.opened_at IS NOT OLD.opened_at\n  OR NEW.symptom IS NOT OLD.symptom\nBEGIN SELECT RAISE(ABORT, 'immutable: maintenance_request'); END;\n", "src/maintenance_audit/__init__.py": "\"\"\"가짜 정비 기록을 읽기 전용으로 조회하는 도구 묶음.\"\"\"\n", "src/maintenance_audit/constants.py": "\"\"\"저장소 전체가 함께 쓰는 상수. 값은 만들기 약속 3절을 따른다.\"\"\"\n\nSEED = 20250101\nDATA_START_DATE = \"2025-01-01\"\nDATA_DAYS = 90\nDEMO_AS_OF = \"2025-03-31\"\nRECURRENCE_WINDOW_DAYS = 10\n\nDB_PATH_ENV = \"MAINTENANCE_AUDIT_DB\"\nDEFAULT_DB_PATH = \"data/maintenance.db\"\n\nEQUIPMENT_ID_RE = r\"^R-\\d{3}$\"\nREQUEST_ID_RE = r\"^T-\\d{4}$\"\nPART_ID_RE = r\"^P-\\d{3}$\"\nPART_REQUEST_NO_RE = r\"^PR-\\d{4}$\"\n\nCLOSE_TEXT_SEPARATOR = \" | \"\nNO_PART_LABEL = \"없음\"\n\nSYMPTOMS = (\"바퀴 소음\", \"충전 실패\", \"센서 오류\", \"벨트 마모\", \"배터리 저하\", \"통신 끊김\")\nLOCATIONS = (\"보관함 A\", \"보관함 B\", \"작업대 1\", \"작업대 2\", \"장비 장착\")\nSTORAGE_LOCATIONS = LOCATIONS[:2]\nWORKBENCH_LOCATIONS = LOCATIONS[2:4]\nMOUNTED_LOCATION = LOCATIONS[4]\n\n# 질의 이름 → sql/queries 안 파일 이름(확장자 뺌)\nQUERY_EQUIPMENT_HISTORY = \"01_equipment_history\"\nQUERY_PART_LOCATION = \"02_part_location\"\nQUERY_RECURRENCE = \"03_recurrence\"\nQUERY_SHEET_MISMATCH = \"04_sheet_mismatch\"\nQUERY_WAITING_PARTS = \"05_waiting_parts\"\n\nMISMATCH_KINDS = (\"missing_in_sheet\", \"unknown_request\", \"equipment_mismatch\", \"status_mismatch\")\nWRONG_CLOSE_TEXT_KINDS = (\"wrong_equipment\", \"wrong_symptom\", \"wrong_action\", \"wrong_part\", \"wrong_date\")\nHOLD_REASONS = (\"recurrence\", \"waiting_part\")\n\n\ndef format_close_text(equipment_id, symptom, action, part_id, performed_date):\n    \"\"\"닫는 문구 꼴: 장비 | 증상 | 조치 | 부품 또는 없음 | 정비 날짜.\"\"\"\n    fields = (equipment_id, symptom, action, part_id or NO_PART_LABEL, performed_date)\n    return CLOSE_TEXT_SEPARATOR.join(fields)\n\n# 판정·검사 파이프라인\nPIPELINE_BUILD_DIR = \"build\"\nPIPELINE_DB_NAME = \"pipeline.db\"\nPIPELINE_WITHOUT_CHECK_DB_NAME = \"pipeline_without_check.db\"\nCLOSE_TEXT_FIELD_COUNT = 5\nMALFORMED_CLOSE_TEXT = \"malformed_text\"\nVERDICT_CLOSE = \"close\"\nVERDICT_HOLD = \"hold\"\n\n# 두 번째 판정기(선택 기능, 기본 꺼짐). 주소 환경 변수가 있을 때만 호출한다.\nSECOND_OPINION_PATH = \"/v1/systemone\"\nSECOND_OPINION_URL_ENV = \"SECOND_OPINION_BASE_URL\"\nSECOND_OPINION_KEY_ENV = \"SECOND_OPINION_API_KEY\"\nSECOND_OPINION_MODEL_ENV = \"SECOND_OPINION_MODEL\"\nSECOND_OPINION_DEFAULT_MODEL = \"jev-latest\"\nSECOND_OPINION_QUESTION = \"agrees\"\nSECOND_OPINION_YES_THRESHOLD = 0.5\nSECOND_OPINION_TIMEOUT_SECONDS = 10\nSECOND_OPINION_INSTRUCTIONS = (\n    \"Does the closing text agree with the record in `state` for equipment, \"\n    \"symptom, action, part, and date?\"\n)\n\n# MCP 서버(만들기 약속 6절)\nSERVER_NAME = \"maintenance-audit\"\nRECURRENCE_WINDOW_MIN_DAYS = 1\nRECURRENCE_WINDOW_MAX_DAYS = 60\nDATE_RE = r\"^\\d{4}-\\d{2}-\\d{2}$\"\nINVALID_INPUT_ERROR = \"invalid_input\"\n", "src/maintenance_audit/db.py": "\"\"\"SQLite 연결과 이름 붙은 질의 실행. 도구·파이프라인·생성기가 함께 쓴다.\"\"\"\n\nimport os\nimport sqlite3\nfrom pathlib import Path\n\nfrom .constants import DB_PATH_ENV, DEFAULT_DB_PATH\n\nREPO_ROOT = Path(__file__).resolve().parents[2]\nSQL_DIR = REPO_ROOT / \"sql\"\nSCHEMA_PATH = SQL_DIR / \"schema.sql\"\nQUERY_DIR = SQL_DIR / \"queries\"\n\n\ndef resolve_db_path(path=None):\n    \"\"\"인자 → 환경 변수 → 기본 경로 차례로 데이터베이스 경로를 고른다.\"\"\"\n    chosen = path or os.environ.get(DB_PATH_ENV) or DEFAULT_DB_PATH\n    candidate = Path(chosen)\n    return candidate if candidate.is_absolute() else REPO_ROOT / candidate\n\n\ndef connect_readonly(path=None):\n    \"\"\"읽기 전용 연결. 파일 열기 모드와 query_only 두 겹으로 쓰기를 막는다.\"\"\"\n    db_path = resolve_db_path(path)\n    if not db_path.exists():\n        raise FileNotFoundError(f\"데이터베이스 파일이 없다: {db_path}\")\n    conn = sqlite3.connect(f\"{db_path.as_uri()}?mode=ro\", uri=True)\n    conn.row_factory = sqlite3.Row\n    conn.execute(\"PRAGMA query_only = ON\")\n    return conn\n\n\ndef connect_writable(path):\n    \"\"\"생성기·실행 단계 전용 쓰기 연결. 외래 키 검사를 켠다.\"\"\"\n    conn = sqlite3.connect(str(path))\n    conn.row_factory = sqlite3.Row\n    conn.execute(\"PRAGMA foreign_keys = ON\")\n    return conn\n\n\ndef create_schema(conn):\n    conn.executescript(SCHEMA_PATH.read_text(encoding=\"utf-8\"))\n\n\ndef load_query(name):\n    return (QUERY_DIR / f\"{name}.sql\").read_text(encoding=\"utf-8\")\n\n\ndef run_query(conn, name, params=None):\n    \"\"\"sql/queries/<name>.sql을 이름 붙은 매개변수로 돌려 dict 목록을 돌려준다.\"\"\"\n    cursor = conn.execute(load_query(name), params or {})\n    return [dict(row) for row in cursor.fetchall()]\n\n\ndef run_sql(conn, sql, params=None):\n    cursor = conn.execute(sql, params or {})\n    return [dict(row) for row in cursor.fetchall()]\n", "src/maintenance_audit/pipeline/__init__.py": "\"\"\"닫는 문구 판정 → 독립 검사 → 실행 → 사후 검사 파이프라인.\"\"\"\n", "src/maintenance_audit/pipeline/check.py": "\"\"\"독립 검사: 판정 결과를 믿지 않고 새 읽기 전용 연결로 원자료를 다시 읽는다.\n\n판정 결과에서는 close 건의 요청 번호만 받는다. 문구는 close_draft에서,\n맞는 값은 정비 요청·정비 기록(정정 반영)에서 다시 읽는다.\n두 번째 판정기는 환경 변수가 있을 때만 돌고, passed 계산에는 쓰지 않는다.\n\"\"\"\n\nfrom ..constants import VERDICT_CLOSE\nfrom ..db import connect_readonly, run_sql\nfrom .close_text import expected_state, find_failures\nfrom .second_opinion import second_opinion_from_env\n\n\ndef _draft_text(conn, request_id):\n    rows = run_sql(conn, \"SELECT draft_text FROM close_draft WHERE request_id = :request_id\",\n                   {\"request_id\": request_id})\n    return rows[0][\"draft_text\"] if rows else None\n\n\ndef second_opinion_state(conn, request_id, text):\n    \"\"\"두 번째 판정기에 넘길 state: 닫는 문구와 원자료에서 다시 읽은 맞는 값.\"\"\"\n    return {\"close_text\": text, \"record\": expected_state(conn, request_id)}\n\n\ndef _with_second_opinion(conn, result, text, opinion):\n    noul = opinion.ask(second_opinion_state(conn, result[\"request_id\"], text))\n    agrees = None if noul is None else noul >= opinion.threshold\n    result[\"second_opinion\"] = {\n        \"noul\": noul,\n        \"model\": opinion.model,\n        \"needs_human\": agrees is not None and agrees != result[\"passed\"],\n    }\n    return result\n\n\ndef check(db_path, decisions, opinion=None):\n    \"\"\"close 판정 건마다 {request_id, passed, failures}를 돌려준다.\n\n    opinion: None이면 환경 변수로 정하고, False면 두 번째 판정기를 끈다.\n    \"\"\"\n    if opinion is None:\n        opinion = second_opinion_from_env()\n    request_ids = [d[\"request_id\"] for d in decisions if d[\"verdict\"] == VERDICT_CLOSE]\n    conn = connect_readonly(db_path)\n    try:\n        results = []\n        for request_id in request_ids:\n            text = _draft_text(conn, request_id)\n            failures = find_failures(conn, request_id, text)\n            result = {\"request_id\": request_id, \"passed\": not failures, \"failures\": failures}\n            if opinion:\n                result = _with_second_opinion(conn, result, text, opinion)\n            results.append(result)\n        return results\n    finally:\n        conn.close()\n", "src/maintenance_audit/pipeline/close_text.py": "\"\"\"닫는 문구를 칸으로 나누고, 원자료에서 맞는 칸 값을 다시 읽어 견준다.\"\"\"\n\nfrom ..constants import (\n    CLOSE_TEXT_FIELD_COUNT,\n    CLOSE_TEXT_SEPARATOR,\n    MALFORMED_CLOSE_TEXT,\n    NO_PART_LABEL,\n    WRONG_CLOSE_TEXT_KINDS,\n)\nfrom ..db import run_sql\n\n# 정비 요청의 장비·증상과 마지막 정비 기록(정정 반영)의 조치·부품·날짜\n_EXPECTED_SQL = \"\"\"\nSELECT r.equipment_id, r.symptom, e.action, e.part_id, substr(e.performed_at, 1, 10) AS performed_date\nFROM maintenance_request AS r\nJOIN v_effective_record AS e ON e.request_id = r.request_id\nWHERE r.request_id = :request_id\nORDER BY e.performed_at DESC, e.record_id DESC\nLIMIT 1\n\"\"\"\n\n\ndef split_close_text(text):\n    \"\"\"다섯 칸으로 나눈다. 칸 수가 다르면 None.\"\"\"\n    fields = (text or \"\").split(CLOSE_TEXT_SEPARATOR)\n    return fields if len(fields) == CLOSE_TEXT_FIELD_COUNT else None\n\n\ndef expected_fields(conn, request_id):\n    \"\"\"원자료에서 맞는 다섯 칸을 읽는다. 정비 기록이 없으면 None.\"\"\"\n    rows = run_sql(conn, _EXPECTED_SQL, {\"request_id\": request_id})\n    if not rows:\n        return None\n    row = rows[0]\n    return [row[\"equipment_id\"], row[\"symptom\"], row[\"action\"],\n            row[\"part_id\"] or NO_PART_LABEL, row[\"performed_date\"]]\n\n\ndef find_failures(conn, request_id, text):\n    \"\"\"틀린 칸마다 틀림 코드(wrong_*)를 돌려준다. 빈 목록이면 맞는 문구다.\"\"\"\n    actual = split_close_text(text)\n    expected = expected_fields(conn, request_id)\n    if actual is None or expected is None:\n        return [MALFORMED_CLOSE_TEXT]\n    return [kind for kind, got, want in zip(WRONG_CLOSE_TEXT_KINDS, actual, expected)\n            if got != want]\n\n\ndef expected_state(conn, request_id):\n    \"\"\"두 번째 판정기에 넘길 원자료 객체.\"\"\"\n    expected = expected_fields(conn, request_id)\n    if expected is None:\n        return None\n    keys = (\"equipment_id\", \"symptom\", \"action\", \"part_id\", \"performed_date\")\n    return dict(zip(keys, expected))\n", "src/maintenance_audit/pipeline/execute.py": "\"\"\"실행과 사후 검사. 원본은 건드리지 않고 복사본 데이터베이스에서만 닫는다.\"\"\"\n\nimport shutil\nfrom pathlib import Path\n\nfrom ..constants import DEMO_AS_OF\nfrom ..db import connect_readonly, connect_writable, resolve_db_path, run_sql\nfrom .close_text import find_failures\n\n\ndef execute(db_path, request_ids, out_path, as_of=DEMO_AS_OF):\n    \"\"\"원본을 out_path로 복사하고 request_ids를 닫는다. 실행한 요청 번호 목록을 돌려준다.\"\"\"\n    out_path = Path(out_path)\n    out_path.parent.mkdir(parents=True, exist_ok=True)\n    shutil.copyfile(resolve_db_path(db_path), out_path)\n    conn = connect_writable(out_path)\n    executed = []\n    try:\n        for request_id in request_ids:\n            cursor = conn.execute(\n                \"UPDATE maintenance_request SET status = 'closed', closed_at = :closed_at, \"\n                \"close_text = (SELECT draft_text FROM close_draft WHERE request_id = :request_id) \"\n                \"WHERE request_id = :request_id AND status = 'open'\",\n                {\"request_id\": request_id, \"closed_at\": f\"{as_of}T00:00:00\"})\n            if cursor.rowcount == 1:\n                executed.append(request_id)\n        conn.commit()\n    finally:\n        conn.close()\n    return executed\n\n\ndef post_check(db_path, request_ids):\n    \"\"\"저장된 close_text를 검사 규칙으로 다시 본다.\"\"\"\n    conn = connect_readonly(db_path)\n    try:\n        wrong = 0\n        for request_id in request_ids:\n            rows = run_sql(conn, \"SELECT close_text FROM maintenance_request \"\n                                 \"WHERE request_id = :request_id\", {\"request_id\": request_id})\n            text = rows[0][\"close_text\"] if rows else None\n            if find_failures(conn, request_id, text):\n                wrong += 1\n        return {\"checked\": len(request_ids), \"wrong_executions\": wrong}\n    finally:\n        conn.close()\n", "src/maintenance_audit/pipeline/judge.py": "\"\"\"판정: 닫는 문구 초안마다 닫을지(close) 보류할지(hold) 정한다.\n\n보류 이유는 둘이다.\n- recurrence: 이 요청이 앞 요청 정비 뒤 재발 기간 안에 다시 열린 요청이다.\n- waiting_part: 이 요청의 부품 신청이 기준일까지 오지 않았다.\n판정은 문구 내용을 보지 않는다. 문구 검사는 check.py가 따로 한다.\n\"\"\"\n\nfrom ..constants import (\n    DEMO_AS_OF,\n    QUERY_RECURRENCE,\n    QUERY_WAITING_PARTS,\n    RECURRENCE_WINDOW_DAYS,\n    VERDICT_CLOSE,\n    VERDICT_HOLD,\n)\nfrom ..db import run_query, run_sql\n\n\ndef judge(conn, as_of=DEMO_AS_OF, window_days=RECURRENCE_WINDOW_DAYS):\n    drafts = run_sql(conn, \"SELECT request_id, draft_text FROM close_draft ORDER BY request_id\")\n    recurred = {row[\"next_request_id\"]\n                for row in run_query(conn, QUERY_RECURRENCE, {\"window_days\": window_days})}\n    waiting = {row[\"request_id\"]\n               for row in run_query(conn, QUERY_WAITING_PARTS, {\"as_of\": as_of})}\n    decisions = []\n    for draft in drafts:\n        request_id = draft[\"request_id\"]\n        reasons = []\n        if request_id in recurred:\n            reasons.append(\"recurrence\")\n        if request_id in waiting:\n            reasons.append(\"waiting_part\")\n        decisions.append({\"request_id\": request_id, \"draft_text\": draft[\"draft_text\"],\n                          \"verdict\": VERDICT_HOLD if reasons else VERDICT_CLOSE,\n                          \"reasons\": reasons})\n    return decisions\n", "src/maintenance_audit/pipeline/run.py": "\"\"\"파이프라인 한 번 돌리기: python -m maintenance_audit.pipeline.run\n\n판정 → 검사 → 실행 → 사후 검사를 돌린다. 전후 비교를 위해\n\"검사 없이 판정 close 건을 모두 실행했다면\"도 따로 복사본에서 돌린다.\n\"\"\"\n\nimport json\nimport sys\nfrom collections import Counter\nfrom pathlib import Path\n\nfrom ..constants import (\n    DEMO_AS_OF,\n    PIPELINE_BUILD_DIR,\n    PIPELINE_DB_NAME,\n    PIPELINE_WITHOUT_CHECK_DB_NAME,\n    VERDICT_CLOSE,\n    VERDICT_HOLD,\n)\nfrom ..db import REPO_ROOT, connect_readonly, resolve_db_path\nfrom .check import check\nfrom .execute import execute, post_check\nfrom .judge import judge\n\n\ndef run_pipeline(db_path=None, as_of=DEMO_AS_OF, build_dir=None, opinion=None):\n    \"\"\"결과 요약(demo_results.json의 pipeline 칸 꼴)과 단계별 상세를 돌려준다.\"\"\"\n    source = resolve_db_path(db_path)\n    build = Path(build_dir) if build_dir else REPO_ROOT / PIPELINE_BUILD_DIR\n    conn = connect_readonly(source)\n    try:\n        decisions = judge(conn, as_of)\n    finally:\n        conn.close()\n    checks = check(source, decisions, opinion=opinion)\n    passed_ids = [c[\"request_id\"] for c in checks if c[\"passed\"]]\n    executed = execute(source, passed_ids, build / PIPELINE_DB_NAME, as_of)\n    after = post_check(build / PIPELINE_DB_NAME, executed)\n\n    close_ids = [d[\"request_id\"] for d in decisions if d[\"verdict\"] == VERDICT_CLOSE]\n    unchecked = execute(source, close_ids, build / PIPELINE_WITHOUT_CHECK_DB_NAME, as_of)\n    unchecked_after = post_check(build / PIPELINE_WITHOUT_CHECK_DB_NAME, unchecked)\n\n    kinds = Counter(kind for c in checks for kind in c[\"failures\"])\n    summary = {\n        \"drafts\": len(decisions),\n        \"judge\": {\"close\": len(close_ids),\n                  \"hold\": sum(d[\"verdict\"] == VERDICT_HOLD for d in decisions)},\n        \"check\": {\"passed\": len(passed_ids), \"failed\": len(checks) - len(passed_ids),\n                  \"failures_by_kind\": dict(sorted(kinds.items()))},\n        \"executed\": len(executed),\n        \"post_check\": {\"wrong_executions\": after[\"wrong_executions\"]},\n        \"without_check\": {\"executed\": len(unchecked),\n                          \"wrong_executions\": unchecked_after[\"wrong_executions\"]},\n    }\n    detail = {\"decisions\": decisions, \"checks\": checks, \"executed\": executed}\n    return summary, detail\n\n\ndef main(argv=None):\n    argv = sys.argv[1:] if argv is None else argv\n    summary, _ = run_pipeline(db_path=argv[0] if argv else None)\n    print(json.dumps(summary, ensure_ascii=False, indent=2))\n    return 0\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n", "src/maintenance_audit/pipeline/second_opinion.py": "\"\"\"두 번째 판정기(선택 기능). `/v1/systemone` 꼴 API에 yes/no(noul) 질문 하나를 보낸다.\n\n표준 라이브러리만 쓴다. 네트워크 오류·4xx·5xx·꼴이 틀린 응답은 예외 대신 None을 돌려준다.\nNone이면 규칙 검사 결과는 그대로다.\n\"\"\"\n\nimport json\nimport os\nimport urllib.error\nimport urllib.request\nfrom dataclasses import dataclass\n\nfrom ..constants import (\n    SECOND_OPINION_DEFAULT_MODEL,\n    SECOND_OPINION_INSTRUCTIONS,\n    SECOND_OPINION_KEY_ENV,\n    SECOND_OPINION_MODEL_ENV,\n    SECOND_OPINION_PATH,\n    SECOND_OPINION_QUESTION,\n    SECOND_OPINION_TIMEOUT_SECONDS,\n    SECOND_OPINION_URL_ENV,\n    SECOND_OPINION_YES_THRESHOLD,\n)\n\n\ndef build_request_body(model, state, instructions, criteria=None):\n    question = {\"type\": \"noul\", \"instructions\": instructions}\n    if criteria:\n        question[\"criteria\"] = criteria\n    return {\"model\": model, \"state\": state,\n            \"questions\": {SECOND_OPINION_QUESTION: question}}\n\n\ndef post_systemone(base_url, api_key, body, timeout=SECOND_OPINION_TIMEOUT_SECONDS):\n    \"\"\"요청 본문을 보내고 응답 JSON 전체를 돌려준다. 실패하면 None.\"\"\"\n    headers = {\"Content-Type\": \"application/json\"}\n    if api_key:\n        headers[\"Authorization\"] = f\"Bearer {api_key}\"\n    request = urllib.request.Request(base_url.rstrip(\"/\") + SECOND_OPINION_PATH,\n                                     data=json.dumps(body).encode(\"utf-8\"),\n                                     headers=headers, method=\"POST\")\n    try:\n        with urllib.request.urlopen(request, timeout=timeout) as response:\n            payload = json.loads(response.read().decode(\"utf-8\"))\n    except (urllib.error.URLError, OSError, ValueError):\n        return None\n    return payload if isinstance(payload, dict) else None\n\n\ndef read_noul(payload):\n    \"\"\"응답에서 noul 값(0~1)을 읽는다. 꼴이 틀리면 None.\"\"\"\n    try:\n        value = payload[\"answers\"][SECOND_OPINION_QUESTION][\"noul\"]\n    except (KeyError, TypeError):\n        return None\n    if isinstance(value, bool) or not isinstance(value, (int, float)):\n        return None\n    return float(value) if 0.0 <= value <= 1.0 else None\n\n\ndef ask_noul(base_url, api_key, model, state, instructions,\n             timeout=SECOND_OPINION_TIMEOUT_SECONDS, criteria=None):\n    \"\"\"yes일 확률(0~1)을 돌려준다. 실패하면 None.\"\"\"\n    body = build_request_body(model, state, instructions, criteria)\n    return read_noul(post_systemone(base_url, api_key, body, timeout))\n\n\n@dataclass(frozen=True)\nclass SecondOpinion:\n    base_url: str\n    api_key: str | None\n    model: str\n    threshold: float = SECOND_OPINION_YES_THRESHOLD\n\n    def ask(self, state):\n        return ask_noul(self.base_url, self.api_key, self.model, state,\n                        SECOND_OPINION_INSTRUCTIONS)\n\n\ndef second_opinion_from_env(environ=None):\n    \"\"\"주소 환경 변수가 없으면 None(기본 꺼짐, 호출 0).\"\"\"\n    environ = os.environ if environ is None else environ\n    base_url = environ.get(SECOND_OPINION_URL_ENV)\n    if not base_url:\n        return None\n    return SecondOpinion(base_url=base_url,\n                         api_key=environ.get(SECOND_OPINION_KEY_ENV) or None,\n                         model=environ.get(SECOND_OPINION_MODEL_ENV) or SECOND_OPINION_DEFAULT_MODEL)\n", "src/maintenance_audit/sample/__init__.py": "\"\"\"seed 값 고정 가짜 자료 생성기.\"\"\"\n", "src/maintenance_audit/sample/catalog.py": "\"\"\"가짜 데이터의 고정 목록: 장비·부품·조치 낱말과 일시 계산.\"\"\"\n\nfrom datetime import date, datetime, timedelta\n\nfrom ..constants import DATA_START_DATE, SYMPTOMS\n\nEQUIPMENT_IDS = tuple(f\"R-{n:03d}\" for n in range(1, 11))\n\n# 부품 낱개 15개. 이름은 증상과 짝을 이룬다.\nPART_NAMES = {\n    \"P-001\": \"바퀴 모터\", \"P-002\": \"바퀴 모터\", \"P-003\": \"충전 모듈\",\n    \"P-004\": \"센서\", \"P-005\": \"벨트\", \"P-006\": \"배터리\",\n    \"P-007\": \"바퀴 모터\", \"P-008\": \"안테나\", \"P-009\": \"센서\",\n    \"P-010\": \"벨트\", \"P-011\": \"배터리\", \"P-012\": \"센서\",\n    \"P-013\": \"바퀴 베어링\", \"P-014\": \"바퀴 모터\", \"P-015\": \"센서\",\n}\n\nPART_SYMPTOM = {\n    \"바퀴 모터\": \"바퀴 소음\", \"바퀴 베어링\": \"바퀴 소음\", \"충전 모듈\": \"충전 실패\",\n    \"센서\": \"센서 오류\", \"벨트\": \"벨트 마모\", \"배터리\": \"배터리 저하\", \"안테나\": \"통신 끊김\",\n}\n\n# 부품을 쓰지 않는 조치. 증상마다 두 가지(정정·틀린 문구를 심을 때 서로 바꿔 쓴다).\nNO_PART_ACTIONS = {\n    \"바퀴 소음\": (\"바퀴 청소\", \"바퀴 정렬 점검\"),\n    \"충전 실패\": (\"충전 단자 청소\", \"충전 설정 초기화\"),\n    \"센서 오류\": (\"센서 재보정\", \"센서 창 청소\"),\n    \"벨트 마모\": (\"벨트 장력 조정\", \"벨트 정렬\"),\n    \"배터리 저하\": (\"배터리 점검\", \"배터리 완전 충전\"),\n    \"통신 끊김\": (\"통신 모듈 재시작\", \"통신 설정 초기화\"),\n}\nassert set(NO_PART_ACTIONS) == set(SYMPTOMS)\n\nSTART = datetime.fromisoformat(f\"{DATA_START_DATE}T00:00:00\")\n\n\ndef part_symptom(part_id):\n    return PART_SYMPTOM[PART_NAMES[part_id]]\n\n\ndef replace_action(part_id):\n    return f\"{PART_NAMES[part_id]} 교체\"\n\n\ndef first_check_action(symptom):\n    return f\"{symptom} 점검\"\n\n\ndef at(day, hour, minute=0):\n    \"\"\"자료 시작일로부터 day일째 hour:minute 일시.\"\"\"\n    return START + timedelta(days=day, hours=hour, minutes=minute)\n\n\ndef fmt(moment):\n    return moment.strftime(\"%Y-%m-%dT%H:%M:%S\")\n\n\ndef day_of(moment_text):\n    return moment_text[:10]\n\n\ndef shift_date(date_text, days):\n    return (date.fromisoformat(date_text) + timedelta(days=days)).isoformat()\n", "src/maintenance_audit/sample/dataset.py": "\"\"\"seed 값 하나로 가짜 자료 전체와 정답표(planted)를 만든다.\"\"\"\n\nimport random\n\nfrom ..constants import SEED\nfrom .catalog import EQUIPMENT_IDS, fmt, at\nfrom .drafts import build_drafts, build_requests\nfrom .plan import plan_requests\nfrom .records import build_corrections, build_parts_and_movements, build_records\nfrom .sheet import build_sheet\n\n# 원자료(source.json)에 담는 표 차례. 외래 키 때문에 넣는 차례도 이것을 따른다.\nSOURCE_TABLES = (\"equipment\", \"maintenance_request\", \"part\", \"maintenance_record\",\n                 \"correction\", \"part_movement\", \"part_request\", \"close_draft\")\nSHEET_COLUMNS = (\"row_no\", \"sheet_date\", \"equipment_id\", \"request_id\", \"symptom\", \"action\",\n                 \"part_id\", \"status\")\n\n\ndef _equipment(rng):\n    return [{\"equipment_id\": e, \"in_service_date\": fmt(at(-rng.randint(60, 400), 0))[:10]}\n            for e in EQUIPMENT_IDS]\n\n\ndef _record_rows(records):\n    return [{\"record_id\": r[\"record_id\"], \"request_id\": r[\"spec\"][\"request_id\"],\n             \"equipment_id\": r[\"spec\"][\"equipment_id\"], \"performed_at\": fmt(r[\"performed\"]),\n             \"action\": r[\"action\"], \"part_id\": r[\"part_id\"]} for r in records]\n\n\ndef _planted(specs, tables, mismatches, wrong, corrections, part_requests):\n    by_role = {}\n    for spec in specs:\n        by_role.setdefault(spec[\"role\"], []).append(spec)\n    pairs = {}\n    for spec in specs:\n        if \"pair\" in spec and spec[\"pair\"] != \"near\":\n            pairs.setdefault(spec[\"pair\"], []).append(spec[\"request_id\"])\n    return {\n        \"seed\": SEED,\n        \"counts\": {name: len(rows) for name, rows in tables.items()},\n        \"mismatches\": sorted(mismatches, key=lambda m: (m[\"kind\"], m[\"request_id\"])),\n        \"wrong_close_texts\": wrong,\n        \"judge_holds\": [\n            {\"request_id\": by_role[\"hold_recurrence\"][0][\"request_id\"], \"reason\": \"recurrence\"},\n            {\"request_id\": by_role[\"hold_waiting_part\"][0][\"request_id\"],\n             \"reason\": \"waiting_part\"},\n        ],\n        \"recurrences\": [{\"first_request_id\": first, \"next_request_id\": second}\n                        for first, second in sorted(pairs.values())],\n        \"corrections\": [{\"record_id\": c[\"record_id\"], \"field\": c[\"field\"]} for c in corrections],\n        \"waiting_part_requests\": [r[\"request_no\"] for r in part_requests\n                                  if r[\"status\"] != \"received\"],\n        \"correction_dependent_draft\": by_role[\"correction_dependent\"][0][\"request_id\"],\n    }\n\n\ndef build_dataset(seed=SEED):\n    \"\"\"반환: (source 표 dict, 시트 행 목록, planted dict).\"\"\"\n    rng = random.Random(seed)\n    equipment = _equipment(rng)\n    specs = plan_requests(rng)\n    records = build_records(specs, rng)\n    corrections = build_corrections(specs)\n    parts, movements, part_requests = build_parts_and_movements(specs, rng)\n    requests = build_requests(specs)\n    drafts, wrong = build_drafts(specs, rng)\n    sheet, mismatches = build_sheet(records, corrections, rng)\n    source = {\n        \"equipment\": equipment, \"maintenance_request\": requests, \"part\": parts,\n        \"maintenance_record\": _record_rows(records), \"correction\": corrections,\n        \"part_movement\": movements, \"part_request\": part_requests, \"close_draft\": drafts,\n    }\n    tables = {**source, \"sheet_row\": sheet}\n    planted = _planted(specs, tables, mismatches, wrong, corrections, part_requests)\n    return source, sheet, planted\n", "src/maintenance_audit/sample/drafts.py": "\"\"\"정비 요청 행과 닫는 문구 초안을 만든다. 틀린 초안 5종을 여기서 심는다.\"\"\"\n\nfrom datetime import timedelta\n\nfrom ..constants import SYMPTOMS, format_close_text\nfrom .catalog import EQUIPMENT_IDS, NO_PART_ACTIONS, PART_NAMES, fmt, shift_date\nfrom .records import effective_main\n\n\ndef build_requests(specs):\n    \"\"\"닫힌 요청의 닫는 문구는 닫을 때 적힌 값(정정 전 기록)으로 둔다.\"\"\"\n    rows = []\n    for spec in specs:\n        closed = spec[\"status\"] == \"closed\"\n        main = spec[\"main_record\"]\n        close_text = format_close_text(\n            spec[\"equipment_id\"], spec[\"symptom\"], main[\"action\"], main[\"part_id\"],\n            fmt(main[\"performed\"])[:10]) if closed else None\n        closed_at = fmt(spec[\"performed\"] + timedelta(hours=2)) if closed else None\n        rows.append({\"request_id\": spec[\"request_id\"], \"equipment_id\": spec[\"equipment_id\"],\n                     \"opened_at\": fmt(spec[\"opened\"]), \"symptom\": spec[\"symptom\"],\n                     \"status\": spec[\"status\"], \"closed_at\": closed_at,\n                     \"close_text\": close_text})\n    return rows\n\n\ndef _fields(spec):\n    action, part_id, performed = effective_main(spec)\n    return [spec[\"equipment_id\"], spec[\"symptom\"], action, part_id, fmt(performed)[:10]]\n\n\ndef _break(fields, kind, rng):\n    \"\"\"틀림 한 가지만 넣는다. 나머지 네 칸은 맞는 값 그대로다.\"\"\"\n    equipment_id, symptom, action, part_id, day = fields\n    if kind == \"wrong_equipment\":\n        fields[0] = rng.choice([e for e in EQUIPMENT_IDS if e != equipment_id])\n    elif kind == \"wrong_symptom\":\n        fields[1] = rng.choice([s for s in SYMPTOMS if s != symptom])\n    elif kind == \"wrong_action\":\n        fields[2] = next(a for a in NO_PART_ACTIONS[symptom] if a != action)\n    elif kind == \"wrong_part\":\n        fields[3] = rng.choice([p for p in PART_NAMES if p != part_id])\n    elif kind == \"wrong_date\":\n        fields[4] = shift_date(day, -1)\n    return fields\n\n\ndef build_drafts(specs, rng):\n    drafts, wrong = [], []\n    for spec in specs:\n        if not spec.get(\"draft\"):\n            continue\n        fields = _fields(spec)\n        if spec[\"role\"].startswith(\"wrong_\"):\n            fields = _break(fields, spec[\"role\"], rng)\n            wrong.append({\"request_id\": spec[\"request_id\"], \"kind\": spec[\"role\"]})\n        drafts.append({\"request_id\": spec[\"request_id\"], \"draft_text\": format_close_text(*fields),\n                       \"drafted_at\": fmt(spec[\"performed\"] + timedelta(hours=3))})\n    return drafts, wrong\n", "src/maintenance_audit/sample/output.py": "\"\"\"가짜 자료를 고정 파일(fixtures)과 SQLite 파일로 쓴다.\"\"\"\n\nimport csv\nimport json\nfrom pathlib import Path\n\nfrom ..db import connect_writable, create_schema\nfrom .dataset import SHEET_COLUMNS, SOURCE_TABLES, build_dataset\n\n\ndef _dump_json(path, value):\n    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + \"\\n\", encoding=\"utf-8\")\n\n\ndef _write_sheet_csv(path, rows):\n    with path.open(\"w\", encoding=\"utf-8\", newline=\"\") as handle:\n        writer = csv.DictWriter(handle, fieldnames=SHEET_COLUMNS, lineterminator=\"\\n\")\n        writer.writeheader()\n        writer.writerows(rows)\n\n\ndef _insert(conn, table, rows):\n    if not rows:\n        return\n    columns = list(rows[0])\n    sql = f\"INSERT INTO {table} ({', '.join(columns)}) VALUES ({', '.join('?' * len(columns))})\"\n    conn.executemany(sql, [tuple(row[c] for c in columns) for row in rows])\n\n\ndef write_database(db_path, source, sheet):\n    db_path = Path(db_path)\n    if db_path.exists():\n        db_path.unlink()\n    conn = connect_writable(db_path)\n    try:\n        create_schema(conn)\n        for table in SOURCE_TABLES:\n            _insert(conn, table, source[table])\n        _insert(conn, \"sheet_row\", [{c: row[c] for c in SHEET_COLUMNS} for row in sheet])\n        conn.commit()\n    finally:\n        conn.close()\n\n\ndef write_outputs(fixture_dir, db_path):\n    \"\"\"fixtures 3개(source.json, maintenance_sheet.csv, planted.json)와 데이터베이스를 쓴다.\"\"\"\n    fixture_dir = Path(fixture_dir)\n    fixture_dir.mkdir(parents=True, exist_ok=True)\n    source, sheet, planted = build_dataset()\n    sheet = [{c: row[c] for c in SHEET_COLUMNS} for row in sheet]\n    _dump_json(fixture_dir / \"source.json\", source)\n    _write_sheet_csv(fixture_dir / \"maintenance_sheet.csv\", sheet)\n    _dump_json(fixture_dir / \"planted.json\", planted)\n    write_database(db_path, source, sheet)\n    return planted\n", "src/maintenance_audit/sample/plan.py": "\"\"\"정비 요청 40건의 역할·장비·증상·일시를 정한다.\n\n역할이 심을 것(재발, 대기 부품, 틀린 닫는 문구 등)을 정한다.\n재발 쌍 말고는 (장비, 증상) 짝이 겹치지 않게 해서 뜻하지 않은 재발이 생기지 않게 한다.\n\"\"\"\n\nfrom ..constants import SYMPTOMS, WRONG_CLOSE_TEXT_KINDS\nfrom .catalog import EQUIPMENT_IDS, at, part_symptom\n\nRECEIVED_PARTS = (\"P-001\", \"P-003\", \"P-004\", \"P-005\", \"P-006\", \"P-007\", \"P-008\", \"P-013\")\nWAITING_PARTS = {\"P-009\": \"requested\", \"P-010\": \"shipped\", \"P-011\": \"shipped\"}\nDRAFT_WAITING_PART = (\"P-002\", \"requested\")\nCORRECTED_PART = (\"P-015\", \"P-012\")  # 처음 적은 부품 → 정정한 부품\nDIRECT_MOUNT_PART = \"P-014\"  # 신청 없이 보관함에서 꺼내 단 부품\n\n# 재발 쌍: (이름, 앞 요청 열린 날, 앞 요청 마지막 정비 날, 다음 요청 열린 날)\n# pair1은 정비 일시를 늦게 정정해야만 10일 안에 든다(처음 적은 날은 열린 날).\nRECURRENCE_PAIRS = (\n    (\"pair1\", 10, 19, 24),\n    (\"pair2\", 30, 31, 37),\n    (\"pair3\", 45, 46, 49),\n    (\"pair4\", 68, 69, 73),\n)\nNEAR_MISS_PAIR = (\"near\", 5, 6, 26)  # 같은 장비·증상이지만 10일 밖\n\n\ndef _spec(role, status, open_day, **extra):\n    return {\"role\": role, \"status\": status, \"open_day\": open_day, **extra}\n\n\ndef _role_specs(rng):\n    specs = []\n    for name, first_open, first_perf, next_open in RECURRENCE_PAIRS + (NEAR_MISS_PAIR,):\n        specs.append(_spec(f\"{name}_first\", \"closed\", first_open, pair=name, perf_day=first_perf))\n        is_draft = name == \"pair4\"\n        role = \"hold_recurrence\" if is_draft else f\"{name}_next\"\n        specs.append(_spec(role, \"open\" if is_draft else \"closed\", next_open, pair=name,\n                           draft=is_draft))\n    specs[0][\"typo_performed_day\"] = RECURRENCE_PAIRS[0][1]\n    for part_id in RECEIVED_PARTS:\n        day = rng.randint(0, 70)\n        specs.append(_spec(\"received_part\", \"closed\", day, part=part_id, perf_day=day + 1))\n    specs.append(_spec(\"direct_mount\", \"closed\", rng.randint(0, 75), part=DIRECT_MOUNT_PART))\n    specs.append(_spec(\"action_corrected\", \"closed\", rng.randint(0, 75)))\n    specs += [_spec(\"filler_closed\", \"closed\", rng.randint(0, 75)) for _ in range(5)]\n    open_day = lambda: rng.randint(62, 84)  # noqa: E731\n    specs += [_spec(kind, \"open\", open_day(), draft=True) for kind in WRONG_CLOSE_TEXT_KINDS]\n    specs.append(_spec(\"hold_waiting_part\", \"open\", open_day(), draft=True,\n                       waiting=DRAFT_WAITING_PART))\n    original, corrected = CORRECTED_PART\n    specs.append(_spec(\"correction_dependent\", \"open\", open_day(), draft=True,\n                       part=corrected, original_part=original))\n    specs += [_spec(\"draft_ok\", \"open\", open_day(), draft=True) for _ in range(4)]\n    for part_id, status in WAITING_PARTS.items():\n        specs.append(_spec(\"waiting_part\", \"open\", open_day(), waiting=(part_id, status)))\n    specs.append(_spec(\"open_plain\", \"open\", open_day()))\n    return specs\n\n\ndef _forced_symptom(spec):\n    if \"waiting\" in spec:\n        return part_symptom(spec[\"waiting\"][0])\n    if \"part\" in spec:\n        return part_symptom(spec[\"part\"])\n    return None\n\n\ndef _assign_equipment_symptom(specs, rng):\n    used = set()\n    pair_combo = {}\n    for spec in specs:\n        if \"pair\" in spec and spec[\"pair\"] in pair_combo:\n            spec[\"equipment_id\"], spec[\"symptom\"] = pair_combo[spec[\"pair\"]]\n            continue\n        symptom = _forced_symptom(spec)\n        free = [(e, s) for e in EQUIPMENT_IDS for s in SYMPTOMS\n                if (e, s) not in used and (symptom is None or s == symptom)]\n        combo = rng.choice(free)\n        used.add(combo)\n        spec[\"equipment_id\"], spec[\"symptom\"] = combo\n        if \"pair\" in spec:\n            pair_combo[spec[\"pair\"]] = combo\n\n\ndef _assign_times(specs, rng):\n    for spec in specs:\n        opened = at(spec[\"open_day\"], rng.randint(8, 11), rng.randint(0, 59))\n        perf_day = spec.get(\"perf_day\", spec[\"open_day\"] + rng.randint(0, 1))\n        spec[\"opened\"] = opened\n        spec[\"performed\"] = at(perf_day, rng.randint(13, 16), rng.randint(0, 59))\n\n\ndef plan_requests(rng):\n    \"\"\"역할을 정하고 열린 일시 차례로 T-0001부터 번호를 붙인다.\"\"\"\n    specs = _role_specs(rng)\n    _assign_equipment_symptom(specs, rng)\n    _assign_times(specs, rng)\n    specs.sort(key=lambda spec: spec[\"opened\"])\n    for number, spec in enumerate(specs, start=1):\n        spec[\"request_id\"] = f\"T-{number:04d}\"\n    return specs\n", "src/maintenance_audit/sample/records.py": "\"\"\"정비 기록·정정 기록·부품 이동·부품 신청을 만든다.\"\"\"\n\nfrom datetime import timedelta\n\nfrom ..constants import MOUNTED_LOCATION, STORAGE_LOCATIONS, WORKBENCH_LOCATIONS\nfrom .catalog import (NO_PART_ACTIONS, PART_NAMES, START, first_check_action, fmt,\n                      replace_action)\n\nTWO_RECORD_REQUESTS = 20\nMISSING_IN_SHEET_ROLE = \"filler_closed\"\nMISSING_IN_SHEET_COUNT = 2\n\n\ndef _main_action(spec):\n    if \"part\" in spec:\n        return replace_action(spec[\"part\"])\n    return NO_PART_ACTIONS[spec[\"symptom\"]][0]\n\n\ndef build_records(specs, rng):\n    \"\"\"요청마다 정비 기록 1~2행. 마지막 행이 주된 조치다.\"\"\"\n    fillers = [s for s in specs if s[\"role\"] == MISSING_IN_SHEET_ROLE]\n    for spec in rng.sample(fillers, MISSING_IN_SHEET_COUNT):\n        spec[\"missing_in_sheet\"] = True\n    eligible = [s for s in specs if not s.get(\"missing_in_sheet\")]\n    two = {id(s) for s in rng.sample(eligible, TWO_RECORD_REQUESTS)}\n    rows = []\n    for spec in specs:\n        if id(spec) in two:\n            rows.append({\"spec\": spec, \"performed\": spec[\"opened\"] + timedelta(hours=1),\n                         \"action\": first_check_action(spec[\"symptom\"]), \"part_id\": None})\n        typo_day = spec.get(\"typo_performed_day\")\n        performed = spec[\"performed\"]\n        original = performed if typo_day is None else \\\n            START + timedelta(days=typo_day, hours=performed.hour, minutes=performed.minute)\n        main = {\"spec\": spec, \"performed\": original, \"action\": _main_action(spec),\n                \"part_id\": spec.get(\"original_part\", spec.get(\"part\")), \"main\": True}\n        rows.append(main)\n        spec[\"main_record\"] = main\n    rows.sort(key=lambda row: (row[\"performed\"], row[\"spec\"][\"request_id\"]))\n    for record_id, row in enumerate(rows, start=1):\n        row[\"record_id\"] = record_id\n    return rows\n\n\ndef build_corrections(specs):\n    \"\"\"정정 3건: 정비 일시(재발 판정용), 부품(초안 판정용), 조치.\"\"\"\n    corrections = []\n    for spec in specs:\n        main = spec[\"main_record\"]\n        if \"typo_performed_day\" in spec:\n            corrections.append((main, \"performed_at\", fmt(main[\"performed\"]),\n                                fmt(spec[\"performed\"]), \"정비 날짜를 잘못 적음\",\n                                spec[\"performed\"] + timedelta(days=6)))\n        elif \"original_part\" in spec:\n            corrections.append((main, \"part_id\", spec[\"original_part\"], spec[\"part\"],\n                                \"부품 번호를 잘못 적음\", spec[\"performed\"] + timedelta(hours=2)))\n        elif spec[\"role\"] == \"action_corrected\":\n            first, second = NO_PART_ACTIONS[spec[\"symptom\"]]\n            corrections.append((main, \"action\", first, second, \"조치 이름을 잘못 적음\",\n                                spec[\"performed\"] + timedelta(days=3)))\n    corrections.sort(key=lambda item: item[5])\n    return [{\"correction_id\": number, \"record_id\": main[\"record_id\"], \"field\": field,\n             \"old_value\": old, \"new_value\": new, \"reason\": reason, \"corrected_at\": fmt(when)}\n            for number, (main, field, old, new, reason, when) in enumerate(corrections, 1)]\n\n\ndef effective_main(spec):\n    \"\"\"정정을 반영한 마지막 정비 기록 값(조치, 부품, 일시).\"\"\"\n    action = spec[\"main_record\"][\"action\"]\n    if spec[\"role\"] == \"action_corrected\":\n        action = NO_PART_ACTIONS[spec[\"symptom\"]][1]\n    return action, spec.get(\"part\"), spec[\"performed\"]\n\n\ndef build_parts_and_movements(specs, rng):\n    movements = []\n\n    def move(part_id, source, target, equipment_id, when):\n        movements.append({\"part_id\": part_id, \"from_location\": source, \"to_location\": target,\n                          \"equipment_id\": equipment_id, \"moved_at\": when})\n\n    stock = {}\n    for index, part_id in enumerate(PART_NAMES):\n        stock[part_id] = rng.choice(STORAGE_LOCATIONS)\n        move(part_id, None, stock[part_id], None, START + timedelta(hours=8, minutes=index))\n    part_requests = []\n    for spec in specs:\n        part_id = spec.get(\"part\")\n        if spec[\"role\"] == \"received_part\":\n            requested = spec[\"opened\"] + timedelta(hours=1)\n            bench = rng.choice(WORKBENCH_LOCATIONS)\n            move(part_id, stock[part_id], bench, None, requested + timedelta(hours=23))\n            move(part_id, bench, MOUNTED_LOCATION, spec[\"equipment_id\"], spec[\"performed\"])\n            part_requests.append((part_id, spec, requested, \"received\", spec[\"performed\"]))\n        elif spec[\"role\"] in (\"direct_mount\", \"correction_dependent\"):\n            move(part_id, stock[part_id], MOUNTED_LOCATION, spec[\"equipment_id\"],\n                 spec[\"performed\"])\n        if \"waiting\" in spec:\n            waiting_id, status = spec[\"waiting\"]\n            requested = spec[\"opened\"] + timedelta(hours=1)\n            if status == \"shipped\":\n                move(waiting_id, stock[waiting_id], rng.choice(WORKBENCH_LOCATIONS), None,\n                     requested + timedelta(hours=23))\n            part_requests.append((waiting_id, spec, requested, status, None))\n    movements.sort(key=lambda row: (row[\"moved_at\"], row[\"part_id\"]))\n    for number, row in enumerate(movements, 1):\n        row[\"movement_id\"] = number\n        row[\"moved_at\"] = fmt(row[\"moved_at\"])\n    part_requests.sort(key=lambda item: item[2])\n    requests = [{\"request_no\": f\"PR-{number:04d}\", \"part_id\": part_id,\n                 \"request_id\": spec[\"request_id\"], \"requested_at\": fmt(requested),\n                 \"status\": status, \"received_at\": fmt(received) if received else None}\n                for number, (part_id, spec, requested, status, received)\n                in enumerate(part_requests, 1)]\n    parts = [{\"part_id\": pid, \"part_name\": name} for pid, name in PART_NAMES.items()]\n    return parts, movements, requests\n", "src/maintenance_audit/sample/sheet.py": "\"\"\"정비 시트 60행을 만든다. 어긋남 4종 × 2곳을 심는다.\n\n시트 행 하나 = 정비 기록 하나. 정비 요청 2건은 시트에 아예 적지 않고(missing_in_sheet),\n요청 번호를 잘못 적은 행 2개를 더한다(unknown_request).\n\"\"\"\n\nfrom .catalog import EQUIPMENT_IDS, fmt\n\nUNKNOWN_REQUEST_IDS = (\"T-0047\", \"T-0058\")\nMISMATCH_SOURCE_ROLES = (\"filler_closed\", \"received_part\")\n\n\ndef _effective_values(row, corrections):\n    values = {\"action\": row[\"action\"], \"part_id\": row[\"part_id\"],\n              \"performed_at\": fmt(row[\"performed\"])}\n    for item in corrections:\n        if item[\"record_id\"] == row[\"record_id\"]:\n            values[item[\"field\"]] = item[\"new_value\"]\n    return values\n\n\ndef _sheet_row(record, corrections, request_id=None):\n    spec = record[\"spec\"]\n    values = _effective_values(record, corrections)\n    return {\"sheet_date\": values[\"performed_at\"][:10], \"equipment_id\": spec[\"equipment_id\"],\n            \"request_id\": request_id or spec[\"request_id\"], \"symptom\": spec[\"symptom\"],\n            \"action\": values[\"action\"], \"part_id\": values[\"part_id\"],\n            \"status\": spec[\"status\"]}\n\n\ndef build_sheet(records, corrections, rng):\n    rows = [_sheet_row(r, corrections) for r in records if not r[\"spec\"].get(\"missing_in_sheet\")]\n    planted = []\n    for request_id, source in zip(UNKNOWN_REQUEST_IDS, rng.sample(records, 2)):\n        row = _sheet_row(source, corrections, request_id)\n        rows.append(row)\n        planted.append((\"unknown_request\", row))\n    candidates = [r for r in rows if r[\"request_id\"] not in UNKNOWN_REQUEST_IDS\n                  and _role_of(records, r[\"request_id\"]) in MISMATCH_SOURCE_ROLES]\n    chosen = _distinct_requests(rng.sample(candidates, len(candidates)), 4)\n    for row in chosen[:2]:\n        row[\"equipment_id\"] = rng.choice([e for e in EQUIPMENT_IDS if e != row[\"equipment_id\"]])\n        planted.append((\"equipment_mismatch\", row))\n    for row in chosen[2:]:\n        row[\"status\"] = \"open\"  # 닫힌 요청인데 시트에는 열림으로 남음\n        planted.append((\"status_mismatch\", row))\n    rows.sort(key=lambda r: (r[\"sheet_date\"], r[\"equipment_id\"], r[\"request_id\"]))\n    for number, row in enumerate(rows, 1):\n        row[\"row_no\"] = number\n    mismatches = [{\"kind\": kind, \"row_no\": row[\"row_no\"], \"request_id\": row[\"request_id\"]}\n                  for kind, row in planted]\n    for record in records:\n        spec = record[\"spec\"]\n        if spec.get(\"missing_in_sheet\") and record.get(\"main\"):\n            mismatches.append({\"kind\": \"missing_in_sheet\", \"row_no\": None,\n                               \"request_id\": spec[\"request_id\"]})\n    return rows, mismatches\n\n\ndef _role_of(records, request_id):\n    return next(r[\"spec\"][\"role\"] for r in records if r[\"spec\"][\"request_id\"] == request_id)\n\n\ndef _distinct_requests(rows, count):\n    seen, picked = set(), []\n    for row in rows:\n        if row[\"request_id\"] not in seen:\n            seen.add(row[\"request_id\"])\n            picked.append(row)\n        if len(picked) == count:\n            break\n    return picked\n", "src/maintenance_audit/tools/__init__.py": "\"\"\"MCP 도구 6개. 모두 읽기 전용이다. 차례는 결과 요약 질문 q1~q6 차례와 같다.\"\"\"\n\nfrom .find_mismatch import find_mismatch\nfrom .open_issues import open_issues\nfrom .part_location import part_location\nfrom .recurrence_check import recurrence_check\nfrom .robot_history import robot_history\nfrom .waiting_parts import waiting_parts\n\nALL_TOOLS = (robot_history, part_location, open_issues, recurrence_check, find_mismatch, waiting_parts)\nTOOL_NAMES = tuple(tool.__name__ for tool in ALL_TOOLS)\n", "src/maintenance_audit/tools/_common.py": "\"\"\"도구 6개가 함께 쓰는 연결·출력 꼴·입력 검사.\"\"\"\n\nimport re\nfrom datetime import date\n\nfrom ..constants import DATE_RE, INVALID_INPUT_ERROR\nfrom ..db import connect_readonly\n\n\nclass InvalidInput(ValueError):\n    \"\"\"입력 꼴이 틀렸다. detail 글이 그대로 오류 응답에 들어간다.\"\"\"\n\n\ndef rows_result(rows):\n    \"\"\"출력 공통 꼴: {\"count\": 행 수, \"rows\": 행 목록}.\"\"\"\n    return {\"count\": len(rows), \"rows\": rows}\n\n\ndef error_result(detail):\n    return {\"error\": INVALID_INPUT_ERROR, \"detail\": detail}\n\n\ndef read_rows(fetch):\n    \"\"\"읽기 전용 연결을 열어 fetch(conn)을 돌리고 닫는다. 입력 오류는 오류 꼴로 바꾼다.\"\"\"\n    try:\n        conn = connect_readonly()\n    except FileNotFoundError as exc:\n        raise RuntimeError(str(exc)) from exc\n    try:\n        return rows_result(fetch(conn))\n    except InvalidInput as exc:\n        return error_result(str(exc))\n    finally:\n        conn.close()\n\n\ndef require_pattern(name, value, pattern, allow_none=False):\n    \"\"\"value가 정규식 pattern에 맞는지 본다. allow_none이면 None도 받는다.\"\"\"\n    if value is None and allow_none:\n        return None\n    if not isinstance(value, str) or not re.fullmatch(pattern, value):\n        raise InvalidInput(f\"{name} 꼴이 틀렸다: {value!r} (꼴 {pattern})\")\n    return value\n\n\ndef require_int_range(name, value, low, high):\n    if isinstance(value, bool) or not isinstance(value, int) or not low <= value <= high:\n        raise InvalidInput(f\"{name}는 {low}~{high} 사이 정수여야 한다: {value!r}\")\n    return value\n\n\ndef require_choice(name, value, choices, allow_none=False):\n    if value is None and allow_none:\n        return None\n    if value not in choices:\n        raise InvalidInput(f\"{name}는 {', '.join(choices)} 가운데 하나여야 한다: {value!r}\")\n    return value\n\n\ndef require_date(name, value):\n    \"\"\"YYYY-MM-DD 꼴이고 실제로 있는 날짜인지 본다.\"\"\"\n    require_pattern(name, value, DATE_RE)\n    try:\n        date.fromisoformat(value)\n    except ValueError as exc:\n        raise InvalidInput(f\"{name}가 없는 날짜다: {value!r}\") from exc\n    return value\n", "src/maintenance_audit/tools/find_mismatch.py": "\"\"\"find_mismatch: 정비 시트 행과 정비 요청의 어긋남(질의 04).\"\"\"\n\nfrom typing import Any\n\nfrom ..constants import MISMATCH_KINDS, QUERY_SHEET_MISMATCH\nfrom ..db import run_query\nfrom ._common import read_rows, require_choice\n\n\ndef find_mismatch(kind: str | None = None) -> dict[str, Any]:\n    \"\"\"어긋남 4종(missing_in_sheet, unknown_request, equipment_mismatch, status_mismatch). kind로 한 종만 고를 수 있다.\"\"\"\n\n    def fetch(conn):\n        checked = require_choice(\"kind\", kind, MISMATCH_KINDS, allow_none=True)\n        rows = run_query(conn, QUERY_SHEET_MISMATCH)\n        return [row for row in rows if checked is None or row[\"kind\"] == checked]\n\n    return read_rows(fetch)\n", "src/maintenance_audit/tools/open_issues.py": "\"\"\"open_issues: 열린 정비 요청과 닫는 문구 초안 유무(v_open_request).\"\"\"\n\nfrom typing import Any\n\nfrom ..constants import EQUIPMENT_ID_RE\nfrom ..db import run_sql\nfrom ._common import read_rows, require_pattern\n\nOPEN_ISSUES_SQL = \"\"\"\nSELECT o.request_id, o.equipment_id, o.opened_at, o.symptom,\n       EXISTS (SELECT 1 FROM close_draft AS d WHERE d.request_id = o.request_id) AS has_draft\nFROM v_open_request AS o\nWHERE :equipment_id IS NULL OR o.equipment_id = :equipment_id\nORDER BY o.opened_at, o.request_id\n\"\"\"\n\n\ndef open_issues(equipment_id: str | None = None) -> dict[str, Any]:\n    \"\"\"열린 정비 요청 목록. has_draft는 닫는 문구 초안이 있으면 true. 장비 번호로 좁힐 수 있다.\"\"\"\n\n    def fetch(conn):\n        checked = require_pattern(\"equipment_id\", equipment_id, EQUIPMENT_ID_RE, allow_none=True)\n        rows = run_sql(conn, OPEN_ISSUES_SQL, {\"equipment_id\": checked})\n        return [{**row, \"has_draft\": bool(row[\"has_draft\"])} for row in rows]\n\n    return read_rows(fetch)\n", "src/maintenance_audit/tools/part_location.py": "\"\"\"part_location: 부품의 지금 위치(질의 02).\"\"\"\n\nfrom typing import Any\n\nfrom ..constants import PART_ID_RE, QUERY_PART_LOCATION\nfrom ..db import run_query\nfrom ._common import read_rows, require_pattern\n\n\ndef part_location(part_id: str | None = None) -> dict[str, Any]:\n    \"\"\"부품 번호(P-000 꼴)의 가장 늦은 이동 기준 위치를 돌려준다. 비우면 모든 부품.\"\"\"\n\n    def fetch(conn):\n        checked = require_pattern(\"part_id\", part_id, PART_ID_RE, allow_none=True)\n        return run_query(conn, QUERY_PART_LOCATION, {\"part_id\": checked})\n\n    return read_rows(fetch)\n", "src/maintenance_audit/tools/recurrence_check.py": "\"\"\"recurrence_check: 같은 장비·같은 증상의 재발(질의 03).\"\"\"\n\nfrom typing import Any\n\nfrom ..constants import (QUERY_RECURRENCE, RECURRENCE_WINDOW_DAYS, RECURRENCE_WINDOW_MAX_DAYS,\n                         RECURRENCE_WINDOW_MIN_DAYS)\nfrom ..db import run_query\nfrom ._common import read_rows, require_int_range\n\n\ndef recurrence_check(window_days: int = RECURRENCE_WINDOW_DAYS) -> dict[str, Any]:\n    \"\"\"앞 요청의 마지막 정비 뒤 window_days일(1~60) 안에 같은 장비·같은 증상 요청이 다시 열린 쌍.\"\"\"\n\n    def fetch(conn):\n        checked = require_int_range(\"window_days\", window_days,\n                                    RECURRENCE_WINDOW_MIN_DAYS, RECURRENCE_WINDOW_MAX_DAYS)\n        return run_query(conn, QUERY_RECURRENCE, {\"window_days\": checked})\n\n    return read_rows(fetch)\n", "src/maintenance_audit/tools/robot_history.py": "\"\"\"robot_history: 장비 한 대의 정비 이력(질의 01).\"\"\"\n\nfrom typing import Any\n\nfrom ..constants import EQUIPMENT_ID_RE, QUERY_EQUIPMENT_HISTORY\nfrom ..db import run_query\nfrom ._common import read_rows, require_pattern\n\n\ndef robot_history(equipment_id: str) -> dict[str, Any]:\n    \"\"\"장비 번호(R-000 꼴) 한 대의 정비 요청·정비 기록을 정정 기록을 반영해 시간 순서로 돌려준다.\"\"\"\n\n    def fetch(conn):\n        checked = require_pattern(\"equipment_id\", equipment_id, EQUIPMENT_ID_RE)\n        return run_query(conn, QUERY_EQUIPMENT_HISTORY, {\"equipment_id\": checked})\n\n    return read_rows(fetch)\n", "src/maintenance_audit/tools/waiting_parts.py": "\"\"\"waiting_parts: 기준일까지 받지 않은 부품 신청(질의 05).\"\"\"\n\nfrom typing import Any\n\nfrom ..constants import DEMO_AS_OF, QUERY_WAITING_PARTS\nfrom ..db import run_query\nfrom ._common import read_rows, require_date\n\n\ndef waiting_parts(as_of: str = DEMO_AS_OF) -> dict[str, Any]:\n    \"\"\"기준일(YYYY-MM-DD) 끝까지 받지 않은 부품 신청과 기다린 날 수.\"\"\"\n\n    def fetch(conn):\n        checked = require_date(\"as_of\", as_of)\n        return run_query(conn, QUERY_WAITING_PARTS, {\"as_of\": checked})\n\n    return read_rows(fetch)\n"}</script>
 <script>
-(function () {
+// 화면 공통 도구: 요소 만들기, 표 그리기, 값 표시. 사용자 입력과 결과는 textContent로만 넣는다.
+var Demo = window.Demo = window.Demo || {};
+(function (D) {
   "use strict";
 
-  var COLUMN_LABELS = {
+  D.COLUMN_LABELS = {
     request_id: "정비 요청 번호", opened_at: "요청 일시", symptom: "증상", status: "상태",
     performed_at: "정비 일시", action: "조치", part_id: "부품 번호", closed_at: "닫은 일시",
     part_name: "부품 이름", location: "위치", equipment_id: "장비 번호", moved_at: "이동 일시",
@@ -597,17 +716,260 @@ python scripts/demo_client.py</code></pre>
     next_request_id: "다음 정비 요청 번호", first_performed_at: "앞 정비 일시",
     next_opened_at: "다음 요청 일시", gap_days: "간격(일)", kind: "어긋남 종류",
     row_no: "정비 시트 행 번호", sheet_value: "정비 시트 값", request_value: "정비 요청 값",
-    request_no: "부품 신청 번호", requested_at: "신청 일시", waiting_days: "기다린 날 수"
+    request_no: "부품 신청 번호", requested_at: "신청 일시", waiting_days: "기다린 날 수",
+    window_days: "재발 기준 일수", as_of: "기준일", performed_date: "정비 날짜",
+    draft_text: "닫는 문구 초안", sheet_date: "정비 시트 날짜", in_service_date: "투입 날짜"
   };
-  var VALUE_LABELS = {
-    closed: "닫힘", shipped: "보냄", requested: "신청함",
+  D.VALUE_LABELS = {
+    closed: "닫힘", open: "열림", shipped: "보냄", requested: "신청함", received: "받음",
     equipment_mismatch: "장비 번호 다름", missing_in_sheet: "정비 시트에 없음",
     status_mismatch: "상태 다름", unknown_request: "없는 정비 요청 번호"
   };
-  var FAILURE_LABELS = {
+  D.FAILURE_LABELS = {
     wrong_date: "날짜", wrong_action: "조치", wrong_equipment: "장비 번호",
-    wrong_part: "부품 번호", wrong_symptom: "증상"
+    wrong_part: "부품 번호", wrong_symptom: "증상", malformed_text: "칸 수"
   };
+
+  D.el = function (tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = String(text);
+    return node;
+  };
+
+  D.byId = function (id) { return document.getElementById(id); };
+
+  D.pick = function (data, path) {
+    return path.split(".").reduce(function (obj, key) { return obj == null ? obj : obj[key]; }, data);
+  };
+
+  D.formatValue = function (value) {
+    if (value === null || value === undefined) return { text: "—", cls: "empty" };
+    if (typeof value === "boolean") return { text: value ? "있음" : "없음", cls: value ? "" : "empty" };
+    if (typeof value === "number") return { text: String(value), cls: "num" };
+    var text = String(value);
+    if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(text)) return { text: text.replace("T", " "), cls: "" };
+    if (D.VALUE_LABELS[text]) return { text: D.VALUE_LABELS[text] + " (" + text + ")", cls: "" };
+    return { text: text, cls: "" };
+  };
+
+  function headerCell(label, key) {
+    var th = D.el("th", "", label);
+    if (key) th.appendChild(D.el("span", "key", key));
+    th.scope = "col";
+    return th;
+  }
+
+  // columns: [{label, key}], rows: [[{text, cls}]]
+  D.buildTable = function (table, columns, rows) {
+    table.textContent = "";
+    var head = table.createTHead().insertRow();
+    columns.forEach(function (c) { head.appendChild(headerCell(c.label, c.key)); });
+    var body = table.createTBody();
+    rows.forEach(function (row) {
+      var tr = body.insertRow();
+      row.forEach(function (cell) { tr.appendChild(D.el("td", cell.cls || "", cell.text)); });
+    });
+  };
+
+  // 칸 이름 목록과 값 목록(목록의 목록)으로 가로 스크롤 표를 만든다.
+  D.valueTable = function (label, keys, valueRows) {
+    var wrap = D.el("div", "scroll");
+    var table = D.el("table");
+    table.setAttribute("aria-label", label);
+    D.buildTable(table, keys.map(function (k) { return { label: D.COLUMN_LABELS[k] || k, key: k }; }),
+      valueRows.map(function (r) { return r.map(D.formatValue); }));
+    wrap.appendChild(table);
+    return wrap;
+  };
+
+  D.objectTable = function (label, rows) {
+    if (!rows.length) return D.el("p", "aside", "행 없음");
+    var keys = Object.keys(rows[0]);
+    return D.valueTable(label, keys, rows.map(function (r) { return keys.map(function (k) { return r[k]; }); }));
+  };
+
+  D.codeBlock = function (text) {
+    var pre = D.el("pre");
+    pre.appendChild(D.el("code", "", text));
+    return pre;
+  };
+
+  // 원본 JSON 보기: 저장소 함수가 돌려준 값을 그대로 보인다(끝에서 끝 확인도 이 값을 읽는다).
+  D.rawBlock = function (value) {
+    var details = D.el("details", "raw");
+    details.appendChild(D.el("summary", "", "원본 JSON 보기"));
+    var pre = D.el("pre");
+    var code = D.el("code", "", JSON.stringify(value, null, 1));
+    code.setAttribute("data-raw", "");
+    pre.appendChild(code);
+    details.appendChild(pre);
+    return details;
+  };
+
+  D.errorBlock = function (raised) {
+    var box = D.el("div", "error-box");
+    box.appendChild(D.el("p", "bad", "예외: " + raised.type));
+    box.appendChild(D.codeBlock(raised.message));
+    return box;
+  };
+
+  D.button = function (text, onClick, cls) {
+    var b = D.el("button", cls || "", text);
+    b.type = "button";
+    b.addEventListener("click", onClick);
+    return b;
+  };
+
+  D.field = function (labelText, input, hint) {
+    var wrap = D.el("div", "field");
+    var label = D.el("label", "", labelText);
+    label.htmlFor = input.id;
+    wrap.appendChild(label);
+    wrap.appendChild(input);
+    if (hint) {
+      var note = D.el("span", "hint", hint);
+      note.id = input.id + "-hint";
+      input.setAttribute("aria-describedby", note.id);
+      wrap.appendChild(note);
+    }
+    return wrap;
+  };
+
+  D.textInput = function (id, value) {
+    var input = D.el("input");
+    input.type = "text";
+    input.id = id;
+    input.value = value == null ? "" : String(value);
+    input.autocomplete = "off";
+    input.spellcheck = false;
+    return input;
+  };
+
+  // 결과 칸에 상태를 남긴다: busy → done(성공·오류 모두). 끝에서 끝 확인이 이 값을 기다린다.
+  D.setState = function (box, state) { box.setAttribute("data-state", state); };
+})(Demo);
+// 실행 환경: 판 번호를 고정한 Pyodide(브라우저 안 Python)를 받고, 페이지에 넣은 저장소 파일을
+// 가상 파일 시스템에 풀어 같은 Python 코드를 부른다. 받지 못하면 저장된 결과 보기로 내려간다.
+(function (D) {
+  "use strict";
+
+  // 바깥 자원은 이 주소 하나뿐이다. 판 번호를 바꾸면 무결성 해시도 같이 바꾼다.
+  var PYODIDE_INDEX_URL = "https://cdn.jsdelivr.net/pyodide/v0.29.3/full/";
+  var PYODIDE_INTEGRITY = "sha384-Hcsv6LxK5rH9vVB+a/+cLJZR3kIIM2Y851r6waxy+9JInvSROiD1bTMk748pYdat";
+  var REPO_ROOT = "/repo";
+  var BRIDGE_DIR = REPO_ROOT + "/docs/page/py";
+
+  var pending = null;
+  var pyodide = null;
+  var startedAt = 0;
+
+  function setStatus(state, text) {
+    document.documentElement.setAttribute("data-runtime", state);
+    var status = D.byId("runtime-status");
+    if (status) status.textContent = text;
+    var button = D.byId("runtime-start");
+    if (button) button.disabled = state === "loading" || state === "ready";
+  }
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var script = document.createElement("script");
+      script.src = src;
+      script.integrity = PYODIDE_INTEGRITY;
+      script.crossOrigin = "anonymous";
+      script.onload = resolve;
+      script.onerror = function () { reject(new Error("pyodide.js를 받지 못했다")); };
+      document.head.appendChild(script);
+    });
+  }
+
+  function writeRepoFiles(py) {
+    var files = JSON.parse(D.byId("repo-files").textContent);
+    Object.keys(files).forEach(function (path) {
+      var full = REPO_ROOT + "/" + path;
+      py.FS.mkdirTree(full.slice(0, full.lastIndexOf("/")));
+      py.FS.writeFile(full, files[path]);
+    });
+    return Object.keys(files).length;
+  }
+
+  function seconds() { return ((performance.now() - startedAt) / 1000).toFixed(1); }
+
+  async function boot() {
+    startedAt = performance.now();
+    setStatus("loading", "1/4 Pyodide 받는 중…");
+    if (typeof window.loadPyodide !== "function") await loadScript(PYODIDE_INDEX_URL + "pyodide.js");
+    var py = await window.loadPyodide({ indexURL: PYODIDE_INDEX_URL });
+    setStatus("loading", "2/4 sqlite3 꾸러미 받는 중… (" + seconds() + "초)");
+    await py.loadPackage("sqlite3", { messageCallback: function () {} });
+    setStatus("loading", "3/4 저장소 파일 넣는 중…");
+    var count = writeRepoFiles(py);
+    py.runPython("import sys\nsys.path.insert(0, " + JSON.stringify(BRIDGE_DIR) + ")");
+    setStatus("loading", "4/4 고정 파일로 데이터베이스 만드는 중…");
+    var info = JSON.parse(py.pyimport("demo_runtime").setup(REPO_ROOT));
+    pyodide = py;
+    var took = seconds();
+    document.documentElement.setAttribute("data-runtime-seconds", took);
+    setStatus("ready", "준비됨: " + took + "초. 저장소 파일 " + count + "개, Python " + info.python +
+      ", SQLite " + info.sqlite + ".");
+    return py;
+  }
+
+  // 처음 부르면 받기 시작하고, 그 뒤로는 같은 약속을 돌려준다.
+  D.ensureRuntime = function () {
+    if (!pending) {
+      pending = boot().catch(function (err) {
+        pending = null; // 다시 누르면 다시 받아 본다
+        setStatus("failed", "실행 환경을 받지 못했다(" + (err && err.message ? err.message : err) +
+          "). 오프라인일 수 있다. 실험대는 쓸 수 없고, 1절과 5절의 저장된 결과 보기는 그대로 볼 수 있다.");
+        throw err;
+      });
+    }
+    return pending;
+  };
+
+  // Python 연결 모듈의 함수를 불러 JSON 결과를 객체로 돌려준다.
+  D.callPython = async function (moduleName, fnName) {
+    var args = Array.prototype.slice.call(arguments, 2);
+    await D.ensureRuntime();
+    var fn = pyodide.pyimport(moduleName)[fnName];
+    try {
+      return JSON.parse(fn.apply(null, args));
+    } finally {
+      fn.destroy();
+    }
+  };
+
+  // 실험대 단추 공통: 결과 칸을 busy로 두고 일을 돌린 뒤 done으로 둔다. 환경 실패는 칸에 밝힌다.
+  D.runInto = async function (box, work) {
+    D.setState(box, "busy");
+    box.textContent = "";
+    box.appendChild(D.el("p", "aside", "실행 중…"));
+    try {
+      var result = await work();
+      box.textContent = "";
+      result(box);
+    } catch (err) {
+      box.textContent = "";
+      var failed = document.documentElement.getAttribute("data-runtime") === "failed";
+      box.appendChild(D.el("p", "bad", failed ? "실행 환경이 없어 돌리지 못했다. 저장된 결과 보기를 쓴다."
+        : "실행 중 오류: " + (err && err.message ? err.message : err)));
+    }
+    D.setState(box, "done");
+  };
+
+  D.initRuntime = function () {
+    setStatus("off", "꺼짐. 단추를 누르거나 실험대에서 처음 실행하면 받기 시작한다(압축 기준 약 6 MB).");
+    D.byId("runtime-start").addEventListener("click", function () {
+      D.ensureRuntime().catch(function () {});
+    });
+  };
+})(Demo);
+// 저장된 결과 보기: 페이지 안에 넣은 demo_results.json을 그린다. Pyodide 없이도 바로 읽힌다.
+(function (D) {
+  "use strict";
+
   var TRANSFER_ROWS = [
     ["장비", "상품"],
     ["정비 요청", "상품 등록·검수 요청"],
@@ -623,154 +985,526 @@ python scripts/demo_client.py</code></pre>
     ["읽기 전용 MCP 도구", "검수 담당자가 묻는 읽기 전용 MCP 도구"]
   ];
 
-  function el(tag, cls, text) {
-    var node = document.createElement(tag);
-    if (cls) node.className = cls;
-    if (text !== undefined) node.textContent = String(text);
-    return node;
-  }
-
-  function pick(data, path) {
-    return path.split(".").reduce(function (obj, key) { return obj == null ? obj : obj[key]; }, data);
-  }
-
-  function formatValue(value) {
-    if (value === null || value === undefined) return { text: "—", cls: "empty" };
-    if (typeof value === "boolean") return { text: value ? "있음" : "없음", cls: value ? "" : "empty" };
-    if (typeof value === "number") return { text: String(value), cls: "num" };
-    var text = String(value);
-    if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(text)) return { text: text.replace("T", " "), cls: "" };
-    if (VALUE_LABELS[text]) return { text: VALUE_LABELS[text] + " (" + text + ")", cls: "" };
-    return { text: text, cls: "" };
-  }
-
-  function headerCell(label, key) {
-    var th = el("th", "", label);
-    if (key) th.appendChild(el("span", "key", key));
-    th.scope = "col";
-    return th;
-  }
-
-  function buildTable(table, columns, rows) {
-    table.textContent = "";
-    var head = table.createTHead().insertRow();
-    columns.forEach(function (c) { head.appendChild(headerCell(c.label, c.key)); });
-    var body = table.createTBody();
-    rows.forEach(function (row) {
-      var tr = body.insertRow();
-      row.forEach(function (cell) {
-        var td = el("td", cell.cls || "", cell.text);
-        tr.appendChild(td);
-      });
-    });
-  }
-
   function bindNumbers(data) {
     document.querySelectorAll("[data-bind]").forEach(function (node) {
-      var value = pick(data, node.getAttribute("data-bind"));
+      var value = D.pick(data, node.getAttribute("data-bind"));
       node.textContent = value === undefined ? "?" : String(value);
     });
   }
 
-  function callText(q) {
-    var args = Object.keys(q.params).map(function (k) { return k + "=" + JSON.stringify(q.params[k]); });
-    return q.tool + "(" + args.join(", ") + ")";
-  }
+  D.callText = function (tool, params) {
+    var args = Object.keys(params).map(function (k) { return k + "=" + JSON.stringify(params[k]); });
+    return tool + "(" + args.join(", ") + ")";
+  };
 
   function renderAnswer(q) {
-    var box = document.getElementById("answer");
+    var box = D.byId("answer");
     box.textContent = "";
-    box.appendChild(el("h3", "", q.question));
-    var call = el("div", "call");
-    call.appendChild(el("p", "call-label", "MCP 도구 호출"));
-    var pre = el("pre");
-    pre.appendChild(el("code", "", callText(q)));
-    call.appendChild(pre);
+    box.appendChild(D.el("h3", "", q.question));
+    var call = D.el("div", "call");
+    call.appendChild(D.el("p", "call-label", "MCP 도구 호출"));
+    call.appendChild(D.codeBlock(D.callText(q.tool, q.params)));
     box.appendChild(call);
-    var rows = q.result.rows;
-    box.appendChild(el("p", "count", "결과 " + q.result.count + "행"));
-    if (!rows.length) return;
-    var keys = Object.keys(rows[0]);
-    var wrap = el("div", "scroll");
-    var table = el("table");
-    table.setAttribute("aria-label", q.id + " 결과 표");
-    buildTable(table, keys.map(function (k) { return { label: COLUMN_LABELS[k] || k, key: k }; }),
-      rows.map(function (r) { return keys.map(function (k) { return formatValue(r[k]); }); }));
-    wrap.appendChild(table);
-    box.appendChild(wrap);
+    box.appendChild(D.el("p", "count", "결과 " + q.result.count + "행"));
+    if (q.result.rows.length) box.appendChild(D.objectTable(q.id + " 결과 표", q.result.rows));
   }
 
   function renderQuestions(data) {
-    var list = document.getElementById("question-list");
+    var list = D.byId("question-list");
     var initial = (location.hash || "").replace("#", "");
     if (!data.questions.some(function (q) { return q.id === initial; })) initial = data.questions[0].id;
     data.questions.forEach(function (q) {
-      var label = el("label", "choice");
-      var input = el("input");
+      var label = D.el("label", "choice");
+      var input = D.el("input");
       input.type = "radio";
       input.name = "question";
       input.value = q.id;
       input.checked = q.id === initial;
       input.addEventListener("change", function () { renderAnswer(q); });
       label.appendChild(input);
-      label.appendChild(el("span", "qid", q.id));
-      label.appendChild(el("span", "qtext", q.question));
+      label.appendChild(D.el("span", "qid", q.id));
+      label.appendChild(D.el("span", "qtext", q.question));
       list.appendChild(label);
       if (input.checked) renderAnswer(q);
     });
   }
 
   function flowItem(step, text) {
-    var li = el("li");
-    li.appendChild(el("span", "step", step));
+    var li = D.el("li");
+    li.appendChild(D.el("span", "step", step));
     li.appendChild(document.createTextNode(" — " + text));
     return li;
   }
 
-  function stateCell(n) {
+  D.stateCell = function (n) {
     return { text: String(n), cls: "num dot " + (n === 0 ? "ok" : "bad") };
-  }
+  };
 
-  function renderPipeline(p) {
-    var flow = document.getElementById("pipeline-flow");
+  // 저장된 요약과 브라우저 실행 요약이 같은 꼴이라 둘 다 이 함수로 그린다.
+  D.renderPipelineSummary = function (p, ids) {
+    var flow = D.byId(ids.flow);
+    flow.textContent = "";
     flow.appendChild(flowItem("초안", "닫는 문구 초안 " + p.drafts + "건"));
     flow.appendChild(flowItem("판정", "닫음 " + p.judge.close + "건, 보류 " + p.judge.hold + "건(보류는 실행 대상에서 빠짐)"));
     flow.appendChild(flowItem("독립 검사", "닫음 판정 " + (p.check.passed + p.check.failed) + "건 중 통과 " + p.check.passed + "건, 걸림 " + p.check.failed + "건"));
     flow.appendChild(flowItem("실행", "통과한 " + p.executed + "건만 복사본 데이터베이스에서 닫음"));
     flow.appendChild(flowItem("사후 검사", "실행 뒤 저장된 값을 다시 읽어 틀린 실행 " + p.post_check.wrong_executions + "건"));
 
-    buildTable(document.getElementById("pipeline-compare"),
+    D.buildTable(D.byId(ids.compare),
       [{ label: "방식" }, { label: "실행 건수" }, { label: "틀린 실행 건수" }],
-      [[{ text: "검사 없이 실행" }, { text: String(p.without_check.executed), cls: "num" }, stateCell(p.without_check.wrong_executions)],
-       [{ text: "독립 검사 뒤 실행" }, { text: String(p.executed), cls: "num" }, stateCell(p.post_check.wrong_executions)]]);
+      [[{ text: "검사 없이 실행" }, { text: String(p.without_check.executed), cls: "num" }, D.stateCell(p.without_check.wrong_executions)],
+       [{ text: "독립 검사 뒤 실행" }, { text: String(p.executed), cls: "num" }, D.stateCell(p.post_check.wrong_executions)]]);
 
+    if (!ids.failures) return;
     var kinds = Object.keys(p.check.failures_by_kind);
-    buildTable(document.getElementById("pipeline-failures"),
+    D.buildTable(D.byId(ids.failures),
       [{ label: "틀린 칸" }, { label: "종류 코드" }, { label: "걸린 건수" }],
       kinds.map(function (k) {
-        return [{ text: FAILURE_LABELS[k] || k }, { text: k }, { text: String(p.check.failures_by_kind[k]), cls: "num" }];
+        return [{ text: D.FAILURE_LABELS[k] || k }, { text: k }, { text: String(p.check.failures_by_kind[k]), cls: "num" }];
       }));
-  }
+  };
 
   function renderTransfer() {
-    buildTable(document.getElementById("transfer-table"),
+    D.buildTable(D.byId("transfer-table"),
       [{ label: "정비 기록 감사 저장소" }, { label: "상품 정보 검수(추정)" }],
       TRANSFER_ROWS.map(function (r) { return [{ text: r[0], cls: "wrap" }, { text: r[1], cls: "wrap" }]; }));
   }
 
-  try {
-    var data = JSON.parse(document.getElementById("demo-data").textContent);
+  D.initStored = function () {
+    var data = JSON.parse(D.byId("demo-data").textContent);
+    D.stored = data;
     bindNumbers(data);
     renderQuestions(data);
-    renderPipeline(data.pipeline);
+    D.renderPipelineSummary(data.pipeline,
+      { flow: "pipeline-flow", compare: "pipeline-compare", failures: "pipeline-failures" });
     renderTransfer();
+    return data;
+  };
+})(Demo);
+// 도구 실험대: 도구 6개 중 하나를 고르고 입력을 바꿔 저장소의 같은 도구 함수를 브라우저 안에서 부른다.
+(function (D) {
+  "use strict";
+
+  // 입력 칸 안내 글만 둔다. 입력 검사는 Python 도구 함수가 한다.
+  var TOOL_PARAMS = {
+    robot_history: [{ name: "equipment_id", hint: "꼴 R-000, 반드시 넣음" }],
+    part_location: [{ name: "part_id", hint: "꼴 P-000, 빈 칸이면 모든 부품" }],
+    open_issues: [{ name: "equipment_id", hint: "꼴 R-000, 빈 칸이면 모든 장비" }],
+    recurrence_check: [{ name: "window_days", hint: "1~60 정수, 빈 칸이면 기본값 10" }],
+    find_mismatch: [{ name: "kind", hint: "4종 가운데 하나, 빈 칸이면 모두", list: "mismatch-kinds" }],
+    waiting_parts: [{ name: "as_of", hint: "YYYY-MM-DD, 빈 칸이면 기본값 2025-03-31" }]
+  };
+  var WRONG_EXAMPLES = [
+    { label: "틀린 입력: 장비 번호 R-3", tool: "robot_history", params: { equipment_id: "R-3" } },
+    { label: "틀린 입력: 재발 기준 61일", tool: "recurrence_check", params: { window_days: "61" } },
+    { label: "틀린 입력: 없는 날짜 2025-02-30", tool: "waiting_parts", params: { as_of: "2025-02-30" } }
+  ];
+
+  function select() { return D.byId("tool-select"); }
+
+  function renderParams(tool, values) {
+    var box = D.byId("tool-params");
+    box.textContent = "";
+    TOOL_PARAMS[tool].forEach(function (p) {
+      var input = D.textInput("tool-param-" + p.name, values && values[p.name]);
+      input.setAttribute("data-param", p.name);
+      if (p.list) input.setAttribute("list", p.list);
+      box.appendChild(D.field((D.COLUMN_LABELS[p.name] || p.name) + " (" + p.name + ")", input, p.hint));
+    });
+  }
+
+  function fill(tool, params) {
+    select().value = tool;
+    var values = {};
+    Object.keys(params).forEach(function (k) { values[k] = String(params[k]); });
+    renderParams(tool, values);
+  }
+
+  function readParams() {
+    var params = {};
+    D.byId("tool-params").querySelectorAll("[data-param]").forEach(function (input) {
+      params[input.getAttribute("data-param")] = input.value;
+    });
+    return params;
+  }
+
+  function show(reply) {
+    return function (box) {
+      box.appendChild(D.el("p", "call-label", "브라우저 안에서 부른 도구 함수"));
+      box.appendChild(D.codeBlock(reply.call));
+      var result = reply.result;
+      if (reply.raised) {
+        box.appendChild(D.errorBlock(reply.raised));
+      } else if (result && result.error) {
+        box.appendChild(D.el("p", "bad", "도구가 돌려준 오류 꼴: error = " + result.error));
+        box.appendChild(D.codeBlock(result.detail));
+      } else {
+        box.appendChild(D.el("p", "count", "결과 " + result.count + "행"));
+        box.appendChild(D.objectTable(reply.call + " 결과 표", result.rows));
+      }
+      box.appendChild(D.rawBlock(reply));
+    };
+  }
+
+  function run() {
+    var tool = select().value;
+    var params = readParams();
+    D.runInto(D.byId("tool-result"), async function () {
+      return show(await D.callPython("demo_tools", "call_tool", tool, JSON.stringify(params)));
+    });
+  }
+
+  function exampleButton(label, tool, params) {
+    return D.button(label, function () { fill(tool, params); run(); }, "link-button");
+  }
+
+  D.initToolLab = function (stored) {
+    Object.keys(TOOL_PARAMS).forEach(function (name) {
+      var option = D.el("option", "", name);
+      option.value = name;
+      select().appendChild(option);
+    });
+    select().addEventListener("change", function () { renderParams(select().value); });
+    renderParams(select().value);
+    var examples = D.byId("tool-examples");
+    stored.questions.forEach(function (q) {
+      var b = exampleButton(q.id + " " + q.question, q.tool, q.params);
+      b.setAttribute("data-example", q.id);
+      examples.appendChild(b);
+    });
+    var wrong = D.byId("tool-wrong-examples");
+    WRONG_EXAMPLES.forEach(function (w, i) {
+      var b = exampleButton(w.label, w.tool, w.params);
+      b.setAttribute("data-example", "wrong-" + (i + 1));
+      wrong.appendChild(b);
+    });
+    D.byId("tool-run").addEventListener("click", run);
+  };
+})(Demo);
+// SQL 실험대: 저장소 질의 5개 원문을 고쳐 돌리거나 자유 SQL 한 문장을 돌린다.
+// 모든 SQL은 사용자 브라우저 메모리 안 데이터베이스에만 닿는다.
+(function (D) {
+  "use strict";
+
+  var QUERY_PREFIX = "sql/queries/";
+  var FREE_SELECT = "SELECT equipment_id, COUNT(*) AS request_count\nFROM maintenance_request\n" +
+    "GROUP BY equipment_id\nORDER BY request_count DESC, equipment_id;";
+  var EXAMPLES = [
+    { id: "delete-readonly", label: "지워 보기: 읽기 전용 연결에서 DELETE", target: "readonly",
+      sql: "DELETE FROM maintenance_record WHERE record_id = 1;" },
+    { id: "update-practice", label: "정비 기록 고쳐 보기: 연습 복사본에서 UPDATE", target: "practice",
+      sql: "UPDATE maintenance_record SET action = '고친 조치' WHERE record_id = 1;" },
+    { id: "free-select", label: "자유 SELECT: 장비별 정비 요청 수", target: "readonly", sql: FREE_SELECT }
+  ];
+
+  var files = {};
+  var defaults = {};
+
+  function textArea() { return D.byId("sql-text"); }
+
+  function paramNames(sql) {
+    var names = [];
+    var re = /:([A-Za-z_][A-Za-z0-9_]*)/g;
+    var m;
+    while ((m = re.exec(sql))) if (names.indexOf(m[1]) < 0) names.push(m[1]);
+    return names;
+  }
+
+  function currentValues() {
+    var values = {};
+    D.byId("sql-params").querySelectorAll("[data-param]").forEach(function (input) {
+      values[input.getAttribute("data-param")] = input.value;
+    });
+    return values;
+  }
+
+  function renderParams() {
+    var before = currentValues();
+    var box = D.byId("sql-params");
+    box.textContent = "";
+    paramNames(textArea().value).forEach(function (name) {
+      var value = name in before ? before[name] : defaults[name];
+      var input = D.textInput("sql-param-" + name, value);
+      input.setAttribute("data-param", name);
+      box.appendChild(D.field(":" + name, input, "빈 칸은 NULL, 숫자 글은 정수로 넘긴다"));
+    });
+    if (!box.childNodes.length) box.appendChild(D.el("p", "aside", "이 SQL에는 매개변수가 없다."));
+  }
+
+  function setTarget(target) {
+    D.byId("sql-target-" + target).checked = true;
+  }
+
+  function target() {
+    return D.byId("sql-target-practice").checked ? "practice" : "readonly";
+  }
+
+  function load(sql) {
+    textArea().value = sql;
+    renderParams();
+  }
+
+  function show(reply) {
+    return function (box) {
+      var where = reply.target === "practice" ? "쓰기 가능한 연습 복사본" : "읽기 전용 연결";
+      box.appendChild(D.el("p", "call-label", where + " · 실행 시간 " + reply.elapsed_ms + " ms"));
+      if (reply.raised) {
+        box.appendChild(D.errorBlock(reply.raised));
+      } else {
+        var note = "결과 " + reply.count + "행";
+        if (reply.truncated) note += " (상한 " + reply.row_limit + "행에서 자름)";
+        if (!reply.columns.length) note = "행을 돌려주지 않는 문장이다. 바뀐 행 수 누계 " + reply.changes;
+        box.appendChild(D.el("p", "count", note));
+        if (reply.columns.length && reply.rows.length) {
+          box.appendChild(D.valueTable("SQL 결과 표", reply.columns, reply.rows));
+        }
+      }
+      box.appendChild(D.rawBlock(reply));
+    };
+  }
+
+  function run() {
+    var sql = textArea().value;
+    var params = JSON.stringify(currentValues());
+    var where = target();
+    D.runInto(D.byId("sql-result"), async function () {
+      return show(await D.callPython("demo_sql", "run_sql", sql, params, where));
+    });
+  }
+
+  function resetPractice() {
+    D.runInto(D.byId("sql-result"), async function () {
+      var reply = await D.callPython("demo_sql", "reset_practice");
+      return function (box) {
+        box.appendChild(D.el("p", "count", reply.removed ? "연습 복사본을 지웠다. 다음 실행 때 원본에서 다시 복사한다."
+          : "연습 복사본이 아직 없다. 다음 실행 때 원본에서 복사한다."));
+        box.appendChild(D.rawBlock(reply));
+      };
+    });
+  }
+
+  D.initSqlLab = function (stored) {
+    var all = JSON.parse(D.byId("repo-files").textContent);
+    Object.keys(all).sort().forEach(function (path) {
+      if (path.indexOf(QUERY_PREFIX) === 0) files[path.slice(QUERY_PREFIX.length)] = all[path];
+    });
+    stored.questions.forEach(function (q) {
+      Object.keys(q.params).forEach(function (k) { defaults[k] = String(q.params[k]); });
+    });
+    var preset = D.byId("sql-preset");
+    Object.keys(files).forEach(function (name) {
+      var option = D.el("option", "", QUERY_PREFIX + name);
+      option.value = name;
+      preset.appendChild(option);
+    });
+    preset.addEventListener("change", function () { load(files[preset.value]); setTarget("readonly"); });
+    textArea().addEventListener("input", renderParams);
+    load(files[preset.value]);
+    var box = D.byId("sql-examples");
+    EXAMPLES.forEach(function (ex) {
+      var b = D.button(ex.label, function () { load(ex.sql); setTarget(ex.target); run(); }, "link-button");
+      b.setAttribute("data-example", ex.id);
+      box.appendChild(b);
+    });
+    D.byId("sql-run").addEventListener("click", run);
+    D.byId("sql-reset").addEventListener("click", resetPractice);
+  };
+})(Demo);
+// 닫는 문구 검사기: 초안 12건 중 하나를 골라 다섯 칸을 고치고, 독립 검사와 같은 함수로 본다.
+(function (D) {
+  "use strict";
+
+  var FIELD_LABELS = ["장비 번호", "증상", "조치", "부품 번호", "정비 날짜"];
+  var current = null; // Python이 돌려준 초안 정보(나눈 칸, 맞는 값, 칸별 틀림 코드)
+
+  function inputs() {
+    return FIELD_LABELS.map(function (_, i) { return D.byId("close-field-" + i); });
+  }
+
+  function setFields(values) {
+    inputs().forEach(function (input, i) {
+      input.value = values ? values[i] : "";
+      input.removeAttribute("aria-invalid");
+    });
+  }
+
+  function setButtons(enabled) {
+    ["close-run", "close-fill-expected", "close-restore"].forEach(function (id) {
+      D.byId(id).disabled = !enabled;
+    });
+  }
+
+  function load(requestId) {
+    current = null;
+    setButtons(false);
+    setFields(null);
+    D.runInto(D.byId("close-result"), async function () {
+      var info = await D.callPython("demo_close", "draft", requestId);
+      return function (box) {
+        current = info;
+        setFields(info.fields || [info.draft_text, "", "", "", ""]);
+        setButtons(true);
+        box.appendChild(D.el("p", "aside", "초안 " + info.request_id + "을 불러왔다. 칸을 고친 뒤 검사한다."));
+        box.appendChild(D.codeBlock(info.draft_text));
+      };
+    });
+  }
+
+  function show(reply) {
+    return function (box) {
+      var codes = current.field_codes;
+      inputs().forEach(function (input, i) {
+        if (reply.failures.indexOf(codes[i]) >= 0) input.setAttribute("aria-invalid", "true");
+        else input.removeAttribute("aria-invalid");
+      });
+      box.appendChild(D.el("p", reply.passed ? "verdict ok dot" : "verdict bad dot",
+        reply.passed ? "통과: 다섯 칸이 원자료와 모두 같다" : "걸림: " + reply.failures.join(", ")));
+      box.appendChild(D.el("p", "call-label", "검사한 문구(다섯 칸을 구분자로 이음)"));
+      box.appendChild(D.codeBlock(reply.text));
+      var table = D.el("table");
+      table.setAttribute("aria-label", "칸별 검사 결과");
+      var given = inputs().map(function (input) { return input.value; });
+      D.buildTable(table,
+        [{ label: "칸" }, { label: "틀림 코드" }, { label: "넣은 값" }, { label: "원자료 값" }, { label: "결과" }],
+        FIELD_LABELS.map(function (label, i) {
+          var bad = reply.failures.indexOf(codes[i]) >= 0;
+          return [{ text: label }, { text: codes[i] }, { text: given[i] },
+            { text: current.expected ? current.expected[i] : "—" },
+            { text: bad ? "다름" : "같음", cls: "dot " + (bad ? "bad" : "ok") }];
+        }));
+      var wrap = D.el("div", "scroll");
+      wrap.appendChild(table);
+      box.appendChild(wrap);
+      box.appendChild(D.rawBlock(reply));
+    };
+  }
+
+  function check() {
+    if (!current) return;
+    var requestId = current.request_id;
+    var fields = JSON.stringify(inputs().map(function (input) { return input.value; }));
+    D.runInto(D.byId("close-result"), async function () {
+      return show(await D.callPython("demo_close", "check_text", requestId, fields));
+    });
+  }
+
+  D.initCloseLab = function () {
+    var files = JSON.parse(D.byId("repo-files").textContent);
+    var drafts = JSON.parse(files["data/fixtures/source.json"]).close_draft;
+    var select = D.byId("close-draft");
+    drafts.forEach(function (d) {
+      var option = D.el("option", "", d.request_id + " · " + d.draft_text);
+      option.value = d.request_id;
+      select.appendChild(option);
+    });
+    var fieldBox = D.byId("close-fields");
+    FIELD_LABELS.forEach(function (label, i) {
+      fieldBox.appendChild(D.field((i + 1) + ". " + label, D.textInput("close-field-" + i, "")));
+    });
+    setButtons(false);
+    select.addEventListener("change", function () { if (select.value) load(select.value); });
+    D.byId("close-run").addEventListener("click", check);
+    D.byId("close-fill-expected").addEventListener("click", function () {
+      if (current && current.expected) setFields(current.expected);
+    });
+    D.byId("close-restore").addEventListener("click", function () {
+      if (current) setFields(current.fields || [current.draft_text, "", "", "", ""]);
+    });
+  };
+})(Demo);
+// 파이프라인 실행: 판정 → 검사 → 실행 → 사후 검사를 브라우저 안 복사본에서 돌리고 건별로 보인다.
+(function (D) {
+  "use strict";
+
+  var REASON_LABELS = { recurrence: "재발", waiting_part: "부품 대기" };
+
+  function failuresText(list) {
+    if (list === null || list === undefined) return "—";
+    if (!list.length) return "맞음";
+    return list.map(function (k) { return (D.FAILURE_LABELS[k] || k) + " 틀림(" + k + ")"; }).join(", ");
+  }
+
+  function rowCells(r) {
+    var reasons = r.reasons.map(function (k) { return REASON_LABELS[k] || k; }).join(", ");
+    var check = r.check_passed === null ? { text: "—", cls: "empty" }
+      : { text: r.check_passed ? "통과" : "걸림: " + failuresText(r.check_failures),
+          cls: "dot " + (r.check_passed ? "ok" : "bad") };
+    var without = !r.without_check_executed ? { text: "실행 안 함", cls: "empty" }
+      : { text: r.without_check_failures.length ? "틀린 실행: " + failuresText(r.without_check_failures) : "맞는 실행",
+          cls: "dot " + (r.without_check_failures.length ? "bad" : "ok") };
+    return [
+      { text: r.request_id },
+      { text: r.verdict === "close" ? "닫음 (close)" : "보류 (hold)" },
+      { text: reasons || "—", cls: reasons ? "" : "empty" },
+      check,
+      { text: r.executed ? "실행함" : "실행 안 함", cls: r.executed ? "" : "empty" },
+      D.formatValue(r.stored_status),
+      without
+    ];
+  }
+
+  function show(reply) {
+    return function (box) {
+      box.appendChild(D.el("p", "call-label", "브라우저 안 실행 · 기준일 " + reply.as_of +
+        " · 걸린 시간 " + reply.elapsed_ms + " ms · 두 번째 판정기 꺼짐"));
+      var flow = D.el("ol", "flow");
+      flow.id = "pipeline-live-flow";
+      box.appendChild(flow);
+      box.appendChild(D.el("h4", "", "검사 없이 실행했다면 (브라우저 안 두 번째 복사본)"));
+      var compareWrap = D.el("div", "scroll");
+      var compare = D.el("table");
+      compare.id = "pipeline-live-compare";
+      compareWrap.appendChild(compare);
+      box.appendChild(compareWrap);
+      D.renderPipelineSummary(reply.summary, { flow: flow.id, compare: compare.id });
+      box.appendChild(D.el("h4", "", "건별 결과 (초안 " + reply.rows.length + "건)"));
+      var wrap = D.el("div", "scroll");
+      var table = D.el("table");
+      table.setAttribute("aria-label", "파이프라인 건별 결과");
+      D.buildTable(table, [{ label: "정비 요청 번호" }, { label: "판정" }, { label: "보류 이유" },
+        { label: "독립 검사" }, { label: "실행(검사 뒤)" }, { label: "복사본 상태" },
+        { label: "검사 없이 실행했다면" }], reply.rows.map(rowCells));
+      wrap.appendChild(table);
+      box.appendChild(wrap);
+      box.appendChild(D.rawBlock(reply));
+    };
+  }
+
+  D.initPipelineLab = function () {
+    var box = D.byId("pipeline-live");
+    D.byId("pipeline-run").addEventListener("click", function () {
+      D.runInto(box, async function () { return show(await D.callPython("demo_pipeline", "run")); });
+    });
+    D.byId("pipeline-reset").addEventListener("click", function () {
+      D.runInto(box, async function () {
+        var reply = await D.callPython("demo_pipeline", "reset");
+        return function (target) {
+          target.appendChild(D.el("p", "aside", reply.removed.length
+            ? "복사본 " + reply.removed.join(", ") + "를 지웠다. 원본 데이터베이스는 그대로다."
+            : "지울 복사본이 없다. 원본 데이터베이스는 그대로다."));
+          target.appendChild(D.rawBlock(reply));
+        };
+      });
+    });
+  };
+})(Demo);
+// 조립만 한다: 저장된 결과를 먼저 그리고, 실험대 단추를 단다. Pyodide는 사용자가 켤 때 받는다.
+(function (D) {
+  "use strict";
+  try {
+    var stored = D.initStored();
+    D.initRuntime();
+    D.initToolLab(stored);
+    D.initSqlLab(stored);
+    D.initCloseLab();
+    D.initPipelineLab();
     document.documentElement.setAttribute("data-ready", "yes");
   } catch (err) {
     var main = document.querySelector("main");
-    main.insertBefore(el("p", "bad", "데모 자료를 읽지 못했다: " + err.message), main.firstChild);
+    main.insertBefore(D.el("p", "bad", "데모 자료를 읽지 못했다: " + err.message), main.firstChild);
     throw err;
   }
-})();
+})(Demo);
 </script>
 </body>
 </html>

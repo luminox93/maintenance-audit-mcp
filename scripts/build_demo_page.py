@@ -1,9 +1,9 @@
-"""정적 데모 페이지 docs/index.html을 만든다.
+"""데모 페이지 docs/index.html을 만든다.
 
 사용: python scripts/build_demo_page.py
-틀 docs/page/template.html에 docs/page/style.css, docs/page/app.js와
-data/fixtures/demo_results.json을 그대로 넣어 바깥 자원 없는 한 파일을 만든다.
-같은 입력이면 같은 결과가 나온다.
+틀 docs/page/template.html에 CSS 조각, JS 조각, 결과 요약 data/fixtures/demo_results.json,
+그리고 브라우저 안 Python(Pyodide)이 실행할 저장소 파일(REPO_FILES)을 그대로 넣는다.
+`file://`로 열어도, 정적 호스팅에서도 돈다. 같은 입력이면 같은 결과가 나온다.
 """
 
 import json
@@ -13,19 +13,33 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PAGE_DIR = REPO_ROOT / "docs" / "page"
 TEMPLATE_PATH = PAGE_DIR / "template.html"
-STYLE_PATH = PAGE_DIR / "style.css"
-SCRIPT_PATH = PAGE_DIR / "app.js"
+STYLE_PATHS = (PAGE_DIR / "style.css", PAGE_DIR / "lab.css")
+# JS 조각은 이 차례로 이어 붙인다(뒤 조각이 앞 조각의 함수를 쓴다).
+SCRIPT_PATHS = tuple(PAGE_DIR / "js" / name for name in (
+    "dom.js", "runtime.js", "stored.js", "lab_tools.js", "lab_sql.js", "lab_close.js",
+    "lab_pipeline.js", "main.js"))
 RESULTS_PATH = REPO_ROOT / "data" / "fixtures" / "demo_results.json"
 OUTPUT_PATH = REPO_ROOT / "docs" / "index.html"
+
+# 페이지 안에 넣을 저장소 파일: 도구·파이프라인·생성기가 쓰는 꾸러미만 넣는다.
+# server.py는 mcp를 import하므로 뺀다(브라우저에서 서버를 띄우지 않음).
+PACKAGE_DIR = "src/maintenance_audit"
+SUBPACKAGES = ("pipeline", "sample", "tools")
+EXCLUDED_FILES = ("src/maintenance_audit/server.py",)
+SQL_FILES = ("sql/schema.sql",)
+QUERY_DIR = "sql/queries"
+FIXTURE_FILES = ("data/fixtures/source.json", "data/fixtures/maintenance_sheet.csv")
+BRIDGE_DIR = "docs/page/py"
 
 STYLE_MARK = "/*__STYLE__*/"
 SCRIPT_MARK = "/*__SCRIPT__*/"
 DATA_MARK = "__DEMO_DATA__"
+FILES_MARK = "__REPO_FILES__"
 
 
-def embed_json(data):
+def embed_json(data, indent=1):
     """script 요소 안에 넣어도 닫는 꼬리표로 읽히지 않게 '</'를 바꾼다(JSON 값은 같음)."""
-    text = json.dumps(data, ensure_ascii=False, indent=1, sort_keys=False)
+    text = json.dumps(data, ensure_ascii=False, indent=indent, sort_keys=False)
     return text.replace("</", "<\\/")
 
 
@@ -35,13 +49,35 @@ def replace_once(text, mark, value):
     return text.replace(mark, value)
 
 
+def repo_file_paths():
+    """넣을 파일의 저장소 기준 상대 경로(정렬)."""
+    package = REPO_ROOT / PACKAGE_DIR
+    found = list(package.glob("*.py"))
+    for name in SUBPACKAGES:
+        found += (package / name).glob("*.py")
+    found += (REPO_ROOT / QUERY_DIR).glob("*.sql")
+    found += (REPO_ROOT / BRIDGE_DIR).glob("*.py")
+    relative = {p.relative_to(REPO_ROOT).as_posix() for p in found}
+    relative |= set(SQL_FILES) | set(FIXTURE_FILES)
+    return sorted(relative - set(EXCLUDED_FILES))
+
+
+def repo_files():
+    return {path: (REPO_ROOT / path).read_text(encoding="utf-8") for path in repo_file_paths()}
+
+
+def _joined(paths):
+    return "\n".join(p.read_text(encoding="utf-8").rstrip("\n") for p in paths)
+
+
 def build_page(results=None):
     if results is None:
         results = json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
     page = TEMPLATE_PATH.read_text(encoding="utf-8")
-    page = replace_once(page, STYLE_MARK, STYLE_PATH.read_text(encoding="utf-8").rstrip("\n"))
-    page = replace_once(page, SCRIPT_MARK, SCRIPT_PATH.read_text(encoding="utf-8").rstrip("\n"))
+    page = replace_once(page, STYLE_MARK, _joined(STYLE_PATHS))
+    page = replace_once(page, SCRIPT_MARK, _joined(SCRIPT_PATHS))
     page = replace_once(page, DATA_MARK, embed_json(results))
+    page = replace_once(page, FILES_MARK, embed_json(repo_files(), indent=None))
     return page
 
 
@@ -52,7 +88,7 @@ def main(argv=None):
         return 2
     page = build_page()
     OUTPUT_PATH.write_text(page, encoding="utf-8")
-    print(f"{OUTPUT_PATH}: {len(page.encode('utf-8'))} 바이트")
+    print(f"docs/index.html: {len(page.encode('utf-8'))} 바이트, 넣은 저장소 파일 {len(repo_file_paths())}개")
     return 0
 
 
