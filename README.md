@@ -1,112 +1,165 @@
 # maintenance-audit-mcp
 
-**결론:** 가짜 정비 기록 10대 장비·40건 요청을 읽기 전용 MCP 서버 도구 6개로 조회하고, 닫는 문구 초안 12건을 판정·독립 검사로 걸러 틀린 문구 5건의 실행을 막는 예제 저장소다. SQL, Python, MCP 사례를 한 저장소에서 `pytest` 한 줄로 확인할 수 있다.
+- 가짜 자료 두 분야(정비 기록, 상품 정보 검수)를 SQLite에 넣고, 한 MCP 서버의 읽기 전용 도구 12개로 질문에 답한다.
+- 사람이 쓴 문구 초안(정비 기록 12건, 상품 정보 검수 14건)을 판정 → 독립 검사 → 실행 → 사후 검사로 걸러, 틀린 문구 5건과 틀린 판정 6건의 실행을 막는다. 사후 검사의 틀린 실행은 두 분야 모두 0건이다.
+- 브라우저 데모 페이지에서 두 분야의 같은 Python 코드와 SQL을 입력을 바꿔 가며 직접 돌린다. `pytest` 110개와 헤드리스 크롬 끝에서 끝 확인 89개가 통과한다.
 
-- **왜 만들었나(사실):** 정비 요청, 정비 시트, 부품 기록은 따로 쌓이고 서로 어긋난다. 닫는 문구도 손으로 쓰면 틀린다. 이 저장소는 그 문제를 가짜 자료로 다시 만들고, 규칙 판정과 독립 검사로 푼다.
-- **자료의 성격(사실):** 모든 자료는 `data/generate.py`가 seed 값 `20250101`로 만든 가짜 자료다. 실제 현장 자료가 아니다. 실행할 때마다 같은 결과가 나온다.
-- **결과(실행 결과):** 닫는 문구 초안 12건 중 판정이 10건을 닫기로 했고 2건을 보류했다. 독립 검사가 틀린 문구 5건을 잡았다. 검사를 통과한 5건만 실행했고, 사후 검사에서 틀린 실행은 0건이었다.
+모든 자료는 seed 값 `20250101`로 만든 가짜 자료다. 실제 현장 자료가 아니다. 같은 seed 값이면 매번 같은 결과가 나온다.
 
-## 미리보기
+## 데모 페이지
 
-브라우저에서 `docs/index.html`을 연다. 서버 없이 열리는 정적 페이지다(약 184 KB).
+**[데모 페이지 열기](https://luminox93.github.io/maintenance-audit-mcp/)** (저장소의 `docs/index.html`과 같은 파일, 약 396 KB)
 
-- 첫 화면은 저장된 결과(질문 6개 → 도구 호출 → 표 답, 파이프라인 요약)를 바로 보인다. 이 값은 `data/fixtures/demo_results.json`이다.
-- "실행 환경 켜기"를 누르면 브라우저 안 Python(Pyodide, 판 번호 고정)이 저장소의 같은 Python 코드와 같은 SQL을 실행한다. 저장소 파일은 페이지 안에 들어 있다. 입력을 바꿔 도구 6개, 읽기 전용 SQL, 닫는 문구 검사, 파이프라인 전체를 직접 돌려 볼 수 있다.
-- MCP 프로토콜(stdio 서버)은 브라우저에서 띄우지 않는다. 서버가 등록하는 도구 함수를 직접 부른다. 프로토콜까지는 아래 `scripts/demo_client.py`로 확인한다. 두 번째 판정기는 페이지에서 켜지 않는다.
-- 바깥 자원은 판 번호를 고정한 Pyodide 주소 하나다(압축 기준 약 6 MB). 받지 못하면(오프라인 등) 저장된 결과 보기만 남고, 화면에 그 사실을 밝힌다.
-- 끝에서 끝 확인: `python scripts/check_demo_page.py`가 헤드리스 크롬으로 페이지를 열어 실험대를 누르고, 결과가 `demo_results.json`·`planted.json`과 같은지 본다(38개 확인 통과, 콘솔 오류 0). 작성 환경에서 첫 실행 준비까지 1.6초 걸렸다(직접 잰 값, 인터넷 속도에 따라 다름).
+- 첫 화면은 저장된 결과(질문 6개 → 도구 호출 → 표 답, 파이프라인 요약)를 바로 보인다. 값은 분야별 `demo_results.json`이다.
+- "실행 환경 켜기"를 누르면 브라우저 안 Python(Pyodide, 판 번호 고정)이 페이지 안에 넣은 저장소 파일을 실행한다. 작성 환경에서 첫 실행 준비까지 1.3초 걸렸다(직접 잰 값, 인터넷 속도에 따라 다름).
+- 분야 고르기(정비 기록 / 상품 정보 검수)를 바꾸면 네 실험대(도구 6개, 읽기 전용 SQL, 문구 검사기, 파이프라인)가 그 분야의 같은 Python 코드로 돈다.
+- MCP 프로토콜(stdio 서버)은 브라우저에서 띄우지 않는다. 서버가 등록하는 도구 함수를 직접 부른다. 프로토콜까지는 `scripts/demo_client.py`로 확인한다.
+- 실행에 쓰는 바깥 자원은 판 번호를 고정한 Pyodide 주소 하나다(압축 기준 약 6 MB). 받지 못하면 저장된 결과 보기만 남고, 화면에 그 사실을 밝힌다.
 
-터미널에서는 `scripts/demo_client.py`가 실제 MCP 클라이언트로 서버를 띄워 도구 6개를 부른다. 출력 일부(질문 q2):
+## 화면 녹화
 
-```text
-도구 6개: robot_history, part_location, open_issues, recurrence_check, find_mismatch, waiting_parts
+![데모 페이지 조작 녹화: 실행 환경 켜기, 도구 입력 바꿔 실행, 틀린 입력 오류, 검사기에서 칸 고치기, 파이프라인 실행, 상품 정보 검수로 바꾸기](docs/media/demo.gif)
 
-[q2] part_location({'part_id': 'P-007'}) → 1행
-part_id              | part_name            | location             | equipment_id         | moved_at
----------------------+----------------------+----------------------+----------------------+---------------------
-P-007                | 바퀴 모터                | 장비 장착                | R-003                | 2025-01-26T15:40:00
-```
+`scripts/record_demo.py`가 헤드리스 크롬으로 실제 페이지를 조작하며 낱장을 찍고 `ffmpeg`로 이어 붙였다.
+
+## 분야 둘
+
+두 분야는 같은 틀(불변 기록 + 정정 행, 시트 어긋남, 반복 찾기, 대기 날 수, 문구 초안 판정·검사)로 짜여 있다. 두 분야 모두 실제로 도는 코드다.
+
+| 정비 기록 | 상품 정보 검수 |
+|---|---|
+| 장비 10대, 정비 요청 40건, 정비 기록 60건 | 품목군 5개, 공급사 8곳, 상품 40개, 검수 요청 52건 |
+| 정비 시트 ↔ 정비 요청 어긋남 4종 × 2곳 | 운영 시트 ↔ 검수 요청 어긋남 4종 × 2곳 |
+| 같은 장비·같은 증상 재발(정비 뒤 10일 안) | 같은 공급사·같은 반려 사유 반복(3건 이상, 정정 반영) |
+| 부품 신청 대기 날 수 | 보완 서류 대기 날 수 |
+| 닫는 문구 초안 12건: 장비 \| 증상 \| 조치 \| 부품 \| 정비 날짜 | 판정 문구 초안 14건: 상품 \| 품목군 \| 승인·반려 \| 반려 사유 \| 서류 번호 |
+| 도구 6개: `robot_history` 외 | 도구 6개: `listing_product_history` 외 |
+
+상품 정보 검수의 품목군별 검수 규칙표(필수 서류, 필수 표시 칸, 금지 표현)는 예제 규칙이며 실제 규제가 아니다. 설명은 `docs/close-pipeline.md`(정비 기록)와 `docs/listing-pipeline.md`(상품 정보 검수)에 있다.
 
 ## 요건 ↔ 저장소 위치
 
 | 낱말 | 저장소 안 증거 | 확인 방법 |
 |---|---|---|
-| SQL | `sql/schema.sql`(표 9개·보기 3개·불변 트리거), `sql/queries/` 5개 | `sqlite3 data/maintenance.db ".parameter set :window_days 10" ".read sql/queries/03_recurrence.sql"` |
+| SQL | `sql/schema.sql`·`sql/listing/schema.sql`(표·보기·불변 트리거), 질의 10개(`sql/queries/`, `sql/listing/queries/`) | 데모 페이지 3절, `pytest tests/test_queries.py tests/listing/test_listing_queries.py` |
 | Python | `data/generate.py`, `src/maintenance_audit/`, `tests/` | `pytest` |
-| MCP | `src/maintenance_audit/server.py`, `tools/`의 도구 6개 | `python scripts/demo_client.py` |
-| 검수 자동화 | `src/maintenance_audit/pipeline/` | 아래 전후 비교 표, `docs/close-pipeline.md` |
-| 오류 패턴 분석 | 도구 `recurrence_check`·`find_mismatch`, `docs/media/recurrence.svg` | `python scripts/plot_recurrence.py` |
-| 문서 전달 | `docs/ai-workflow.md`, `docs/close-pipeline.md` | 문서 읽기 |
-| 교육 자료 | `docs/manual.md` | 문서대로 따라 하기 |
+| MCP | `src/maintenance_audit/server.py`가 도구 12개 등록 | `python scripts/demo_client.py` |
+| 검수 자동화 | `src/maintenance_audit/pipeline/`, `src/maintenance_audit/listing/pipeline/` | 아래 전후 비교 표 |
+| AI 판정 보조 | `pipeline/second_opinion.py`, `scripts/run_second_opinion.py` | 아래 두 번째 판정기 결과, `docs/second-opinion.md` |
+| 오류 패턴 분석 | 도구 `recurrence_check`·`listing_repeat_rejections`, `docs/media/*.svg` | `python scripts/plot_recurrence.py` |
+| 휴대폰 입력 | `apps-script/` | 아래 기록 폼 |
+| 엑셀·Tableau | `src/maintenance_audit/export/`, `docs/tableau-dashboard.md` | 아래 내보내기 |
+| 문서 전달·교육 | `docs/manual.md`, `docs/ai-workflow.md` | 문서대로 따라 하기 |
 
-## 실행 3줄
+## 실행 방법
 
 ```bash
 pip install -e ".[dev]"
 python data/generate.py
+python -m maintenance_audit.listing.generate
 pytest
 ```
 
-파이썬 3.11 이상이 필요하다. 처음이라면 `docs/manual.md`를 따른다. 실행 결과: `pytest`는 57개 시험이 통과한다. 헤드리스 크롬이 필요한 데모 페이지 확인 1개는 기본 실행에서 빠지고 `pytest -m browser`로 따로 돈다.
+파이썬 3.11 이상이 필요하다. 처음이라면 `docs/manual.md`를 따른다.
 
-## 도구 6개 (모두 읽기 전용)
+- `pytest`: 시험 110개 통과. 헤드리스 크롬이 필요한 데모 페이지 확인 1개는 기본 실행에서 빠지고 `pytest -m browser`로 따로 돈다.
+- `python scripts/demo_client.py`: 실제 MCP 클라이언트로 stdio 서버를 띄워 도구 12개를 부른다.
+- `python scripts/check_demo_page.py`: 헤드리스 크롬으로 데모 페이지의 두 분야 실험대를 누르고 결과를 고정 파일과 견준다(통과 89, 실패 0).
 
-| 도구 | 묻는 것 | 데모 질문의 행 수 |
-|---|---|---|
-| `robot_history` | 장비 하나의 정비 이력 | 7 |
-| `part_location` | 부품 하나의 현재 위치 | 1 |
-| `open_issues` | 열린 정비 요청과 닫는 문구 초안 유무 | 16 |
-| `recurrence_check` | 정비 뒤 N일 안에 같은 증상으로 다시 열린 요청 | 4 |
-| `find_mismatch` | 정비 시트와 정비 요청의 어긋남 | 8 |
-| `waiting_parts` | 기준일까지 받지 못한 부품 신청 | 4 |
+`scripts/demo_client.py` 출력 일부:
 
-재발 기간 `RECURRENCE_WINDOW_DAYS`는 `src/maintenance_audit/constants.py`의 기본값 10일이다. `recurrence_check`는 `window_days`로 바꿀 수 있다(1~60).
+```text
+도구 12개: robot_history, part_location, open_issues, recurrence_check, find_mismatch, waiting_parts, listing_product_history, listing_document_status, listing_pending_reviews, listing_repeat_rejections, listing_sheet_mismatch, listing_supplement_waiting
+
+[l4] listing_repeat_rejections({'min_count': 3}) → 1행
+vendor_id            | reason_code          | reject_count         | first_rejected_at    | last_rejected_at
+---------------------+----------------------+----------------------+----------------------+---------------------
+V-05                 | banned_phrase        | 3                    | 2025-01-12T09:17:00  | 2025-01-17T12:22:00
+```
 
 ## 판정·검사 파이프라인 전후 비교
 
-가짜 닫는 문구 초안 12건에 같은 판정을 적용한 결과다. 두 번째 열은 독립 검사 없이 판정이 닫기로 한 10건을 모두 실행한 경우다.
+같은 원자료 복사본에서, 독립 검사 없이 판정 건을 모두 실행한 경우와 견줬다. 모든 수는 `python -m maintenance_audit.pipeline.run`과 `python -m maintenance_audit.listing.pipeline.run`의 출력이다.
 
-| 항목 | 검사 없이 실행 | 독립 검사 뒤 실행 |
-|---|---|---|
-| 판정이 닫기로 한 건수 | 10 | 10 |
-| 실행한 건수 | 10 | 5 |
-| 틀린 문구로 실행된 건수 | 5 | 0 |
+| 분야 | 방식 | 실행한 건수 | 틀린 실행 건수 |
+|---|---|---|---|
+| 정비 기록 (판정 닫음 10건) | 검사 없이 실행 | 10 | 5 |
+| 정비 기록 | 독립 검사 뒤 실행 | 5 | 0 |
+| 상품 정보 검수 (판정 승인 9·반려 3건) | 검사 없이 실행 | 12 | 6 |
+| 상품 정보 검수 | 독립 검사 뒤 실행 | 6 | 0 |
 
-일반 규칙: 실행 여부는 원자료를 다시 읽는 결정적 규칙이 정한다. 틀림 종류와 단계별 입력·출력은 `docs/close-pipeline.md`에 있다.
+일반 규칙: 판정은 문구를 보지 않는다. 독립 검사는 판정에서 요청 번호만 받고, 문구와 맞는 값은 원자료에서 새 읽기 전용 연결로 다시 읽는다. 실행 여부는 이 결정적 규칙이 정한다.
 
-## 같은 구조를 상품 정보 검수로 옮기면 (추정)
+## 두 번째 판정기: 로컬 모델 실제 실행 결과
 
-아래 대응은 maintenance-audit-mcp의 구조를 다른 분야에 옮기면 어떻게 되는지에 대한 추정이다. 실행해 확인한 것이 아니다.
+오픈소스 판정 모델 서버 `laya` 0.6.0(응답 모델 이름 `laya-rl-agent`)을 이 컴퓨터에 띄워, 정비 기록 닫는 문구 초안 12건을 건마다 3번씩 실제로 물었다. 값이 흔들린 건은 0건이다. 결과 파일은 `data/fixtures/second_opinion_results.json`이다.
 
-| maintenance-audit-mcp | 상품 정보 검수 |
-|---|---|
-| 정비 요청 | 상품 등록 건 |
-| 닫는 문구 초안 5칸 | 등록 정보 항목 |
-| 원자료(정비 요청·정비 기록) | 원본 상품 자료 |
-| 판정: 재발·부품 대기로 보류 | 판정: 규칙에 걸리면 보류 |
-| 독립 검사: 원자료를 다시 읽어 칸마다 견줌 | 독립 검사: 원본 자료를 다시 읽어 항목마다 견줌 |
-| 실행: 닫기 | 실행: 등록 |
-| 사후 검사 | 등록 뒤 저장값 재검사 |
+작은 로컬 모델은 기본 질문에서 규칙 검사가 잡은 틀린 문구 5건 중 5건을 놓쳤다(12건 모두 "맞음"이라고 답함). 그래서 실행 여부는 규칙 검사가 정하고, 모델 값은 규칙 검사와 갈릴 때 사람 확인 표시(`needs_human`)를 붙이는 데만 쓴다.
 
-## 두 번째 판정기 (선택, 기본 꺼짐)
+기본 질문(`baseline`) 건별 결과. 모델 값은 noul(0.5 이상 = 맞음)이다.
 
-환경 변수 `SECOND_OPINION_BASE_URL`에 주소를 넣으면 독립 검사 단계에서 두 번째 판정기가 돈다. 두 번째 판정기는 `POST /v1/systemone` 꼴의 yes/no(noul) 질문 하나를 보낸다. 공식 문서에 따르면 Jev는 이 꼴을 쓰고, 로컬 구현 Kev·Laya도 같은 꼴을 낸다고 한다(문서 확인, 설치·실행은 하지 않았다).
+| 정비 요청 번호 | 판정 | 규칙 검사 | 모델 값 | 모델 답 | 갈림 |
+|---|---|---|---|---|---|
+| T-0023 | `hold` | 맞음 | 0.9887 | 맞음 | 같음 |
+| T-0024 | `close` | 틀림(`wrong_date`) | 0.9408 | 맞음 | 갈림 |
+| T-0025 | `close` | 틀림(`wrong_action`) | 0.9559 | 맞음 | 갈림 |
+| T-0028 | `close` | 맞음 | 0.9939 | 맞음 | 같음 |
+| T-0029 | `close` | 맞음 | 0.9823 | 맞음 | 같음 |
+| T-0030 | `close` | 틀림(`wrong_equipment`) | 0.8186 | 맞음 | 갈림 |
+| T-0031 | `close` | 틀림(`wrong_symptom`) | 0.9858 | 맞음 | 갈림 |
+| T-0033 | `hold` | 맞음 | 0.9931 | 맞음 | 같음 |
+| T-0034 | `close` | 맞음 | 0.9915 | 맞음 | 같음 |
+| T-0035 | `close` | 맞음 | 0.9950 | 맞음 | 같음 |
+| T-0037 | `close` | 틀림(`wrong_part`) | 0.8606 | 맞음 | 갈림 |
+| T-0039 | `close` | 맞음 | 0.9845 | 맞음 | 같음 |
 
-- 규칙 검사 결과는 바뀌지 않는다. 검사 결과에 참고 칸 `second_opinion`만 더한다.
-- 호출이 실패하면 참고 칸 값이 `None`이고 규칙 검사 결과는 그대로다.
-- 시험은 표준 라이브러리 가짜 로컬 서버로만 했다(`tests/test_second_opinion.py`). 실제 모델의 판정 결과는 이 저장소에 싣지 않았다.
-- 환경 변수: `SECOND_OPINION_BASE_URL`, `SECOND_OPINION_API_KEY`(선택), `SECOND_OPINION_MODEL`(선택, 기본 `jev-latest`).
+질문을 바꿔 본 시도:
+
+| 시도 | 바꾼 것 | 규칙과 같음 | 갈림 | 틀린 문구를 놓침 | 맞는 문구를 틀림으로 |
+|---|---|---|---|---|---|
+| `baseline` | 파이프라인 기본 질문 | 7 | 5 | 5 | 0 |
+| `field_pairs` | 칸마다 짝을 지은 state | 7 | 5 | 5 | 0 |
+| `criteria` | 기본 state에 criteria(true·false 뜻)를 더함 | 7 | 5 | 5 | 0 |
+| `two_lines` | state를 두 줄 글로 바꿈 | 9 | 3 | 3 | 0 |
+| `inverted` | 거꾸로 물음(예 = 어긋남) | 5 | 7 | 0 | 7 |
+
+`two_lines`를 기본 질문으로 바꾸지 않았다. 12건에 맞춰 고른 질문이라 다른 자료에서 나을 근거가 없다. 설치·띄우기·돌리는 차례는 `docs/second-opinion.md`에 있다. 켜는 법: 환경 변수 `SECOND_OPINION_BASE_URL`에 서버 주소를 넣는다.
+
+## 휴대폰 기록 폼 (Apps Script)
+
+휴대폰 기록 폼은 실제 구글 Apps Script 웹 앱으로 배포해 시험했다. [폼 열기](https://script.google.com/macros/s/AKfycbx17uKeWQpv5cXE3XMu-gQOOyE9j2nZi6fxAuN-b5HHlqjQCgpMewYnTci21-mdzrQr/exec)에서 한 줄을 보내면 [기록 시트(보기 전용)](https://docs.google.com/spreadsheets/d/1huj5yk9sZvJnyfIDpZOElpm0QVTmQuIIMi3KG2hd25k/edit)의 "기록" 탭에 한 줄이 더해진다. 공개 폼이라 시트 500줄, 하루 200건, 같은 내용 연속 제출을 막는다.
+
+- 글은 칸마다 500자까지다. `=`·`+`·`-`·`@`로 시작하는 글은 수식이 아니라 글자로 저장한다.
+- 코드와 배포 차례, 배포 시험 결과 표는 `apps-script/README.md`에 있다. 순수 함수 시험: `node --test apps-script/logic.test.js`(11개 통과).
+
+## 내보내기: 엑셀(Microsoft Graph)·Tableau
+
+두 스크립트는 파이프라인 결과를 사람이 보는 표로 옮긴다. 실행하려면 각 서비스 계정이 필요하다.
+
+- `scripts/export_to_excel_graph.py`: Microsoft Graph API로 OneDrive에 엑셀 통합 문서를 쓰고, 다시 읽어 행 수·칸 값을 대조한 뒤 보기 전용 링크를 만든다. 로그인은 기기 코드 흐름이다(화면에 뜬 주소에서 코드를 넣고 로그인). 개인 계정에서 통합 문서 API가 막히면 다 채운 `.xlsx`를 올리고 다시 내려받아 대조하는 방식으로 저절로 바꾼다.
+
+  ```bash
+  GRAPH_CLIENT_ID=<앱 등록의 클라이언트 ID> python scripts/export_to_excel_graph.py
+  ```
+
+- `scripts/export_tableau_data.py`: Tableau Public용 긴 꼴 CSV 네 개(재발, 어긋남, 파이프라인 단계, 닫는 문구 틀림)를 `build/tableau/`에 만든다. 시트 네 개와 대시보드 하나를 만드는 차례는 `docs/tableau-dashboard.md`에 있다.
+
+  ```bash
+  python scripts/export_tableau_data.py
+  ```
+
+- 요청 꼴·응답 처리는 전송을 갈아 끼운 시험으로 확인한다(`tests/test_export_graph.py`, `tests/test_export_tables.py`).
 
 ## 문서
 
 - `docs/manual.md`: 설치부터 MCP 클라이언트 연결까지 따라 하기
-- `docs/close-pipeline.md`: 흐름도, 단계별 입력·출력, 틀림 종류 5가지
+- `docs/close-pipeline.md`: 정비 기록 닫는 문구 파이프라인(흐름도, 단계별 입력·출력, 틀림 종류 5가지)
+- `docs/listing-pipeline.md`: 상품 정보 검수 판정 파이프라인(규칙표, 틀린 판정 6가지)
+- `docs/second-opinion.md`: 두 번째 판정기 설치·실행 기록
+- `docs/tableau-dashboard.md`: Tableau Public 대시보드 만드는 차례
 - `docs/ai-workflow.md`: 만드는 에이전트와 검사 에이전트를 나눈 방식, 지시문 견본
 - `docs/mcp-client-config.example.json`: MCP 클라이언트 설정 견본
-- `apps-script/`: 휴대폰 정비 기록 폼 예제. 배포해 시험하지 않았다. 순수 함수만 `node --test`로 시험했다(8개 통과).
 
 ## 만든 방식
 
 AI 에이전트가 코드를 썼다. 사람이 설계, 지시, 검증을 맡았다. 만드는 에이전트와 검사 에이전트를 나눴고, 검사 에이전트는 원자료를 직접 읽어 확인했다. 방식은 `docs/ai-workflow.md`에 있다.
-
-넣지 않은 것: 시각화 도구(Tableau)와 오피스 연동 API(Microsoft Graph) 사례는 이 저장소에 없다. 막대 그림 하나(`docs/media/recurrence.svg`)는 표준 라이브러리만으로 그렸다.
