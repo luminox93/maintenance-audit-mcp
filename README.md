@@ -41,7 +41,7 @@ python data/generate.py
 pytest
 ```
 
-파이썬 3.11 이상이 필요하다. 처음이라면 `docs/manual.md`를 따른다. 실행 결과: `pytest`는 47개 시험이 통과한다.
+파이썬 3.11 이상이 필요하다. 처음이라면 `docs/manual.md`를 따른다. 실행 결과: `pytest`는 51개 시험이 통과한다.
 
 ## 도구 6개 (모두 읽기 전용)
 

@@ -26,7 +26,7 @@ python data/generate.py
 pytest
 ```
 
-성공 표시: `47 passed`.
+성공 표시: `51 passed`.
 
 ## 4. 시연
 
