@@ -40,6 +40,29 @@ def format_close_text(equipment_id, symptom, action, part_id, performed_date):
     fields = (equipment_id, symptom, action, part_id or NO_PART_LABEL, performed_date)
     return CLOSE_TEXT_SEPARATOR.join(fields)
 
+# 판정·검사 파이프라인
+PIPELINE_BUILD_DIR = "build"
+PIPELINE_DB_NAME = "pipeline.db"
+PIPELINE_WITHOUT_CHECK_DB_NAME = "pipeline_without_check.db"
+CLOSE_TEXT_FIELD_COUNT = 5
+MALFORMED_CLOSE_TEXT = "malformed_text"
+VERDICT_CLOSE = "close"
+VERDICT_HOLD = "hold"
+
+# 두 번째 판정기(선택 기능, 기본 꺼짐). 주소 환경 변수가 있을 때만 호출한다.
+SECOND_OPINION_PATH = "/v1/systemone"
+SECOND_OPINION_URL_ENV = "SECOND_OPINION_BASE_URL"
+SECOND_OPINION_KEY_ENV = "SECOND_OPINION_API_KEY"
+SECOND_OPINION_MODEL_ENV = "SECOND_OPINION_MODEL"
+SECOND_OPINION_DEFAULT_MODEL = "jev-latest"
+SECOND_OPINION_QUESTION = "agrees"
+SECOND_OPINION_YES_THRESHOLD = 0.5
+SECOND_OPINION_TIMEOUT_SECONDS = 10
+SECOND_OPINION_INSTRUCTIONS = (
+    "Does the closing text agree with the record in `state` for equipment, "
+    "symptom, action, part, and date?"
+)
+
 # MCP 서버(만들기 약속 6절)
 SERVER_NAME = "maintenance-audit"
 RECURRENCE_WINDOW_MIN_DAYS = 1

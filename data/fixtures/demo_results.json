@@ -1,0 +1,438 @@
+{
+  "seed": 20250101,
+  "as_of": "2025-03-31",
+  "counts": {
+    "equipment": 10,
+    "maintenance_request": 40,
+    "part": 15,
+    "maintenance_record": 60,
+    "correction": 3,
+    "part_movement": 35,
+    "part_request": 12,
+    "close_draft": 12,
+    "sheet_row": 60
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": "R-003 장비는 어떤 정비를 받았나?",
+      "tool": "robot_history",
+      "params": {
+        "equipment_id": "R-003"
+      },
+      "result": {
+        "count": 7,
+        "rows": [
+          {
+            "request_id": "T-0001",
+            "opened_at": "2025-01-04T09:39:00",
+            "symptom": "센서 오류",
+            "status": "closed",
+            "performed_at": "2025-01-04T10:39:00",
+            "action": "센서 오류 점검",
+            "part_id": null,
+            "closed_at": "2025-01-05T15:19:00"
+          },
+          {
+            "request_id": "T-0001",
+            "opened_at": "2025-01-04T09:39:00",
+            "symptom": "센서 오류",
+            "status": "closed",
+            "performed_at": "2025-01-05T13:19:00",
+            "action": "센서 교체",
+            "part_id": "P-004",
+            "closed_at": "2025-01-05T15:19:00"
+          },
+          {
+            "request_id": "T-0002",
+            "opened_at": "2025-01-05T11:43:00",
+            "symptom": "통신 끊김",
+            "status": "closed",
+            "performed_at": "2025-01-06T14:37:00",
+            "action": "안테나 교체",
+            "part_id": "P-008",
+            "closed_at": "2025-01-06T16:37:00"
+          },
+          {
+            "request_id": "T-0008",
+            "opened_at": "2025-01-25T09:44:00",
+            "symptom": "바퀴 소음",
+            "status": "closed",
+            "performed_at": "2025-01-25T10:44:00",
+            "action": "바퀴 소음 점검",
+            "part_id": null,
+            "closed_at": "2025-01-26T17:40:00"
+          },
+          {
+            "request_id": "T-0008",
+            "opened_at": "2025-01-25T09:44:00",
+            "symptom": "바퀴 소음",
+            "status": "closed",
+            "performed_at": "2025-01-26T15:40:00",
+            "action": "바퀴 모터 교체",
+            "part_id": "P-007",
+            "closed_at": "2025-01-26T17:40:00"
+          },
+          {
+            "request_id": "T-0013",
+            "opened_at": "2025-02-02T08:17:00",
+            "symptom": "배터리 저하",
+            "status": "closed",
+            "performed_at": "2025-02-02T09:17:00",
+            "action": "배터리 저하 점검",
+            "part_id": null,
+            "closed_at": "2025-02-03T16:56:00"
+          },
+          {
+            "request_id": "T-0013",
+            "opened_at": "2025-02-02T08:17:00",
+            "symptom": "배터리 저하",
+            "status": "closed",
+            "performed_at": "2025-02-03T14:56:00",
+            "action": "배터리 완전 충전",
+            "part_id": null,
+            "closed_at": "2025-02-03T16:56:00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2",
+      "question": "P-007 부품은 지금 어디에 있나?",
+      "tool": "part_location",
+      "params": {
+        "part_id": "P-007"
+      },
+      "result": {
+        "count": 1,
+        "rows": [
+          {
+            "part_id": "P-007",
+            "part_name": "바퀴 모터",
+            "location": "장비 장착",
+            "equipment_id": "R-003",
+            "moved_at": "2025-01-26T15:40:00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3",
+      "question": "아직 열린 정비 요청은 무엇이고 닫는 문구 초안이 있나?",
+      "tool": "open_issues",
+      "params": {},
+      "result": {
+        "count": 16,
+        "rows": [
+          {
+            "request_id": "T-0021",
+            "equipment_id": "R-010",
+            "opened_at": "2025-03-06T08:39:00",
+            "symptom": "배터리 저하",
+            "has_draft": false
+          },
+          {
+            "request_id": "T-0023",
+            "equipment_id": "R-007",
+            "opened_at": "2025-03-06T11:59:00",
+            "symptom": "바퀴 소음",
+            "has_draft": true
+          },
+          {
+            "request_id": "T-0024",
+            "equipment_id": "R-006",
+            "opened_at": "2025-03-07T08:58:00",
+            "symptom": "통신 끊김",
+            "has_draft": true
+          },
+          {
+            "request_id": "T-0025",
+            "equipment_id": "R-007",
+            "opened_at": "2025-03-07T11:19:00",
+            "symptom": "배터리 저하",
+            "has_draft": true
+          },
+          {
+            "request_id": "T-0028",
+            "equipment_id": "R-005",
+            "opened_at": "2025-03-12T11:30:00",
+            "symptom": "센서 오류",
+            "has_draft": true
+          },
+          {
+            "request_id": "T-0029",
+            "equipment_id": "R-008",
+            "opened_at": "2025-03-13T08:41:00",
+            "symptom": "센서 오류",
+            "has_draft": true
+          },
+          {
+            "request_id": "T-0030",
+            "equipment_id": "R-008",
+            "opened_at": "2025-03-13T09:27:00",
+            "symptom": "바퀴 소음",
+            "has_draft": true
+          },
+          {
+            "request_id": "T-0031",
+            "equipment_id": "R-006",
+            "opened_at": "2025-03-15T08:23:00",
+            "symptom": "벨트 마모",
+            "has_draft": true
+          },
+          {
+            "request_id": "T-0033",
+            "equipment_id": "R-004",
+            "opened_at": "2025-03-15T09:50:00",
+            "symptom": "센서 오류",
+            "has_draft": true
+          },
+          {
+            "request_id": "T-0034",
+            "equipment_id": "R-002",
+            "opened_at": "2025-03-17T10:36:00",
+            "symptom": "통신 끊김",
+            "has_draft": true
+          },
+          {
+            "request_id": "T-0035",
+            "equipment_id": "R-006",
+            "opened_at": "2025-03-19T09:24:00",
+            "symptom": "충전 실패",
+            "has_draft": true
+          },
+          {
+            "request_id": "T-0036",
+            "equipment_id": "R-001",
+            "opened_at": "2025-03-22T10:52:00",
+            "symptom": "센서 오류",
+            "has_draft": false
+          },
+          {
+            "request_id": "T-0037",
+            "equipment_id": "R-008",
+            "opened_at": "2025-03-24T08:14:00",
+            "symptom": "배터리 저하",
+            "has_draft": true
+          },
+          {
+            "request_id": "T-0038",
+            "equipment_id": "R-010",
+            "opened_at": "2025-03-26T09:12:00",
+            "symptom": "벨트 마모",
+            "has_draft": false
+          },
+          {
+            "request_id": "T-0039",
+            "equipment_id": "R-001",
+            "opened_at": "2025-03-26T11:01:00",
+            "symptom": "배터리 저하",
+            "has_draft": true
+          },
+          {
+            "request_id": "T-0040",
+            "equipment_id": "R-004",
+            "opened_at": "2025-03-26T11:44:00",
+            "symptom": "벨트 마모",
+            "has_draft": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "q4",
+      "question": "정비 뒤 10일 안에 같은 증상이 다시 생긴 장비는?",
+      "tool": "recurrence_check",
+      "params": {
+        "window_days": 10
+      },
+      "result": {
+        "count": 4,
+        "rows": [
+          {
+            "equipment_id": "R-001",
+            "symptom": "바퀴 소음",
+            "first_request_id": "T-0005",
+            "next_request_id": "T-0007",
+            "first_performed_at": "2025-01-20T15:23:00",
+            "next_opened_at": "2025-01-25T09:36:00",
+            "gap_days": 4.8
+          },
+          {
+            "equipment_id": "R-004",
+            "symptom": "바퀴 소음",
+            "first_request_id": "T-0012",
+            "next_request_id": "T-0016",
+            "first_performed_at": "2025-02-01T14:10:00",
+            "next_opened_at": "2025-02-07T10:58:00",
+            "gap_days": 5.9
+          },
+          {
+            "equipment_id": "R-004",
+            "symptom": "센서 오류",
+            "first_request_id": "T-0026",
+            "next_request_id": "T-0033",
+            "first_performed_at": "2025-03-11T14:00:00",
+            "next_opened_at": "2025-03-15T09:50:00",
+            "gap_days": 3.8
+          },
+          {
+            "equipment_id": "R-010",
+            "symptom": "센서 오류",
+            "first_request_id": "T-0018",
+            "next_request_id": "T-0019",
+            "first_performed_at": "2025-02-16T15:34:00",
+            "next_opened_at": "2025-02-19T11:06:00",
+            "gap_days": 2.8
+          }
+        ]
+      }
+    },
+    {
+      "id": "q5",
+      "question": "정비 시트와 정비 요청이 어긋난 곳은?",
+      "tool": "find_mismatch",
+      "params": {},
+      "result": {
+        "count": 8,
+        "rows": [
+          {
+            "kind": "equipment_mismatch",
+            "row_no": 7,
+            "request_id": "T-0006",
+            "sheet_value": "R-009",
+            "request_value": "R-005"
+          },
+          {
+            "kind": "equipment_mismatch",
+            "row_no": 37,
+            "request_id": "T-0022",
+            "sheet_value": "R-001",
+            "request_value": "R-004"
+          },
+          {
+            "kind": "missing_in_sheet",
+            "row_no": null,
+            "request_id": "T-0011",
+            "sheet_value": null,
+            "request_value": "R-005"
+          },
+          {
+            "kind": "missing_in_sheet",
+            "row_no": null,
+            "request_id": "T-0032",
+            "sheet_value": null,
+            "request_value": "R-009"
+          },
+          {
+            "kind": "status_mismatch",
+            "row_no": 25,
+            "request_id": "T-0015",
+            "sheet_value": "open",
+            "request_value": "closed"
+          },
+          {
+            "kind": "status_mismatch",
+            "row_no": 28,
+            "request_id": "T-0017",
+            "sheet_value": "open",
+            "request_value": "closed"
+          },
+          {
+            "kind": "unknown_request",
+            "row_no": 19,
+            "request_id": "T-0047",
+            "sheet_value": "T-0047",
+            "request_value": null
+          },
+          {
+            "kind": "unknown_request",
+            "row_no": 26,
+            "request_id": "T-0058",
+            "sheet_value": "T-0058",
+            "request_value": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "q6",
+      "question": "2025-03-31까지 받지 못한 부품 신청은?",
+      "tool": "waiting_parts",
+      "params": {
+        "as_of": "2025-03-31"
+      },
+      "result": {
+        "count": 4,
+        "rows": [
+          {
+            "request_no": "PR-0007",
+            "part_id": "P-011",
+            "part_name": "배터리",
+            "request_id": "T-0021",
+            "equipment_id": "R-010",
+            "requested_at": "2025-03-06T09:39:00",
+            "status": "shipped",
+            "waiting_days": 25
+          },
+          {
+            "request_no": "PR-0009",
+            "part_id": "P-002",
+            "part_name": "바퀴 모터",
+            "request_id": "T-0023",
+            "equipment_id": "R-007",
+            "requested_at": "2025-03-06T12:59:00",
+            "status": "requested",
+            "waiting_days": 25
+          },
+          {
+            "request_no": "PR-0011",
+            "part_id": "P-009",
+            "part_name": "센서",
+            "request_id": "T-0036",
+            "equipment_id": "R-001",
+            "requested_at": "2025-03-22T11:52:00",
+            "status": "requested",
+            "waiting_days": 9
+          },
+          {
+            "request_no": "PR-0012",
+            "part_id": "P-010",
+            "part_name": "벨트",
+            "request_id": "T-0038",
+            "equipment_id": "R-010",
+            "requested_at": "2025-03-26T10:12:00",
+            "status": "shipped",
+            "waiting_days": 5
+          }
+        ]
+      }
+    }
+  ],
+  "pipeline": {
+    "drafts": 12,
+    "judge": {
+      "close": 10,
+      "hold": 2
+    },
+    "check": {
+      "passed": 5,
+      "failed": 5,
+      "failures_by_kind": {
+        "wrong_action": 1,
+        "wrong_date": 1,
+        "wrong_equipment": 1,
+        "wrong_part": 1,
+        "wrong_symptom": 1
+      }
+    },
+    "executed": 5,
+    "post_check": {
+      "wrong_executions": 0
+    },
+    "without_check": {
+      "executed": 10,
+      "wrong_executions": 5
+    }
+  }
+}
