@@ -1,0 +1,127 @@
+{
+  "seed": 20250101,
+  "counts": {
+    "equipment": 10,
+    "maintenance_request": 40,
+    "part": 15,
+    "maintenance_record": 60,
+    "correction": 3,
+    "part_movement": 35,
+    "part_request": 12,
+    "close_draft": 12,
+    "sheet_row": 60
+  },
+  "mismatches": [
+    {
+      "kind": "equipment_mismatch",
+      "row_no": 7,
+      "request_id": "T-0006"
+    },
+    {
+      "kind": "equipment_mismatch",
+      "row_no": 37,
+      "request_id": "T-0022"
+    },
+    {
+      "kind": "missing_in_sheet",
+      "row_no": null,
+      "request_id": "T-0011"
+    },
+    {
+      "kind": "missing_in_sheet",
+      "row_no": null,
+      "request_id": "T-0032"
+    },
+    {
+      "kind": "status_mismatch",
+      "row_no": 25,
+      "request_id": "T-0015"
+    },
+    {
+      "kind": "status_mismatch",
+      "row_no": 28,
+      "request_id": "T-0017"
+    },
+    {
+      "kind": "unknown_request",
+      "row_no": 19,
+      "request_id": "T-0047"
+    },
+    {
+      "kind": "unknown_request",
+      "row_no": 26,
+      "request_id": "T-0058"
+    }
+  ],
+  "wrong_close_texts": [
+    {
+      "request_id": "T-0024",
+      "kind": "wrong_date"
+    },
+    {
+      "request_id": "T-0025",
+      "kind": "wrong_action"
+    },
+    {
+      "request_id": "T-0030",
+      "kind": "wrong_equipment"
+    },
+    {
+      "request_id": "T-0031",
+      "kind": "wrong_symptom"
+    },
+    {
+      "request_id": "T-0037",
+      "kind": "wrong_part"
+    }
+  ],
+  "judge_holds": [
+    {
+      "request_id": "T-0033",
+      "reason": "recurrence"
+    },
+    {
+      "request_id": "T-0023",
+      "reason": "waiting_part"
+    }
+  ],
+  "recurrences": [
+    {
+      "first_request_id": "T-0005",
+      "next_request_id": "T-0007"
+    },
+    {
+      "first_request_id": "T-0012",
+      "next_request_id": "T-0016"
+    },
+    {
+      "first_request_id": "T-0018",
+      "next_request_id": "T-0019"
+    },
+    {
+      "first_request_id": "T-0026",
+      "next_request_id": "T-0033"
+    }
+  ],
+  "corrections": [
+    {
+      "record_id": 6,
+      "field": "performed_at"
+    },
+    {
+      "record_id": 21,
+      "field": "action"
+    },
+    {
+      "record_id": 46,
+      "field": "part_id"
+    }
+  ],
+  "waiting_part_requests": [
+    "PR-0007",
+    "PR-0009",
+    "PR-0011",
+    "PR-0012"
+  ],
+  "correction_dependent_draft": "T-0029"
+}
