@@ -21,6 +21,7 @@ SCRIPT_PATHS = tuple(PAGE_DIR / "js" / name for name in (
 RESULTS_PATH = REPO_ROOT / "data" / "fixtures" / "demo_results.json"
 LISTING_RESULTS_PATH = REPO_ROOT / "data" / "fixtures" / "listing" / "demo_results.json"
 SECOND_OPINION_PATH = REPO_ROOT / "data" / "fixtures" / "second_opinion_results.json"
+SECOND_OPINION_JEV_PATH = REPO_ROOT / "data" / "fixtures" / "second_opinion_results_jev.json"
 OUTPUT_PATH = REPO_ROOT / "docs" / "index.html"
 
 # 페이지 안에 넣을 저장소 파일: 도구·파이프라인·생성기가 쓰는 꾸러미만 넣는다.
@@ -41,6 +42,7 @@ SCRIPT_MARK = "/*__SCRIPT__*/"
 DATA_MARK = "__DEMO_DATA__"
 LISTING_DATA_MARK = "__LISTING_DATA__"
 OPINION_MARK = "__SECOND_OPINION_DATA__"
+OPINION_JEV_MARK = "__SECOND_OPINION_JEV__"
 FILES_MARK = "__REPO_FILES__"
 
 
@@ -82,6 +84,15 @@ def _read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def jev_comparison(data):
+    """유료 Jev 결과에서 7절 비교 한 줄에 쓸 값만 뽑는다(건별 값은 문서에 있다)."""
+    return {"request_model": data["conditions"]["request_model"],
+            "drafts": data["conditions"]["drafts"],
+            "attempts": [{"id": a["id"], "agree_with_rule": a["summary"]["agree_with_rule"],
+                          "disagree_with_rule": a["summary"]["disagree_with_rule"]}
+                         for a in data["attempts"]]}
+
+
 def build_page():
     page = TEMPLATE_PATH.read_text(encoding="utf-8")
     page = replace_once(page, STYLE_MARK, _joined(STYLE_PATHS))
@@ -89,6 +100,8 @@ def build_page():
     page = replace_once(page, DATA_MARK, embed_json(_read_json(RESULTS_PATH)))
     page = replace_once(page, LISTING_DATA_MARK, embed_json(_read_json(LISTING_RESULTS_PATH)))
     page = replace_once(page, OPINION_MARK, embed_json(_read_json(SECOND_OPINION_PATH), indent=None))
+    page = replace_once(page, OPINION_JEV_MARK,
+                        embed_json(jev_comparison(_read_json(SECOND_OPINION_JEV_PATH)), indent=None))
     page = replace_once(page, FILES_MARK, embed_json(repo_files(), indent=None))
     return page
 

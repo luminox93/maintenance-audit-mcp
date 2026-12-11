@@ -188,7 +188,7 @@ def run_online(chrome, fixtures, shots):
         check_pipeline(c, results, planted)
         check_listing(c, *fixtures["listing"])
         c.act([("click", "#pipeline-run")], "#pipeline-live")
-    check_second_opinion(c, fixtures["opinion"])
+    check_second_opinion(c, fixtures["opinion"], fixtures["opinion_jev"])
     errors = chrome.errors(session)
     c.expect("콘솔 오류 0", not errors, "; ".join(errors))
     if shots:
@@ -224,7 +224,8 @@ def main(argv=None):
     read = lambda path: json.loads((FIXTURES / path).read_text(encoding="utf-8"))  # noqa: E731
     fixtures = {"maintenance": (read("demo_results.json"), read("planted.json")),
                 "listing": (read("listing/demo_results.json"), read("listing/planted.json")),
-                "opinion": read("second_opinion_results.json")}
+                "opinion": read("second_opinion_results.json"),
+                "opinion_jev": read("second_opinion_results_jev.json")}
     if args.shots:
         args.shots.mkdir(parents=True, exist_ok=True)
     print(f"페이지 크기: {PAGE_PATH.stat().st_size} 바이트")

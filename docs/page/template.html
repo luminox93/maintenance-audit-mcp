@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>정비 기록 감사 MCP 데모</title>
+<title>운영 기록 감사 MCP: 정비 기록과 상품 정보 검수</title>
 <style>
 /*__STYLE__*/
 </style>
@@ -13,7 +13,7 @@
 <main>
 <header>
   <p class="kicker">포트폴리오 데모 · 정적 페이지 · 브라우저 안 실행</p>
-  <h1>정비 기록 감사 MCP</h1>
+  <h1>운영 기록 감사 MCP: 정비 기록과 상품 정보 검수</h1>
   <p class="notice" role="note"><strong>가짜 데이터 예제.</strong> 두 분야의 장비·상품·요청·날짜는 모두 seed 값 <span data-bind="seed"></span>으로 만든 가짜 자료다. 실제 현장 자료가 아니다.</p>
   <ol class="summary">
     <li>두 분야(정비 기록, 상품 정보 검수)의 가짜 자료를 SQLite에 넣고, 한 MCP 서버의 읽기 전용 도구 12개(분야마다 6개)로 질문에 답한다.</li>
@@ -119,6 +119,7 @@
 <section id="second-opinion" aria-labelledby="second-title">
   <h2 id="second-title">7. 두 번째 판정기: 로컬 모델 실제 실행 결과</h2>
   <ul id="opinion-summary" class="plain"></ul>
+  <p id="opinion-jev"><span id="opinion-jev-text"></span> 건별 표와 비용은 <a href="https://github.com/luminox93/maintenance-audit-mcp/blob/main/docs/second-opinion.md">docs/second-opinion.md</a> 6절에 있다.</p>
   <p class="aside">켜는 법: 환경 변수 <code>SECOND_OPINION_BASE_URL</code>에 판정 서버 주소를 넣는다. 켜지면 독립 검사 결과마다 “문구가 원자료와 맞는가”를 묻고, 규칙 검사와 다르면 사람 확인 표시만 붙인다. 통과·걸림은 바꾸지 않는다. 아래 표는 <code>data/fixtures/second_opinion_results.json</code>의 값 그대로다.</p>
   <h3>기본 질문 건별 결과 (정비 기록 닫는 문구 초안)</h3>
   <div class="scroll"><table id="opinion-cases"></table></div>
@@ -144,6 +145,7 @@ python scripts/demo_client.py</code></pre>
 <script id="demo-data" type="application/json">__DEMO_DATA__</script>
 <script id="demo-data-listing" type="application/json">__LISTING_DATA__</script>
 <script id="second-opinion-data" type="application/json">__SECOND_OPINION_DATA__</script>
+<script id="second-opinion-jev" type="application/json">__SECOND_OPINION_JEV__</script>
 <script id="repo-files" type="application/json">__REPO_FILES__</script>
 <script>
 /*__SCRIPT__*/

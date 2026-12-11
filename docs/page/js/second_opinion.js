@@ -56,11 +56,20 @@
       }));
   }
 
+  function renderJev(jev) {
+    var parts = jev.attempts.map(function (a) { return a.id + " 규칙과 같음 " + a.agree_with_rule; });
+    var allAgree = jev.attempts.every(function (a) { return a.disagree_with_rule === 0; });
+    D.byId("opinion-jev-text").textContent = "같은 초안 " + jev.drafts + "건을 유료 모델 Jev(" + jev.request_model +
+      ", OpenRouter)에 같은 시도 다섯 가지로 물었다: " + parts.join(", ") + "." +
+      (allAgree ? " 모든 시도에서 Jev 답이 규칙 검사와 같았다(틀린 문구를 놓친 건 0)." : "");
+  }
+
   D.initSecondOpinion = function () {
     var data = JSON.parse(D.byId("second-opinion-data").textContent);
     var base = data.attempts.filter(function (a) { return a.id === "baseline"; })[0];
     renderSummary(data, base);
     renderCases(base, data.conditions.yes_threshold);
     renderAttempts(data.attempts);
+    renderJev(JSON.parse(D.byId("second-opinion-jev").textContent));
   };
 })(Demo);
