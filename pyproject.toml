@@ -17,3 +17,6 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# 헤드리스 크롬·인터넷이 필요한 확인은 기본 실행에서 뺀다. 직접 돌리기: pytest -m browser
+addopts = "-m 'not browser'"
+markers = ["browser: 헤드리스 크롬과 고정한 Pyodide 주소가 필요한 끝에서 끝 확인"]
