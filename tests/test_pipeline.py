@@ -2,8 +2,9 @@
 
 import pytest
 
-from maintenance_audit.constants import VERDICT_CLOSE
+from maintenance_audit.constants import CLOSE_TEXT_SEPARATOR, VERDICT_CLOSE
 from maintenance_audit.pipeline.check import check
+from maintenance_audit.pipeline.close_text import expected_fields
 from maintenance_audit.pipeline.judge import judge
 from maintenance_audit.pipeline.run import run_pipeline
 
@@ -44,9 +45,12 @@ def test_check_catches_every_planted_wrong_text(generated, decisions, planted):
     assert planted["correction_dependent_draft"] in passed
 
 
-def test_check_ignores_draft_text_in_decisions(generated, decisions, planted):
-    """검사는 판정 결과의 문구를 믿지 않는다. 판정 쪽 문구를 고쳐 넣어도 원자료 기준으로 실패한다."""
-    wrong_id = planted["wrong_close_texts"][0]["request_id"]
-    forged = [dict(d, draft_text="") if d["request_id"] == wrong_id else d for d in decisions]
+def test_check_ignores_draft_text_in_decisions(generated, conn, decisions, planted):
+    """검사는 판정 결과의 문구를 믿지 않는다. 판정 쪽에 맞는 문구를 넣어도 원자료(close_draft) 기준으로 실패한다."""
+    wrong = planted["wrong_close_texts"][0]
+    correct_text = CLOSE_TEXT_SEPARATOR.join(expected_fields(conn, wrong["request_id"]))
+    forged = [dict(d, draft_text=correct_text) if d["request_id"] == wrong["request_id"] else d
+              for d in decisions]
     results = {r["request_id"]: r for r in check(generated["db"], forged, opinion=False)}
-    assert not results[wrong_id]["passed"]
+    assert not results[wrong["request_id"]]["passed"]
+    assert results[wrong["request_id"]]["failures"] == [wrong["kind"]]
