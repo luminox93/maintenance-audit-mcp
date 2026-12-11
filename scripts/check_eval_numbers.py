@@ -2,7 +2,7 @@
 
 사용: python scripts/check_eval_numbers.py   (어긋남이 있으면 줄마다 찍고 1로 끝난다)
 - 비율은 건수(분자/분모)에서 한 번만 반올림한 글자(metrics.percent_text)와 같아야 한다.
-- 표는 칸마다, 본문 문장은 아래 CLAIMS로 본다. 두 문서의 '숫자%' 가운데 어느 확인에도 들지 않은 것이 있으면 실패다.
+- 표(2·4~10절)는 칸마다, 본문 문장의 비율은 check_eval_claims.py, 건수는 check_eval_counts.py로 본다. 두 문서의 '숫자%' 가운데 어느 확인에도 들지 않은 것이 있으면 실패다.
 - 페이지 8절의 비율은 check_demo_eval.py가 같은 방식으로 본다.
 """
 
@@ -25,7 +25,7 @@ JUDGES = ("strict", "normalized", "laya:baseline", "laya:two_lines", "jev:baseli
 MODEL_JUDGES = JUDGES[2:]
 DIFFICULTY = {"쉬움": "easy", "보통": "medium", "어려움": "hard"}
 SWEEP_ROWS = (0.2, 0.3, 0.5, 0.7, 0.9)
-PARTIAL_TABLES = {(8, 0)}   # 갈림 표는 규칙 > 모델 묶음 8개 가운데 6개만 싣는다
+PARTIAL_TABLES = {(8, 0), (9, 0)}   # 갈림 표는 묶음 8개 중 6개, 짜임 표는 16줄 중 6줄만 싣는다
 PERCENT_RE = re.compile(r"\d+(?:\.\d+)?%")
 FRACTION_RE = re.compile(r"(\d+(?:\.\d)?%) ?\((\d+)/(\d+)\)")
 # 결과 파일로 다시 셀 수 없는 수: 까닭을 함께 적는다.
@@ -38,12 +38,13 @@ P = metrics.percent_text
 
 
 def _load():
-    cases = [c for c in load_cases(DATA / "cases.jsonl") if c["split"] == "eval"]
+    all_cases = load_cases(DATA / "cases.jsonl")
+    cases = [c for c in all_cases if c["split"] == "eval"]
     results = {}
     for path in sorted(DATA.glob("results_*.json")):
         result = json.loads(path.read_text(encoding="utf-8"))
         results[result["judge"]] = result
-    return cases, results, summarize(cases, results)
+    return all_cases, cases, results, summarize(cases, results)
 
 
 def _preds(results, cases, name, threshold=SECOND_OPINION_YES_THRESHOLD):
@@ -81,7 +82,7 @@ def _sections(text):
     return {n: [t[1:] for t in tables] for n, tables in out.items()}   # 머리 줄 뺌
 
 
-def expected_rows(cases, results, s):
+def expected_rows(all_cases, cases, results, s):
     """절 번호 → 표 차례 → {첫 칸: 칸 목록}."""
     j = s["judges"]
     t4 = {}
@@ -113,19 +114,21 @@ def expected_rows(cases, results, s):
         t7b[str(th)] = [str(th)] + [f"{_recall(r)} / {_false(r)}" for r in rows]
     t8 = {pair: [pair] + [str(d[k]) for k in ("both_judged", "disagree", "rule_right", "model_right", "ambiguous")]
           for pair, d in s["disagreements"].items()}
-    return {4: [t4], 5: [t5], 6: [t6a, t6b], 7: [t7a, t7b], 8: [t8]}
+    counts = _counts_module()
+    return {2: [counts.truth_table(all_cases)], 4: [t4], 5: [t5], 6: [t6a, t6b], 7: [t7a, t7b], 8: [t8],
+            9: [counts.cascade_table(s)], 10: [counts.cost_table(results)]}
 
 
-def check_tables(text, cases, results, s, problems):
+def check_tables(text, all_cases, cases, results, s, problems):
     """표 칸을 견주고, 확인한 줄 번호를 돌려준다."""
     covered = set()
     found = _sections(text)
-    for number, tables in expected_rows(cases, results, s).items():
+    for number, tables in expected_rows(all_cases, cases, results, s).items():
         for order, want in enumerate(tables):
             got = found.get(number, [])
             rows = got[order] if order < len(got) else []
             for index, cells in rows:
-                key = cells[0]
+                key = cells[0] if cells[0] in want else " ".join(cells[:2])   # 9절은 첫 두 칸이 열쇠
                 if key not in want:
                     problems.append(f"evaluation.md {index}줄: 다시 센 값에 없는 행 '{key}'")
                 elif cells != want[key]:
@@ -136,9 +139,16 @@ def check_tables(text, cases, results, s, problems):
     return covered
 
 
-def _claims(cases, results, s):
+def _counts_module():
+    import check_eval_counts   # 건수 문장과 2·9·10절 표(이 파일을 250줄 아래로 두려고 나눔)
+    return check_eval_counts
+
+
+def _claims(all_cases, cases, results, s):
     from check_eval_claims import claims   # 본문 문장 목록(이 파일을 250줄 아래로 두려고 나눔)
-    return claims(cases, results, s, _preds)
+    doc, readme = claims(cases, results, s, _preds)
+    count_doc, count_readme = _counts_module().count_claims(all_cases, cases, results, s)
+    return doc + count_doc, readme + count_readme
 
 
 def check_text(name, text, claim_list, covered_lines, problems):
@@ -162,11 +172,11 @@ def check_text(name, text, claim_list, covered_lines, problems):
 
 
 def check_all():
-    cases, results, s = _load()
+    all_cases, cases, results, s = _load()
     problems = []
     doc, readme = DOC.read_text(encoding="utf-8"), README.read_text(encoding="utf-8")
-    covered = check_tables(doc, cases, results, s, problems)
-    doc_claims, readme_claims = _claims(cases, results, s)
+    covered = check_tables(doc, all_cases, cases, results, s, problems)
+    doc_claims, readme_claims = _claims(all_cases, cases, results, s)
     check_text("evaluation.md", doc, doc_claims, covered, problems)
     check_text("README.md", readme, readme_claims, set(), problems)
     return problems
