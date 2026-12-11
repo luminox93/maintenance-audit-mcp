@@ -17,9 +17,13 @@ def _draft_text(conn, request_id):
     return rows[0]["draft_text"] if rows else None
 
 
+def second_opinion_state(conn, request_id, text):
+    """두 번째 판정기에 넘길 state: 닫는 문구와 원자료에서 다시 읽은 맞는 값."""
+    return {"close_text": text, "record": expected_state(conn, request_id)}
+
+
 def _with_second_opinion(conn, result, text, opinion):
-    state = expected_state(conn, result["request_id"])
-    noul = opinion.ask({"close_text": text, "record": state})
+    noul = opinion.ask(second_opinion_state(conn, result["request_id"], text))
     agrees = None if noul is None else noul >= opinion.threshold
     result["second_opinion"] = {
         "noul": noul,

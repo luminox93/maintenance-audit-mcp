@@ -23,34 +23,46 @@ from ..constants import (
 )
 
 
-def build_request_body(model, state, instructions):
-    return {
-        "model": model,
-        "state": state,
-        "questions": {
-            SECOND_OPINION_QUESTION: {"type": "noul", "instructions": instructions},
-        },
-    }
+def build_request_body(model, state, instructions, criteria=None):
+    question = {"type": "noul", "instructions": instructions}
+    if criteria:
+        question["criteria"] = criteria
+    return {"model": model, "state": state,
+            "questions": {SECOND_OPINION_QUESTION: question}}
 
 
-def ask_noul(base_url, api_key, model, state, instructions,
-             timeout=SECOND_OPINION_TIMEOUT_SECONDS):
-    """yes일 확률(0~1)을 돌려준다. 실패하면 None."""
-    body = json.dumps(build_request_body(model, state, instructions)).encode("utf-8")
+def post_systemone(base_url, api_key, body, timeout=SECOND_OPINION_TIMEOUT_SECONDS):
+    """요청 본문을 보내고 응답 JSON 전체를 돌려준다. 실패하면 None."""
     headers = {"Content-Type": "application/json"}
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"
     request = urllib.request.Request(base_url.rstrip("/") + SECOND_OPINION_PATH,
-                                     data=body, headers=headers, method="POST")
+                                     data=json.dumps(body).encode("utf-8"),
+                                     headers=headers, method="POST")
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
             payload = json.loads(response.read().decode("utf-8"))
+    except (urllib.error.URLError, OSError, ValueError):
+        return None
+    return payload if isinstance(payload, dict) else None
+
+
+def read_noul(payload):
+    """응답에서 noul 값(0~1)을 읽는다. 꼴이 틀리면 None."""
+    try:
         value = payload["answers"][SECOND_OPINION_QUESTION]["noul"]
-    except (urllib.error.URLError, OSError, ValueError, KeyError, TypeError):
+    except (KeyError, TypeError):
         return None
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return None
     return float(value) if 0.0 <= value <= 1.0 else None
+
+
+def ask_noul(base_url, api_key, model, state, instructions,
+             timeout=SECOND_OPINION_TIMEOUT_SECONDS, criteria=None):
+    """yes일 확률(0~1)을 돌려준다. 실패하면 None."""
+    body = build_request_body(model, state, instructions, criteria)
+    return read_noul(post_systemone(base_url, api_key, body, timeout))
 
 
 @dataclass(frozen=True)
