@@ -173,5 +173,5 @@ SECOND_OPINION_BASE_URL=https://openrouter.ai/api SECOND_OPINION_MODEL=typesafe/
 ```
 
 - 끝점 경로가 다른 공급처는 `--path`(파이프라인은 환경 변수 `SECOND_OPINION_PATH`)로 바꾼다. 기본은 `/v1/systemone`이다.
-- 결과 파일은 시도마다 `detection`(잡은 수·잘못 잡은 수)과 `measure`(요청 수·걸린 시간 중앙값·입력 토큰·비용)를 더 담는다.
+- 결과 파일은 시도마다 `detection`(잡은 수·잘못 잡은 수)과 `measure`(요청 수·걸린 시간 중앙값·입력 토큰·비용 `cost_micro_usd`, 백만분의 1달러 단위)를 더 담는다.
 - 다시 돌리면 값이 소수 둘째 자리에서 조금 달라진다(위 "값이 흔들린 건"). 걸린 시간도 매번 다르다.

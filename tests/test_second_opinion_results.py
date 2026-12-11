@@ -1,4 +1,6 @@
-"""실제 모델로 돌린 결과 파일(second_opinion_results.json)의 꼴과 요약 수를 건별 값과 대조한다.
+"""실제 모델로 돌린 결과 파일의 꼴과 요약 수를 건별 값과 대조한다.
+
+대상: 로컬 Laya(second_opinion_results.json), OpenRouter Jev(second_opinion_results_jev.json).
 
 결과 파일은 사람이 실제 서버로 만든 기록이다. 요약 수를 손으로 고치거나 건별 값과
 어긋나게 바꾸면 이 시험이 잡는다.
@@ -14,7 +16,9 @@ from maintenance_audit.constants import SECOND_OPINION_PATH, SECOND_OPINION_QUES
 from maintenance_audit.pipeline.second_opinion import build_request_body
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULTS_PATH = ROOT / "data" / "fixtures" / "second_opinion_results.json"
+FIXTURES = ROOT / "data" / "fixtures"
+RESULTS_FILES = ["second_opinion_results.json", "second_opinion_results_jev.json"]
+JEV_PATH = FIXTURES / "second_opinion_results_jev.json"
 DEMO_PATH = ROOT / "data" / "fixtures" / "demo_results.json"
 
 
@@ -26,9 +30,9 @@ def _load_script():
     return module
 
 
-@pytest.fixture(scope="module")
-def results():
-    return json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
+@pytest.fixture(scope="module", params=RESULTS_FILES)
+def results(request):
+    return json.loads((FIXTURES / request.param).read_text(encoding="utf-8"))
 
 
 def test_conditions_and_server_recorded(results):
@@ -75,3 +79,32 @@ def test_criteria_goes_into_question_only_when_given():
     with_criteria = build_request_body("m", {"a": 1}, "Is it?", {"true": "x", "false": "y"})
     assert with_criteria["questions"][SECOND_OPINION_QUESTION]["criteria"] == {
         "true": "x", "false": "y"}
+
+
+def test_jev_detection_and_measure_recount():
+    """Jev 결과: 잡은 수·잘못 잡은 수를 건별 값에서 다시 세고, 요청 수·비용이 조건과 맞는다."""
+    jev = json.loads(JEV_PATH.read_text(encoding="utf-8"))
+    script = _load_script()
+    conditions = jev["conditions"]
+    assert jev["server"]["provider"] and jev["server"]["response_model"]
+    total_cost = 0.0
+    for attempt in jev["attempts"]:
+        assert attempt["detection"] == script.detection(attempt["drafts"])
+        measure = attempt["measure"]
+        assert measure["requests"] == conditions["drafts"] * conditions["repeats"]
+        assert measure["median_seconds"] > 0 and measure["input_tokens"] > 0
+        total_cost += measure["cost_micro_usd"]
+    assert 0 < total_cost < 1_000_000  # 1달러 미만
+
+
+def test_key_is_read_from_file_or_env(tmp_path):
+    """키는 --key-file이 먼저, 없으면 환경 변수. 빈 파일이면 None."""
+    read_key = _load_script().read_key
+    key_file = tmp_path / "key"
+    key_file.write_text("from-file\n", encoding="utf-8")
+    env = {"SECOND_OPINION_API_KEY": "from-env"}
+    assert read_key(str(key_file), env) == "from-file"
+    assert read_key(None, env) == "from-env"
+    assert read_key(None, {}) is None
+    key_file.write_text("", encoding="utf-8")
+    assert read_key(str(key_file), env) is None

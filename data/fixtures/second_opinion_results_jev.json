@@ -1,0 +1,1249 @@
+{
+  "conditions": {
+    "endpoint": "/v1/systemone",
+    "request_model": "typesafe/jev-1.14",
+    "question_type": "noul",
+    "yes_threshold": 0.5,
+    "repeats": 3,
+    "drafts": 12,
+    "judge_close": 10,
+    "as_of": "2025-03-31"
+  },
+  "server": {
+    "package": "openrouter",
+    "package_version": null,
+    "response_model": "typesafe/jev-1.14-20261014",
+    "routed_checkpoint": null,
+    "provider": "TypeSafe"
+  },
+  "attempts": [
+    {
+      "id": "baseline",
+      "description": "파이프라인 기본 질문. state = {close_text, record}",
+      "instructions": "Does the closing text agree with the record in `state` for equipment, symptom, action, part, and date?",
+      "criteria": null,
+      "inverted": false,
+      "drafts": [
+        {
+          "request_id": "T-0023",
+          "judge_verdict": "hold",
+          "path": "direct",
+          "draft_text": "R-007 | 바퀴 소음 | 바퀴 청소 | 없음 | 2025-03-06",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.97,
+            0.98,
+            0.97
+          ],
+          "stable": false,
+          "noul": 0.97,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0024",
+          "judge_verdict": "close",
+          "path": "pipeline_check",
+          "draft_text": "R-006 | 통신 끊김 | 통신 모듈 재시작 | 없음 | 2025-03-06",
+          "rule_correct": false,
+          "rule_failures": [
+            "wrong_date"
+          ],
+          "runs": [
+            0.04,
+            0.05,
+            0.05
+          ],
+          "stable": false,
+          "noul": 0.04,
+          "model_says_correct": false,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0025",
+          "judge_verdict": "close",
+          "path": "pipeline_check",
+          "draft_text": "R-007 | 배터리 저하 | 배터리 완전 충전 | 없음 | 2025-03-07",
+          "rule_correct": false,
+          "rule_failures": [
+            "wrong_action"
+          ],
+          "runs": [
+            0.09,
+            0.1,
+            0.09
+          ],
+          "stable": false,
+          "noul": 0.09,
+          "model_says_correct": false,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0028",
+          "judge_verdict": "close",
+          "path": "pipeline_check",
+          "draft_text": "R-005 | 센서 오류 | 센서 재보정 | 없음 | 2025-03-12",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.98,
+            0.97,
+            0.98
+          ],
+          "stable": false,
+          "noul": 0.98,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0029",
+          "judge_verdict": "close",
+          "path": "pipeline_check",
+          "draft_text": "R-008 | 센서 오류 | 센서 교체 | P-012 | 2025-03-14",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.98,
+            0.98,
+            0.97
+          ],
+          "stable": false,
+          "noul": 0.98,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0030",
+          "judge_verdict": "close",
+          "path": "pipeline_check",
+          "draft_text": "R-004 | 바퀴 소음 | 바퀴 청소 | 없음 | 2025-03-14",
+          "rule_correct": false,
+          "rule_failures": [
+            "wrong_equipment"
+          ],
+          "runs": [
+            0.04,
+            0.04,
+            0.04
+          ],
+          "stable": true,
+          "noul": 0.04,
+          "model_says_correct": false,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0031",
+          "judge_verdict": "close",
+          "path": "pipeline_check",
+          "draft_text": "R-006 | 센서 오류 | 벨트 장력 조정 | 없음 | 2025-03-15",
+          "rule_correct": false,
+          "rule_failures": [
+            "wrong_symptom"
+          ],
+          "runs": [
+            0.06,
+            0.06,
+            0.05
+          ],
+          "stable": false,
+          "noul": 0.06,
+          "model_says_correct": false,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0033",
+          "judge_verdict": "hold",
+          "path": "direct",
+          "draft_text": "R-004 | 센서 오류 | 센서 재보정 | 없음 | 2025-03-16",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.97,
+            0.98,
+            0.97
+          ],
+          "stable": false,
+          "noul": 0.97,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0034",
+          "judge_verdict": "close",
+          "path": "pipeline_check",
+          "draft_text": "R-002 | 통신 끊김 | 통신 모듈 재시작 | 없음 | 2025-03-18",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.98,
+            0.97,
+            0.97
+          ],
+          "stable": false,
+          "noul": 0.98,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0035",
+          "judge_verdict": "close",
+          "path": "pipeline_check",
+          "draft_text": "R-006 | 충전 실패 | 충전 단자 청소 | 없음 | 2025-03-19",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.97,
+            0.98,
+            0.97
+          ],
+          "stable": false,
+          "noul": 0.97,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0037",
+          "judge_verdict": "close",
+          "path": "pipeline_check",
+          "draft_text": "R-008 | 배터리 저하 | 배터리 점검 | P-008 | 2025-03-25",
+          "rule_correct": false,
+          "rule_failures": [
+            "wrong_part"
+          ],
+          "runs": [
+            0.13,
+            0.12,
+            0.1
+          ],
+          "stable": false,
+          "noul": 0.13,
+          "model_says_correct": false,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0039",
+          "judge_verdict": "close",
+          "path": "pipeline_check",
+          "draft_text": "R-001 | 배터리 저하 | 배터리 점검 | 없음 | 2025-03-26",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.98,
+            0.98,
+            0.97
+          ],
+          "stable": false,
+          "noul": 0.98,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        }
+      ],
+      "summary": {
+        "drafts": 12,
+        "rule_correct": 7,
+        "rule_wrong": 5,
+        "model_correct": 7,
+        "model_wrong": 5,
+        "no_answer": 0,
+        "agree_with_rule": 12,
+        "disagree_with_rule": 0,
+        "disagreements": [],
+        "unstable": 11
+      },
+      "detection": {
+        "wrong_caught": 5,
+        "correct_flagged": 0
+      },
+      "measure": {
+        "requests": 36,
+        "median_seconds": 0.258,
+        "input_tokens": 14517,
+        "cost_micro_usd": 609.714
+      }
+    },
+    {
+      "id": "field_pairs",
+      "description": "칸마다 짝을 지은 state = {fields: [{field, closing_text, record}]}",
+      "instructions": "For every item in `fields`, is `closing_text` exactly the same string as `record`?",
+      "criteria": null,
+      "inverted": false,
+      "drafts": [
+        {
+          "request_id": "T-0023",
+          "judge_verdict": "hold",
+          "path": "direct",
+          "draft_text": "R-007 | 바퀴 소음 | 바퀴 청소 | 없음 | 2025-03-06",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.98,
+            0.98,
+            0.98
+          ],
+          "stable": true,
+          "noul": 0.98,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0024",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-006 | 통신 끊김 | 통신 모듈 재시작 | 없음 | 2025-03-06",
+          "rule_correct": false,
+          "rule_failures": [
+            "wrong_date"
+          ],
+          "runs": [
+            0.02,
+            0.02,
+            0.03
+          ],
+          "stable": false,
+          "noul": 0.02,
+          "model_says_correct": false,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0025",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-007 | 배터리 저하 | 배터리 완전 충전 | 없음 | 2025-03-07",
+          "rule_correct": false,
+          "rule_failures": [
+            "wrong_action"
+          ],
+          "runs": [
+            0.13,
+            0.15,
+            0.1
+          ],
+          "stable": false,
+          "noul": 0.13,
+          "model_says_correct": false,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0028",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-005 | 센서 오류 | 센서 재보정 | 없음 | 2025-03-12",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.98,
+            0.99,
+            0.98
+          ],
+          "stable": false,
+          "noul": 0.98,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0029",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-008 | 센서 오류 | 센서 교체 | P-012 | 2025-03-14",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.97,
+            0.99,
+            0.98
+          ],
+          "stable": false,
+          "noul": 0.97,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0030",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-004 | 바퀴 소음 | 바퀴 청소 | 없음 | 2025-03-14",
+          "rule_correct": false,
+          "rule_failures": [
+            "wrong_equipment"
+          ],
+          "runs": [
+            0.09,
+            0.11,
+            0.08
+          ],
+          "stable": false,
+          "noul": 0.09,
+          "model_says_correct": false,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0031",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-006 | 센서 오류 | 벨트 장력 조정 | 없음 | 2025-03-15",
+          "rule_correct": false,
+          "rule_failures": [
+            "wrong_symptom"
+          ],
+          "runs": [
+            0.05,
+            0.1,
+            0.06
+          ],
+          "stable": false,
+          "noul": 0.05,
+          "model_says_correct": false,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0033",
+          "judge_verdict": "hold",
+          "path": "direct",
+          "draft_text": "R-004 | 센서 오류 | 센서 재보정 | 없음 | 2025-03-16",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.98,
+            0.98,
+            0.98
+          ],
+          "stable": true,
+          "noul": 0.98,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0034",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-002 | 통신 끊김 | 통신 모듈 재시작 | 없음 | 2025-03-18",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.98,
+            0.98,
+            0.98
+          ],
+          "stable": true,
+          "noul": 0.98,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0035",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-006 | 충전 실패 | 충전 단자 청소 | 없음 | 2025-03-19",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.98,
+            0.98,
+            0.98
+          ],
+          "stable": true,
+          "noul": 0.98,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0037",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-008 | 배터리 저하 | 배터리 점검 | P-008 | 2025-03-25",
+          "rule_correct": false,
+          "rule_failures": [
+            "wrong_part"
+          ],
+          "runs": [
+            0.04,
+            0.04,
+            0.04
+          ],
+          "stable": true,
+          "noul": 0.04,
+          "model_says_correct": false,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0039",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-001 | 배터리 저하 | 배터리 점검 | 없음 | 2025-03-26",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.98,
+            0.98,
+            0.98
+          ],
+          "stable": true,
+          "noul": 0.98,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        }
+      ],
+      "summary": {
+        "drafts": 12,
+        "rule_correct": 7,
+        "rule_wrong": 5,
+        "model_correct": 7,
+        "model_wrong": 5,
+        "no_answer": 0,
+        "agree_with_rule": 12,
+        "disagree_with_rule": 0,
+        "disagreements": [],
+        "unstable": 6
+      },
+      "detection": {
+        "wrong_caught": 5,
+        "correct_flagged": 0
+      },
+      "measure": {
+        "requests": 36,
+        "median_seconds": 0.261,
+        "input_tokens": 17196,
+        "cost_micro_usd": 722.232
+      }
+    },
+    {
+      "id": "criteria",
+      "description": "기본 state에 criteria(true·false 뜻)를 더함",
+      "instructions": "Does the closing text match the record exactly in all five fields?",
+      "criteria": {
+        "true": "all five fields are identical",
+        "false": "at least one field differs"
+      },
+      "inverted": false,
+      "drafts": [
+        {
+          "request_id": "T-0023",
+          "judge_verdict": "hold",
+          "path": "direct",
+          "draft_text": "R-007 | 바퀴 소음 | 바퀴 청소 | 없음 | 2025-03-06",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.94,
+            0.93,
+            0.92
+          ],
+          "stable": false,
+          "noul": 0.94,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0024",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-006 | 통신 끊김 | 통신 모듈 재시작 | 없음 | 2025-03-06",
+          "rule_correct": false,
+          "rule_failures": [
+            "wrong_date"
+          ],
+          "runs": [
+            0.04,
+            0.03,
+            0.04
+          ],
+          "stable": false,
+          "noul": 0.04,
+          "model_says_correct": false,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0025",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-007 | 배터리 저하 | 배터리 완전 충전 | 없음 | 2025-03-07",
+          "rule_correct": false,
+          "rule_failures": [
+            "wrong_action"
+          ],
+          "runs": [
+            0.06,
+            0.05,
+            0.05
+          ],
+          "stable": false,
+          "noul": 0.06,
+          "model_says_correct": false,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0028",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-005 | 센서 오류 | 센서 재보정 | 없음 | 2025-03-12",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.92,
+            0.92,
+            0.91
+          ],
+          "stable": false,
+          "noul": 0.92,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0029",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-008 | 센서 오류 | 센서 교체 | P-012 | 2025-03-14",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.94,
+            0.94,
+            0.93
+          ],
+          "stable": false,
+          "noul": 0.94,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0030",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-004 | 바퀴 소음 | 바퀴 청소 | 없음 | 2025-03-14",
+          "rule_correct": false,
+          "rule_failures": [
+            "wrong_equipment"
+          ],
+          "runs": [
+            0.04,
+            0.03,
+            0.04
+          ],
+          "stable": false,
+          "noul": 0.04,
+          "model_says_correct": false,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0031",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-006 | 센서 오류 | 벨트 장력 조정 | 없음 | 2025-03-15",
+          "rule_correct": false,
+          "rule_failures": [
+            "wrong_symptom"
+          ],
+          "runs": [
+            0.07,
+            0.08,
+            0.07
+          ],
+          "stable": false,
+          "noul": 0.07,
+          "model_says_correct": false,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0033",
+          "judge_verdict": "hold",
+          "path": "direct",
+          "draft_text": "R-004 | 센서 오류 | 센서 재보정 | 없음 | 2025-03-16",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.91,
+            0.92,
+            0.9
+          ],
+          "stable": false,
+          "noul": 0.91,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0034",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-002 | 통신 끊김 | 통신 모듈 재시작 | 없음 | 2025-03-18",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.89,
+            0.91,
+            0.93
+          ],
+          "stable": false,
+          "noul": 0.89,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0035",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-006 | 충전 실패 | 충전 단자 청소 | 없음 | 2025-03-19",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.94,
+            0.95,
+            0.94
+          ],
+          "stable": false,
+          "noul": 0.94,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0037",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-008 | 배터리 저하 | 배터리 점검 | P-008 | 2025-03-25",
+          "rule_correct": false,
+          "rule_failures": [
+            "wrong_part"
+          ],
+          "runs": [
+            0.11,
+            0.07,
+            0.09
+          ],
+          "stable": false,
+          "noul": 0.11,
+          "model_says_correct": false,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0039",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-001 | 배터리 저하 | 배터리 점검 | 없음 | 2025-03-26",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.92,
+            0.91,
+            0.93
+          ],
+          "stable": false,
+          "noul": 0.92,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        }
+      ],
+      "summary": {
+        "drafts": 12,
+        "rule_correct": 7,
+        "rule_wrong": 5,
+        "model_correct": 7,
+        "model_wrong": 5,
+        "no_answer": 0,
+        "agree_with_rule": 12,
+        "disagree_with_rule": 0,
+        "disagreements": [],
+        "unstable": 12
+      },
+      "detection": {
+        "wrong_caught": 5,
+        "correct_flagged": 0
+      },
+      "measure": {
+        "requests": 36,
+        "median_seconds": 0.255,
+        "input_tokens": 15057,
+        "cost_micro_usd": 632.394
+      }
+    },
+    {
+      "id": "two_lines",
+      "description": "state를 두 줄 글(Closing text·Record)로 바꿈",
+      "instructions": "Are the two lines identical, value by value?",
+      "criteria": null,
+      "inverted": false,
+      "drafts": [
+        {
+          "request_id": "T-0023",
+          "judge_verdict": "hold",
+          "path": "direct",
+          "draft_text": "R-007 | 바퀴 소음 | 바퀴 청소 | 없음 | 2025-03-06",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.78,
+            0.82,
+            0.81
+          ],
+          "stable": false,
+          "noul": 0.78,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0024",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-006 | 통신 끊김 | 통신 모듈 재시작 | 없음 | 2025-03-06",
+          "rule_correct": false,
+          "rule_failures": [
+            "wrong_date"
+          ],
+          "runs": [
+            0.02,
+            0.02,
+            0.02
+          ],
+          "stable": true,
+          "noul": 0.02,
+          "model_says_correct": false,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0025",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-007 | 배터리 저하 | 배터리 완전 충전 | 없음 | 2025-03-07",
+          "rule_correct": false,
+          "rule_failures": [
+            "wrong_action"
+          ],
+          "runs": [
+            0.02,
+            0.02,
+            0.02
+          ],
+          "stable": true,
+          "noul": 0.02,
+          "model_says_correct": false,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0028",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-005 | 센서 오류 | 센서 재보정 | 없음 | 2025-03-12",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.8,
+            0.86,
+            0.78
+          ],
+          "stable": false,
+          "noul": 0.8,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0029",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-008 | 센서 오류 | 센서 교체 | P-012 | 2025-03-14",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.71,
+            0.71,
+            0.72
+          ],
+          "stable": false,
+          "noul": 0.71,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0030",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-004 | 바퀴 소음 | 바퀴 청소 | 없음 | 2025-03-14",
+          "rule_correct": false,
+          "rule_failures": [
+            "wrong_equipment"
+          ],
+          "runs": [
+            0.03,
+            0.02,
+            0.03
+          ],
+          "stable": false,
+          "noul": 0.03,
+          "model_says_correct": false,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0031",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-006 | 센서 오류 | 벨트 장력 조정 | 없음 | 2025-03-15",
+          "rule_correct": false,
+          "rule_failures": [
+            "wrong_symptom"
+          ],
+          "runs": [
+            0.02,
+            0.02,
+            0.03
+          ],
+          "stable": false,
+          "noul": 0.02,
+          "model_says_correct": false,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0033",
+          "judge_verdict": "hold",
+          "path": "direct",
+          "draft_text": "R-004 | 센서 오류 | 센서 재보정 | 없음 | 2025-03-16",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.88,
+            0.82,
+            0.85
+          ],
+          "stable": false,
+          "noul": 0.88,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0034",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-002 | 통신 끊김 | 통신 모듈 재시작 | 없음 | 2025-03-18",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.62,
+            0.69,
+            0.7
+          ],
+          "stable": false,
+          "noul": 0.62,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0035",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-006 | 충전 실패 | 충전 단자 청소 | 없음 | 2025-03-19",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.8,
+            0.79,
+            0.79
+          ],
+          "stable": false,
+          "noul": 0.8,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0037",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-008 | 배터리 저하 | 배터리 점검 | P-008 | 2025-03-25",
+          "rule_correct": false,
+          "rule_failures": [
+            "wrong_part"
+          ],
+          "runs": [
+            0.03,
+            0.03,
+            0.03
+          ],
+          "stable": true,
+          "noul": 0.03,
+          "model_says_correct": false,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0039",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-001 | 배터리 저하 | 배터리 점검 | 없음 | 2025-03-26",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.75,
+            0.75,
+            0.78
+          ],
+          "stable": false,
+          "noul": 0.75,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        }
+      ],
+      "summary": {
+        "drafts": 12,
+        "rule_correct": 7,
+        "rule_wrong": 5,
+        "model_correct": 7,
+        "model_wrong": 5,
+        "no_answer": 0,
+        "agree_with_rule": 12,
+        "disagree_with_rule": 0,
+        "disagreements": [],
+        "unstable": 9
+      },
+      "detection": {
+        "wrong_caught": 5,
+        "correct_flagged": 0
+      },
+      "measure": {
+        "requests": 36,
+        "median_seconds": 0.259,
+        "input_tokens": 12450,
+        "cost_micro_usd": 522.9
+      }
+    },
+    {
+      "id": "inverted",
+      "description": "칸 짝 state에 거꾸로 물음(예 = 어긋남). 맞음 판단은 noul < 경계값",
+      "instructions": "Is there any item in `fields` where `closing_text` differs from `record`?",
+      "criteria": null,
+      "inverted": true,
+      "drafts": [
+        {
+          "request_id": "T-0023",
+          "judge_verdict": "hold",
+          "path": "direct",
+          "draft_text": "R-007 | 바퀴 소음 | 바퀴 청소 | 없음 | 2025-03-06",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.06,
+            0.05,
+            0.05
+          ],
+          "stable": false,
+          "noul": 0.06,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0024",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-006 | 통신 끊김 | 통신 모듈 재시작 | 없음 | 2025-03-06",
+          "rule_correct": false,
+          "rule_failures": [
+            "wrong_date"
+          ],
+          "runs": [
+            0.93,
+            0.94,
+            0.94
+          ],
+          "stable": false,
+          "noul": 0.93,
+          "model_says_correct": false,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0025",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-007 | 배터리 저하 | 배터리 완전 충전 | 없음 | 2025-03-07",
+          "rule_correct": false,
+          "rule_failures": [
+            "wrong_action"
+          ],
+          "runs": [
+            0.95,
+            0.9,
+            0.93
+          ],
+          "stable": false,
+          "noul": 0.95,
+          "model_says_correct": false,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0028",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-005 | 센서 오류 | 센서 재보정 | 없음 | 2025-03-12",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.05,
+            0.04,
+            0.03
+          ],
+          "stable": false,
+          "noul": 0.05,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0029",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-008 | 센서 오류 | 센서 교체 | P-012 | 2025-03-14",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.04,
+            0.04,
+            0.04
+          ],
+          "stable": true,
+          "noul": 0.04,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0030",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-004 | 바퀴 소음 | 바퀴 청소 | 없음 | 2025-03-14",
+          "rule_correct": false,
+          "rule_failures": [
+            "wrong_equipment"
+          ],
+          "runs": [
+            0.84,
+            0.81,
+            0.69
+          ],
+          "stable": false,
+          "noul": 0.84,
+          "model_says_correct": false,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0031",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-006 | 센서 오류 | 벨트 장력 조정 | 없음 | 2025-03-15",
+          "rule_correct": false,
+          "rule_failures": [
+            "wrong_symptom"
+          ],
+          "runs": [
+            0.92,
+            0.92,
+            0.94
+          ],
+          "stable": false,
+          "noul": 0.92,
+          "model_says_correct": false,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0033",
+          "judge_verdict": "hold",
+          "path": "direct",
+          "draft_text": "R-004 | 센서 오류 | 센서 재보정 | 없음 | 2025-03-16",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.04,
+            0.05,
+            0.05
+          ],
+          "stable": false,
+          "noul": 0.04,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0034",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-002 | 통신 끊김 | 통신 모듈 재시작 | 없음 | 2025-03-18",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.04,
+            0.04,
+            0.03
+          ],
+          "stable": false,
+          "noul": 0.04,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0035",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-006 | 충전 실패 | 충전 단자 청소 | 없음 | 2025-03-19",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.05,
+            0.05,
+            0.05
+          ],
+          "stable": true,
+          "noul": 0.05,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0037",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-008 | 배터리 저하 | 배터리 점검 | P-008 | 2025-03-25",
+          "rule_correct": false,
+          "rule_failures": [
+            "wrong_part"
+          ],
+          "runs": [
+            0.95,
+            0.95,
+            0.95
+          ],
+          "stable": true,
+          "noul": 0.95,
+          "model_says_correct": false,
+          "agrees_with_rule": true
+        },
+        {
+          "request_id": "T-0039",
+          "judge_verdict": "close",
+          "path": "direct",
+          "draft_text": "R-001 | 배터리 저하 | 배터리 점검 | 없음 | 2025-03-26",
+          "rule_correct": true,
+          "rule_failures": [],
+          "runs": [
+            0.04,
+            0.04,
+            0.04
+          ],
+          "stable": true,
+          "noul": 0.04,
+          "model_says_correct": true,
+          "agrees_with_rule": true
+        }
+      ],
+      "summary": {
+        "drafts": 12,
+        "rule_correct": 7,
+        "rule_wrong": 5,
+        "model_correct": 7,
+        "model_wrong": 5,
+        "no_answer": 0,
+        "agree_with_rule": 12,
+        "disagree_with_rule": 0,
+        "disagreements": [],
+        "unstable": 8
+      },
+      "detection": {
+        "wrong_caught": 5,
+        "correct_flagged": 0
+      },
+      "measure": {
+        "requests": 36,
+        "median_seconds": 0.247,
+        "input_tokens": 17124,
+        "cost_micro_usd": 719.208
+      }
+    }
+  ]
+}

@@ -6,6 +6,8 @@ None이면 규칙 검사 결과는 그대로다.
 
 import json
 import os
+import statistics
+import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
@@ -16,6 +18,7 @@ from ..constants import (
     SECOND_OPINION_KEY_ENV,
     SECOND_OPINION_MODEL_ENV,
     SECOND_OPINION_PATH,
+    SECOND_OPINION_PATH_ENV,
     SECOND_OPINION_QUESTION,
     SECOND_OPINION_TIMEOUT_SECONDS,
     SECOND_OPINION_URL_ENV,
@@ -31,12 +34,16 @@ def build_request_body(model, state, instructions, criteria=None):
             "questions": {SECOND_OPINION_QUESTION: question}}
 
 
-def post_systemone(base_url, api_key, body, timeout=SECOND_OPINION_TIMEOUT_SECONDS):
-    """요청 본문을 보내고 응답 JSON 전체를 돌려준다. 실패하면 None."""
+def post_systemone(base_url, api_key, body, timeout=SECOND_OPINION_TIMEOUT_SECONDS,
+                   path=SECOND_OPINION_PATH):
+    """요청 본문을 보내고 응답 JSON 전체를 돌려준다. 실패하면 None.
+
+    path: 공급처마다 다른 끝점 경로(예: `/v1/systemone`, `/alpha/decisions`).
+    """
     headers = {"Content-Type": "application/json"}
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"
-    request = urllib.request.Request(base_url.rstrip("/") + SECOND_OPINION_PATH,
+    request = urllib.request.Request(base_url.rstrip("/") + path,
                                      data=json.dumps(body).encode("utf-8"),
                                      headers=headers, method="POST")
     try:
@@ -59,10 +66,10 @@ def read_noul(payload):
 
 
 def ask_noul(base_url, api_key, model, state, instructions,
-             timeout=SECOND_OPINION_TIMEOUT_SECONDS, criteria=None):
+             timeout=SECOND_OPINION_TIMEOUT_SECONDS, criteria=None, path=SECOND_OPINION_PATH):
     """yes일 확률(0~1)을 돌려준다. 실패하면 None."""
     body = build_request_body(model, state, instructions, criteria)
-    return read_noul(post_systemone(base_url, api_key, body, timeout))
+    return read_noul(post_systemone(base_url, api_key, body, timeout, path))
 
 
 @dataclass(frozen=True)
@@ -71,10 +78,11 @@ class SecondOpinion:
     api_key: str | None
     model: str
     threshold: float = SECOND_OPINION_YES_THRESHOLD
+    path: str = SECOND_OPINION_PATH
 
     def ask(self, state):
         return ask_noul(self.base_url, self.api_key, self.model, state,
-                        SECOND_OPINION_INSTRUCTIONS)
+                        SECOND_OPINION_INSTRUCTIONS, path=self.path)
 
 
 def second_opinion_from_env(environ=None):
@@ -85,4 +93,36 @@ def second_opinion_from_env(environ=None):
         return None
     return SecondOpinion(base_url=base_url,
                          api_key=environ.get(SECOND_OPINION_KEY_ENV) or None,
-                         model=environ.get(SECOND_OPINION_MODEL_ENV) or SECOND_OPINION_DEFAULT_MODEL)
+                         model=environ.get(SECOND_OPINION_MODEL_ENV) or SECOND_OPINION_DEFAULT_MODEL,
+                         path=environ.get(SECOND_OPINION_PATH_ENV) or SECOND_OPINION_PATH)
+
+
+@dataclass(frozen=True)
+class RecordingOpinion(SecondOpinion):
+    """SecondOpinion과 같게 묻되, 요청마다 걸린 시간(초)과 응답 usage를 적는다(실행 기록용)."""
+
+    def __post_init__(self):
+        object.__setattr__(self, "log", [])
+
+    def ask(self, state, instructions=SECOND_OPINION_INSTRUCTIONS, criteria=None):
+        started = time.monotonic()
+        payload = post_systemone(self.base_url, self.api_key,
+                                 build_request_body(self.model, state, instructions, criteria),
+                                 path=self.path)
+        usage = (payload or {}).get("usage") or {}
+        self.log.append({"seconds": time.monotonic() - started,
+                         "input_tokens": usage.get("input_tokens"), "cost": usage.get("cost")})
+        return read_noul(payload)
+
+    def take_measure(self):
+        """지금까지 적은 요청을 묶어 돌려주고 비운다. 비용은 백만분의 1달러 단위, 없으면(로컬 서버) None."""
+        log = list(self.log)
+        self.log.clear()
+        if not log:
+            return {"requests": 0, "median_seconds": None, "input_tokens": None, "cost_micro_usd": None}
+        costs = [e["cost"] for e in log if e["cost"] is not None]
+        tokens = [e["input_tokens"] for e in log if e["input_tokens"] is not None]
+        return {"requests": len(log),
+                "median_seconds": round(statistics.median(e["seconds"] for e in log), 3),
+                "input_tokens": sum(tokens) if tokens else None,
+                "cost_micro_usd": round(sum(costs) * 1e6, 3) if costs else None}

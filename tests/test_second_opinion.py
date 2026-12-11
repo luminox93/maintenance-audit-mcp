@@ -7,10 +7,18 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import pytest
 
-from maintenance_audit.constants import SECOND_OPINION_QUESTION, SECOND_OPINION_URL_ENV
+from maintenance_audit.constants import (
+    SECOND_OPINION_PATH_ENV,
+    SECOND_OPINION_QUESTION,
+    SECOND_OPINION_URL_ENV,
+)
 from maintenance_audit.pipeline.check import check
 from maintenance_audit.pipeline.judge import judge
-from maintenance_audit.pipeline.second_opinion import SecondOpinion, ask_noul
+from maintenance_audit.pipeline.second_opinion import (
+    SecondOpinion,
+    ask_noul,
+    second_opinion_from_env,
+)
 
 
 class FakeServer:
@@ -104,3 +112,13 @@ def test_off_by_default_makes_no_call(generated, conn, server, monkeypatch):
     results = check(generated["db"], judge(conn))
     assert server.requests == []
     assert all("second_opinion" not in r for r in results)
+
+
+def test_path_env_changes_endpoint_only(server):
+    """경로 환경 변수를 주면 그 경로로 보내고, 주지 않으면 기본 /v1/systemone이다."""
+    env = {SECOND_OPINION_URL_ENV: server.url}
+    assert second_opinion_from_env(env).ask({"a": 1}) == 0.9
+    assert second_opinion_from_env({**env, SECOND_OPINION_PATH_ENV: "/alpha/decisions"}).ask(
+        {"a": 1}) == 0.9
+    assert [r["path"] for r in server.requests] == ["/v1/systemone", "/alpha/decisions"]
+    assert server.requests[0]["body"] == server.requests[1]["body"]
