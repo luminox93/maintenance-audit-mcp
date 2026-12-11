@@ -10,6 +10,8 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 SQL_DIR = REPO_ROOT / "sql"
 SCHEMA_PATH = SQL_DIR / "schema.sql"
 QUERY_DIR = SQL_DIR / "queries"
+# 읽기 전용 연결에서 값을 바꾸지 못하게 하는 PRAGMA(읽기는 허용).
+LOCKED_PRAGMAS = frozenset({"query_only"})
 
 
 def resolve_db_path(path=None):
@@ -19,14 +21,25 @@ def resolve_db_path(path=None):
     return candidate if candidate.is_absolute() else REPO_ROOT / candidate
 
 
+def _readonly_authorizer(action, arg1, arg2, _db_name, _trigger):
+    """ATTACH(다른 파일 붙이기)와 query_only 바꾸기를 거절한다. 나머지는 허용한다."""
+    if action == sqlite3.SQLITE_ATTACH:
+        return sqlite3.SQLITE_DENY
+    if action == sqlite3.SQLITE_PRAGMA and (arg1 or "").lower() in LOCKED_PRAGMAS and arg2 is not None:
+        return sqlite3.SQLITE_DENY
+    return sqlite3.SQLITE_OK
+
+
 def connect_readonly(path=None):
-    """읽기 전용 연결. 파일 열기 모드와 query_only 두 겹으로 쓰기를 막는다."""
+    """읽기 전용 연결. 파일 열기 모드와 query_only 두 겹으로 쓰기를 막는다.
+    ATTACH와 query_only 바꾸기는 권한 검사로 거절한다(붙인 다른 파일에 쓰는 길을 막는다)."""
     db_path = resolve_db_path(path)
     if not db_path.exists():
         raise FileNotFoundError(f"데이터베이스 파일이 없다: {db_path}")
     conn = sqlite3.connect(f"{db_path.as_uri()}?mode=ro", uri=True)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA query_only = ON")
+    conn.set_authorizer(_readonly_authorizer)
     return conn
 
 

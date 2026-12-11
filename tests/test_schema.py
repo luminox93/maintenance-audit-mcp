@@ -36,3 +36,14 @@ def test_request_identity_fixed_but_status_editable(scratch_conn):
 def test_readonly_connection_rejects_writes(conn):
     with pytest.raises(sqlite3.OperationalError):
         conn.execute("UPDATE close_draft SET draft_text = 'x'")
+
+
+def test_readonly_connection_rejects_attach_and_query_only_change(conn, tmp_path):
+    # ATTACH로 붙인 새 파일에 쓰는 길: 붙이기와 query_only 끄기가 모두 거절되고 파일이 생기지 않는다
+    other = tmp_path / "other.db"
+    with pytest.raises(sqlite3.DatabaseError, match="not authorized"):
+        conn.execute(f"ATTACH '{other}' AS y")
+    with pytest.raises(sqlite3.DatabaseError, match="not authorized"):
+        conn.execute("PRAGMA query_only = 0")
+    assert conn.execute("PRAGMA query_only").fetchone()[0] == 1
+    assert not other.exists()
