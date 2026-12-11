@@ -1,0 +1,41 @@
+"""저장소 전체가 함께 쓰는 상수. 값은 만들기 약속 3절을 따른다."""
+
+SEED = 20250101
+DATA_START_DATE = "2025-01-01"
+DATA_DAYS = 90
+DEMO_AS_OF = "2025-03-31"
+RECURRENCE_WINDOW_DAYS = 10
+
+DB_PATH_ENV = "MAINTENANCE_AUDIT_DB"
+DEFAULT_DB_PATH = "data/maintenance.db"
+
+EQUIPMENT_ID_RE = r"^R-\d{3}$"
+REQUEST_ID_RE = r"^T-\d{4}$"
+PART_ID_RE = r"^P-\d{3}$"
+PART_REQUEST_NO_RE = r"^PR-\d{4}$"
+
+CLOSE_TEXT_SEPARATOR = " | "
+NO_PART_LABEL = "없음"
+
+SYMPTOMS = ("바퀴 소음", "충전 실패", "센서 오류", "벨트 마모", "배터리 저하", "통신 끊김")
+LOCATIONS = ("보관함 A", "보관함 B", "작업대 1", "작업대 2", "장비 장착")
+STORAGE_LOCATIONS = LOCATIONS[:2]
+WORKBENCH_LOCATIONS = LOCATIONS[2:4]
+MOUNTED_LOCATION = LOCATIONS[4]
+
+# 질의 이름 → sql/queries 안 파일 이름(확장자 뺌)
+QUERY_EQUIPMENT_HISTORY = "01_equipment_history"
+QUERY_PART_LOCATION = "02_part_location"
+QUERY_RECURRENCE = "03_recurrence"
+QUERY_SHEET_MISMATCH = "04_sheet_mismatch"
+QUERY_WAITING_PARTS = "05_waiting_parts"
+
+MISMATCH_KINDS = ("missing_in_sheet", "unknown_request", "equipment_mismatch", "status_mismatch")
+WRONG_CLOSE_TEXT_KINDS = ("wrong_equipment", "wrong_symptom", "wrong_action", "wrong_part", "wrong_date")
+HOLD_REASONS = ("recurrence", "waiting_part")
+
+
+def format_close_text(equipment_id, symptom, action, part_id, performed_date):
+    """닫는 문구 꼴: 장비 | 증상 | 조치 | 부품 또는 없음 | 정비 날짜."""
+    fields = (equipment_id, symptom, action, part_id or NO_PART_LABEL, performed_date)
+    return CLOSE_TEXT_SEPARATOR.join(fields)
