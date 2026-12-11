@@ -95,6 +95,8 @@ def check_ledger(c, domain, results):
     """시트 한 칸을 고치면 어긋남 찾기에 그 행이 잡힘(= 직접 실행), 불변 표 고치기는 트리거 오류, 처음으로."""
     cfg = DOMAIN[domain]
     c.js("Demo.selectTab('ledger'); true")
+    marks = c.js("document.querySelectorAll('#ledger-result tr.picked').length")
+    c.expect(f"[{domain}] 장부 저장된 결과: 고치기 전에는 '방금 고친 행' 표시 없음", marks == 0, str(marks))
     stored = next(q for q in results["questions"] if q["tool"].endswith("mismatch"))
     flagged = {r["row_no"] for r in stored["result"]["rows"]}
     rows = _page_examples(c, domain)["ledger"]["rows"]

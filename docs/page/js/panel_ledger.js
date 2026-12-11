@@ -10,6 +10,8 @@
   function box() { return D.byId("ledger-result"); }
   function rowNo() { return Number(D.byId("ledger-row").value); }
 
+  function isEdited(r) { return edited !== null && r.row_no === edited; }
+
   function mismatchTable(result) {
     var keys = result.rows.length ? Object.keys(result.rows[0]) : [];
     var wrap = D.el("div", "scroll");
@@ -17,11 +19,11 @@
     table.setAttribute("aria-label", "어긋남 찾기 결과 표");
     D.buildTable(table, [{ label: "" }].concat(keys.map(function (k) { return { label: D.label(k), key: k }; })),
       result.rows.map(function (r) {
-        var mark = r.row_no === edited ? { text: "방금 고친 행", cls: "dot bad" } : { text: "" };
+        var mark = isEdited(r) ? { text: "방금 고친 행", cls: "dot bad" } : { text: "" };
         return [mark].concat(keys.map(function (k) { return D.formatValue(r[k]); }));
       }));
     result.rows.forEach(function (r, i) {
-      if (r.row_no === edited) table.tBodies[0].rows[i].className = "picked";
+      if (isEdited(r)) table.tBodies[0].rows[i].className = "picked";
     });
     wrap.appendChild(table);
     return wrap;
@@ -33,7 +35,7 @@
       if (reply.raised) {
         target.appendChild(D.errorBlock(reply.raised));
       } else {
-        var hit = edited !== null && reply.result.rows.some(function (r) { return r.row_no === edited; });
+        var hit = edited !== null && reply.result.rows.some(isEdited);
         target.appendChild(D.el("p", "count", "어긋남 " + reply.result.count + "건" + (edited === null ? ""
           : hit ? ". 방금 고친 " + edited + "행이 잡혔다." : ". 방금 고친 " + edited + "행은 어긋남이 아니다.")));
         target.appendChild(mismatchTable(reply.result));
