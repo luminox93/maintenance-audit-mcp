@@ -1,11 +1,12 @@
-"""데모 페이지 끝에서 끝 확인: 헤드리스 크롬으로 docs/index.html을 열어 실험대를 실제로 누른다.
+"""데모 페이지 끝에서 끝 확인: 헤드리스 크롬으로 docs/index.html을 열어 여섯 탭에서 값을 실제로 바꿔 본다.
 
 사용: python scripts/check_demo_page.py [--shots 폴더]
-확인: 실행 환경 켜기, 도구 6개 예시 = demo_results.json, 틀린 입력 오류 꼴, SQL 쓰기 실패,
-불변 트리거 오류, 닫는 문구 검사기 통과·걸림(planted.json), 파이프라인 수치, 상품 정보 검수 분야의
-같은 확인(check_demo_listing.py), 두 번째 판정기 표, 평가 절(check_demo_eval.py), 콘솔 오류 0,
+확인: 첫 화면(1440×900, 360×800)에 문구 입력 칸·바꿔 보기 단추·검사 결과가 화면 안에 보임,
+실행 환경이 저절로 켜짐, 두 분야에서 문구 검사·질문하기·장부 값 바꾸기·파이프라인·SQL의 결과가
+같은 입력을 이 컴퓨터의 Python으로 직접 돌린 값과 같음(check_demo_tabs.py, check_demo_run.py),
+평가 탭 경계값과 표(check_demo_eval.py), 두 번째 판정기(check_demo_more.py), 콘솔 오류 0,
 오프라인일 때 저장된 결과 보기로 내려감. 인터넷(고정한 Pyodide 주소)이 필요하다.
---shots를 주면 좁은 화면(360px) 밝은·어두운 갈무리를 그 폴더에 둔다.
+--shots를 주면 첫 화면 두 크기의 갈무리를 그 폴더에 둔다.
 """
 
 import argparse
@@ -17,30 +18,37 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cdp_pipe import Chrome, CdpError  # noqa: E402
-from check_demo_listing import check_listing, check_second_opinion  # noqa: E402
-from check_demo_eval import check_eval  # noqa: E402
+from check_demo_eval import check_eval, check_sweep  # noqa: E402
+from check_demo_more import check_second_opinion  # noqa: E402
+from check_demo_run import check_pipeline, check_sql  # noqa: E402
+from check_demo_tabs import check_ask, check_close, check_ledger  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PAGE_PATH = REPO_ROOT / "docs" / "index.html"
 FIXTURES = REPO_ROOT / "data" / "fixtures"
-NARROW_WIDTH = 360
-NARROW_HEIGHT = 800
+VIEWPORTS = ((1440, 900, False), (360, 800, True))
+# 첫 화면 안에 들어와야 하는 요소: 문구 입력 칸, 첫 바꿔 보기 단추, 검사 결과 줄
+FIRST_SCREEN = ("#close-text", "#close-mutations button", "#close-result .verdict")
 
-# 페이지 안에서 쓰는 작은 조작 도구. 결과 칸의 data-state가 done이 될 때까지 기다린다.
+# 페이지 안에서 쓰는 작은 조작 도구. 결과 칸의 data-run이 바뀌고 data-state가 done이 될 때까지 기다린다.
 HELPERS = r"""
 window.__check = {
-  wait: function (sel, ms) {
+  run: function (sel) { return document.querySelector(sel).getAttribute("data-run"); },
+  waitAfter: function (sel, before, ms) {
     return new Promise(function (resolve, reject) {
       var start = Date.now();
       (function poll() {
         var box = document.querySelector(sel);
-        if (box && box.getAttribute("data-state") === "done") return resolve(true);
+        if (box.getAttribute("data-run") !== before && box.getAttribute("data-state") === "done") return resolve(true);
         if (Date.now() - start > (ms || 200000)) return reject(new Error("시간 초과: " + sel));
-        setTimeout(poll, 50);
+        setTimeout(poll, 30);
       })();
     });
   },
-  raw: function (sel) { return JSON.parse(document.querySelector(sel + " [data-raw]").textContent); },
+  raw: function (sel) {
+    var node = document.querySelector(sel + " [data-raw]");
+    return node ? JSON.parse(node.textContent) : { text: document.querySelector(sel).textContent };
+  },
   click: function (sel) { document.querySelector(sel).click(); },
   set: function (sel, value) {
     var node = document.querySelector(sel);
@@ -49,13 +57,13 @@ window.__check = {
     node.dispatchEvent(new Event("change", { bubbles: true }));
   },
   act: async function (steps, box) {
+    var before = this.run(box);
     for (var i = 0; i < steps.length; i++) {
       var s = steps[i];
       if (s[0] === "click") this.click(s[1]); else this.set(s[1], s[2]);
-      // 단계가 일을 시작했으면(busy) 끝날 때까지 기다린다
-      if (box && document.querySelector(box).getAttribute("data-state") === "busy") await this.wait(box);
     }
-    return box ? this.raw(box) : null;
+    await this.waitAfter(box, before);
+    return this.raw(box);
   }
 };
 true
@@ -71,7 +79,7 @@ class Checker:
         return self.chrome.evaluate(self.session, expression, timeout)
 
     def act(self, steps, box):
-        """steps: [("click", 선택자)] 또는 [("set", 선택자, 값)]. 단계마다 box가 done이 되길 기다린다."""
+        """steps: [("click", 선택자)] 또는 [("set", 선택자, 값)]. 결과 칸의 새 실행이 끝나길 기다린다."""
         return self.js(f"window.__check.act({json.dumps(steps)}, {json.dumps(box)})")
 
     def expect(self, name, ok, detail=""):
@@ -87,154 +95,111 @@ def wait_attribute(checker, name, values, timeout=240):
         value = checker.js(expr)
         if value in values:
             return value
-        time.sleep(0.2)
+        time.sleep(0.1)
     raise CdpError(f"{name}가 {values} 가운데 하나가 되지 않았다")
 
 
-def check_tools(c, results):
-    for q in results["questions"]:
-        raw = c.act([("click", f'#tool-examples [data-example="{q["id"]}"]')], "#tool-result")
-        c.expect(f"도구 {q['id']} {raw.get('call')} = demo_results.json", raw.get("result") == q["result"],
-                 json.dumps(raw)[:300])
-    wrong = {"wrong-1": "R-3", "wrong-2": "61", "wrong-3": "2025-02-30"}
-    for key, needle in wrong.items():
-        raw = c.act([("click", f'#tool-wrong-examples [data-example="{key}"]')], "#tool-result")
-        result = raw.get("result") or {}
-        c.expect(f"틀린 입력 {needle} → invalid_input", result.get("error") == "invalid_input"
-                 and needle in result.get("detail", ""), json.dumps(raw)[:300])
-
-
-def check_sql(c, results):
-    raw = c.act([("set", "#sql-preset", "01_equipment_history.sql"),
-                 ("set", "#sql-param-equipment_id", "R-003"), ("click", "#sql-run")], "#sql-result")
-    rows = [dict(zip(raw.get("columns", []), row)) for row in raw.get("rows", [])]
-    c.expect("SQL 질의 01(R-003) = 도구 q1 결과", rows == results["questions"][0]["result"]["rows"],
-             json.dumps(raw)[:300])
-    raw = c.act([("click", '#sql-examples [data-example="delete-readonly"]')], "#sql-result")
-    raised = raw.get("raised") or {}
-    c.expect("읽기 전용 연결 DELETE 실패", raised.get("type") == "sqlite3.OperationalError"
-             and "readonly" in raised.get("message", ""), json.dumps(raw))
-    raw = c.act([("click", '#sql-examples [data-example="update-practice"]')], "#sql-result")
-    raised = raw.get("raised") or {}
-    c.expect("연습 복사본 UPDATE → 불변 트리거 오류",
-             raised.get("message") == "immutable: maintenance_record", json.dumps(raw))
-
-
-def check_close(c, planted):
-    for item in planted["wrong_close_texts"]:
-        raw = c.act([("set", "#close-draft", item["request_id"]), ("click", "#close-run")],
-                    "#close-result")
-        c.expect(f"검사기 {item['request_id']} 걸림 {item['kind']}",
-                 raw.get("passed") is False and raw.get("failures") == [item["kind"]], json.dumps(raw))
-        raw = c.act([("click", "#close-fill-expected"), ("click", "#close-run")], "#close-result")
-        c.expect(f"검사기 {item['request_id']} 맞는 값 채우기 → 통과", raw.get("passed") is True,
-                 json.dumps(raw))
-    raw = c.act([("click", "#close-restore"), ("click", "#close-run")], "#close-result")
-    c.expect("검사기 원래 초안으로 → 다시 걸림", raw.get("passed") is False, json.dumps(raw))
-    dependent = planted["correction_dependent_draft"]
-    raw = c.act([("set", "#close-draft", dependent), ("click", "#close-run")], "#close-result")
-    c.expect(f"검사기 정정 반영 초안 {dependent} 통과", raw.get("passed") is True, json.dumps(raw))
-
-
-def check_pipeline(c, results, planted):
-    for attempt in ("처음", "처음 상태로 뒤 다시"):
-        raw = c.act([("click", "#pipeline-run")], "#pipeline-live")
-        c.expect(f"파이프라인({attempt}) 요약 = demo_results.json", raw.get("summary") == results["pipeline"],
-                 json.dumps(raw.get("summary")))
-        failed = sorted((r["request_id"], r["check_failures"]) for r in raw.get("rows", [])
-                        if r["check_passed"] is False)
-        expected = sorted((w["request_id"], [w["kind"]]) for w in planted["wrong_close_texts"])
-        c.expect(f"파이프라인({attempt}) 걸린 건 = planted.json", failed == expected, str(failed))
-        holds = sorted((r["request_id"], r["reasons"]) for r in raw.get("rows", []) if r["verdict"] == "hold")
-        want = sorted((h["request_id"], [h["reason"]]) for h in planted["judge_holds"])
-        c.expect(f"파이프라인({attempt}) 보류 건 = planted.json", holds == want, str(holds))
-        raw = c.act([("click", "#pipeline-reset")], "#pipeline-live")
-        c.expect(f"파이프라인({attempt}) 처음 상태로 → 복사본 2개 지움", len(raw.get("removed", [])) == 2,
-                 json.dumps(raw))
-
-
-def shoot(chrome, session, path, dark):
-    chrome.send("Emulation.setDeviceMetricsOverride", {"width": NARROW_WIDTH, "height": NARROW_HEIGHT,
-                "deviceScaleFactor": 2, "mobile": True}, session)
-    chrome.send("Emulation.setEmulatedMedia", {"features": [
-        {"name": "prefers-color-scheme", "value": "dark" if dark else "light"}]}, session)
-    size = chrome.send("Page.getLayoutMetrics", session=session)["cssContentSize"]
-    shot = chrome.send("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": True,
-                       "clip": {"x": 0, "y": 0, "width": NARROW_WIDTH, "height": size["height"],
-                                "scale": 1}}, session)
-    path.write_bytes(base64.b64decode(shot["data"]))
-    return path
-
-
-def run_online(chrome, fixtures, shots):
-    results, planted = fixtures["maintenance"]
-    session = chrome.open_page(PAGE_PATH.as_uri())
-    c = Checker(chrome, session)
-    wait_attribute(c, "data-ready", ("yes",), 30)
-    c.js(HELPERS)
-    c.expect("Pyodide 없이 저장된 결과 보기(질문 6개)",
-             c.js("document.querySelectorAll('#question-list input').length") == 6)
-    if shots:
-        shoot(chrome, session, shots / "narrow-light-before.png", dark=False)
-    started = time.monotonic()
-    c.js("window.__check.click('#runtime-start'); true")
-    state = wait_attribute(c, "data-runtime", ("ready", "failed"))
-    seconds = time.monotonic() - started
-    c.expect("실행 환경 준비", state == "ready", c.js("document.getElementById('runtime-status').textContent"))
-    measured = c.js("document.documentElement.getAttribute('data-runtime-seconds')")
-    print(f"첫 실행 준비까지: 바깥에서 잰 값 {seconds:.1f}초, 페이지가 잰 값 {measured}초")
-    if state == "ready":
-        check_tools(c, results)
-        check_sql(c, results)
-        check_close(c, planted)
-        check_pipeline(c, results, planted)
-        check_listing(c, *fixtures["listing"])
-        c.act([("click", "#pipeline-run")], "#pipeline-live")
-    check_second_opinion(c, fixtures["opinion"], fixtures["opinion_jev"])
-    check_eval(c)
-    errors = chrome.errors(session)
-    c.expect("콘솔 오류 0", not errors, "; ".join(errors))
-    if shots:
-        print("갈무리:", shoot(chrome, session, shots / "narrow-dark-after.png", dark=True).name,
-              shoot(chrome, session, shots / "narrow-light-after.png", dark=False).name)
-    return c
-
-
-def run_offline(chrome):
-    """Pyodide 주소를 막고 열면 실패를 밝히고 저장된 결과 보기가 남는다."""
+def open_sized(chrome, width, height, mobile, block=False):
     session = chrome.open_page("about:blank")
-    chrome.send("Network.setBlockedURLs", {"urls": ["*cdn.jsdelivr.net*"]}, session)
+    chrome.send("Emulation.setDeviceMetricsOverride", {"width": width, "height": height,
+                "deviceScaleFactor": 1, "mobile": mobile}, session)
+    if block:
+        chrome.send("Network.setBlockedURLs", {"urls": ["*cdn.jsdelivr.net*"]}, session)
     chrome.send("Page.navigate", {"url": PAGE_PATH.as_uri()}, session)
     c = Checker(chrome, session)
     wait_attribute(c, "data-ready", ("yes",), 30)
     c.js(HELPERS)
-    raw_text = c.js("window.__check.click('#tool-examples [data-example=\"q1\"]');"
-                    "window.__check.wait('#tool-result').then(function () {"
-                    "return document.getElementById('tool-result').textContent; })")
-    state = c.js("document.documentElement.getAttribute('data-runtime')")
+    return c
+
+
+def check_first_screen(chrome, width, height, mobile, shots):
+    """열자마자(실행 환경을 받기 전에도) 입력 칸·단추·결과가 스크롤 없이 화면 안에 있는가."""
+    c = open_sized(chrome, width, height, mobile)
+    boxes = c.js("[" + ",".join(f"document.querySelector({json.dumps(s)}).getBoundingClientRect().toJSON()"
+                                for s in FIRST_SCREEN) + "]")
+    inside = all(b["top"] >= 0 and b["bottom"] <= height and b["right"] <= width and b["height"] > 0 for b in boxes)
+    c.expect(f"첫 화면 {width}×{height}: 입력 칸·바꿔 보기·검사 결과가 화면 안",
+             inside, json.dumps([(round(b["top"]), round(b["bottom"])) for b in boxes]))
+    c.expect(f"첫 화면 {width}×{height}: 가로 넘침 없음",
+             c.js("document.documentElement.scrollWidth") <= width, str(c.js("document.documentElement.scrollWidth")))
+    state = wait_attribute(c, "data-runtime", ("ready", "failed"))
+    c.expect(f"첫 화면 {width}×{height}: 실행 환경이 단추 없이 켜짐", state == "ready",
+             c.js("document.getElementById('runtime-status').textContent"))
+    c.js("window.__check.waitAfter('#close-result', '__none__')")
+    c.expect(f"첫 화면 {width}×{height}: 켜진 뒤 실제 실행 결과로 바뀜",
+             c.js("document.getElementById('close-result').getAttribute('data-source')") == "live")
+    if shots:
+        shot = chrome.send("Page.captureScreenshot", {"format": "png"}, c.session)
+        (shots / f"first-{width}x{height}.png").write_bytes(base64.b64decode(shot["data"]))
+    return c
+
+
+def run_online(chrome, fixtures):
+    c = open_sized(chrome, 1440, 900, False)
+    started = time.monotonic()
+    state = wait_attribute(c, "data-runtime", ("ready", "failed"))
+    measured = c.js("document.documentElement.getAttribute('data-runtime-seconds')")
+    print(f"실행 준비까지: 바깥에서 잰 값 {time.monotonic() - started:.1f}초, 페이지가 잰 값 {measured}초")
+    c.expect("실행 환경 준비", state == "ready", c.js("document.getElementById('runtime-status').textContent"))
+    if state == "ready":
+        for domain in ("maintenance", "listing"):
+            results, planted, wrong, holds = fixtures[domain]
+            c.js(f"window.__check.click('#domain-{domain}'); true")
+            c.expect(f"분야 {domain}", c.js("document.documentElement.getAttribute('data-domain')") == domain)
+            check_close(c, domain, wrong)
+            check_ask(c, domain, results)
+            check_ledger(c, domain, results)
+            check_pipeline(c, domain, results, wrong, holds)
+            check_sql(c, domain)
+    check_sweep(c)
+    check_eval(c)
+    check_second_opinion(c, fixtures["opinion"], fixtures["opinion_jev"])
+    errors = chrome.errors(c.session)
+    c.expect("콘솔 오류 0", not errors, "; ".join(errors))
+    return c
+
+
+def run_offline(chrome):
+    """Pyodide 주소를 막고 열면 실패를 밝히고, 저장된 결과는 그대로, 고친 문구는 돌리지 못함을 밝힌다."""
+    c = open_sized(chrome, 1440, 900, False, block=True)
+    state = wait_attribute(c, "data-runtime", ("ready", "failed"), 60)
     status = c.js("document.getElementById('runtime-status').textContent")
     c.expect("오프라인: 실패를 화면에 밝힘", state == "failed" and "받지 못했다" in status, status)
-    c.expect("오프라인: 실험대가 저장된 결과 보기로 안내", "저장된 결과 보기" in raw_text, raw_text)
-    c.expect("오프라인: 저장된 결과 보기 그대로",
-             c.js("document.querySelectorAll('#answer table tbody tr').length") > 0)
+    c.expect("오프라인: 첫 화면 문구 검사는 저장된 결과", c.js(
+        "document.getElementById('close-result').getAttribute('data-source')") == "stored")
+    text = c.act([("click", '#close-mutations [data-mutation]')], "#close-result").get("text", "")
+    c.expect("오프라인: 고친 문구는 돌리지 못함을 밝힘", "실행 환경이 없어" in text, text)
+    c.js("Demo.selectTab('ask'); true")
+    c.expect("오프라인: 질문하기 저장된 결과 표", c.js("document.querySelectorAll('#ask-result tbody tr').length") > 0)
     return c
+
+
+def _fixtures():
+    read = lambda path: json.loads((FIXTURES / path).read_text(encoding="utf-8"))  # noqa: E731
+    planted, listing = read("planted.json"), read("listing/planted.json")
+    return {
+        "maintenance": (read("demo_results.json"), planted,
+                        {w["request_id"]: [w["kind"]] for w in planted["wrong_close_texts"]},
+                        {h["request_id"]: h["reason"] for h in planted["judge_holds"]}),
+        "listing": (read("listing/demo_results.json"), listing,
+                    {w["request_id"]: w["failures"] for w in listing["wrong_decisions"]},
+                    {h["request_id"]: h["reason"] for h in listing["judge_holds"]}),
+        "opinion": read("second_opinion_results.json"),
+        "opinion_jev": read("second_opinion_results_jev.json"),
+    }
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--shots", type=Path, help="좁은 화면 갈무리를 둘 폴더")
+    parser.add_argument("--shots", type=Path, help="첫 화면 갈무리를 둘 폴더")
     args = parser.parse_args(argv)
-    read = lambda path: json.loads((FIXTURES / path).read_text(encoding="utf-8"))  # noqa: E731
-    fixtures = {"maintenance": (read("demo_results.json"), read("planted.json")),
-                "listing": (read("listing/demo_results.json"), read("listing/planted.json")),
-                "opinion": read("second_opinion_results.json"),
-                "opinion_jev": read("second_opinion_results_jev.json")}
     if args.shots:
         args.shots.mkdir(parents=True, exist_ok=True)
     print(f"페이지 크기: {PAGE_PATH.stat().st_size} 바이트")
     chrome = Chrome()
     try:
-        checkers = [run_online(chrome, fixtures, args.shots), run_offline(chrome)]
+        checkers = [check_first_screen(chrome, w, h, m, args.shots) for w, h, m in VIEWPORTS]
+        checkers += [run_online(chrome, _fixtures()), run_offline(chrome)]
     finally:
         chrome.close()
     passed = sum(len(c.passed) for c in checkers)

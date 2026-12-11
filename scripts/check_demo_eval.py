@@ -1,15 +1,17 @@
 """데모 페이지 평가 절 확인: 표·사실 줄·표본 보기가 summary.json·cases.jsonl·결과 파일과 같은지 본다.
 
-check_demo_page.py가 부른다. 실행 환경(Pyodide) 없이도 보이는 절이라 온라인·오프라인 어느 쪽에서도 된다.
+check_demo_page.py가 부른다. 실행 환경(Pyodide) 없이도 보이는 탭이라 온라인·오프라인 어느 쪽에서도 된다.
+경계값 슬라이더는 움직인 뒤 보이는 값을 결과 파일에서 직접 다시 센 값과 견준다.
 """
 
 import json
 from pathlib import Path
 
 from eval_page_data import EVALSET_DIR, JUDGE_ORDER, eval_page_data
-from maintenance_audit.evalset.metrics import percent_text
+from maintenance_audit.evalset.metrics import cascade, noul_to_preds, percent_text, rates
 
 ANSWER_TEXT = {"correct": "맞음", "wrong": "틀림", "unknown": "판단 못 함"}
+SWEEP_POINTS = (("jev:two_lines", "0.3"), ("jev:two_lines", "0.8"), ("laya:baseline", "0.65"))
 
 
 def _cases_by_id():
@@ -76,3 +78,31 @@ def check_eval(c):
     answers = _table_rows(c, f'#eval-samples [data-case="{cid}"] div.scroll:last-of-type table')
     want = [[name, ANSWER_TEXT[_result_answer(name, cid, summary["threshold"])]] for name in JUDGE_ORDER]
     c.expect(f"평가 절 {cid} 판정기별 답 = 결과 파일", [r[:2] for r in answers] == want, str(answers))
+
+
+def _sweep_expected(cases, name, threshold):
+    """결과 파일을 직접 읽어 경계값 하나의 보일 글자를 다시 센다(페이지에 넣은 표와 따로)."""
+    eval_cases = [case for case in cases.values() if case["split"] == "eval"]
+    judge, _, mode = name.partition(":")
+    rows = json.loads((EVALSET_DIR / f"results_{judge}.json").read_text(encoding="utf-8"))["modes"][mode]["cases"]
+    rules = json.loads((EVALSET_DIR / "results_normalized.json").read_text(encoding="utf-8"))["cases"]
+    preds = noul_to_preds(eval_cases, {cid: rows[cid]["noul"] for cid in rows}, threshold)
+    r = rates(eval_cases, preds)
+    b = cascade(eval_cases, {cid: row["prediction"] for cid, row in rules.items()}, preds, ask_all=True)
+    return {"recall": f"{percent_text(r['caught'], r['wrong_total'])} ({r['caught']}건)",
+            "false_alarm": f"{percent_text(r['false_alarm'], r['correct_total'])} ({r['false_alarm']}건)",
+            "human_review": f"{b['human_review']}건", "missed_wrong": f"{b['missed_wrong']}건"}
+
+
+def check_sweep(c):
+    cases = _cases_by_id()
+    c.js("Demo.selectTab('eval'); true")
+    for name, threshold in SWEEP_POINTS:
+        shown = c.js("(function () { var s = document.getElementById('sweep-judge'); s.value = " + json.dumps(name) + ";"
+                     "s.dispatchEvent(new Event('change')); var r = document.getElementById('sweep-threshold');"
+                     "r.value = " + json.dumps(threshold) + "; r.dispatchEvent(new Event('input'));"
+                     "return Object.fromEntries(Array.from(document.querySelectorAll('#sweep-out [data-out]'))"
+                     ".map(d => [d.dataset.out, d.textContent])); })()")
+        want = _sweep_expected(cases, name, float(threshold))
+        got = {k: shown.get(k) for k in want}
+        c.expect(f"평가 경계값 {name} {threshold} → 결과 파일에서 다시 센 값", got == want, f"{got} ≠ {want}")
