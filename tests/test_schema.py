@@ -1,6 +1,7 @@
 """불변 트리거와 읽기 전용 연결."""
 
 import sqlite3
+import time
 
 import pytest
 
@@ -47,3 +48,17 @@ def test_readonly_connection_rejects_attach_and_query_only_change(conn, tmp_path
         conn.execute("PRAGMA query_only = 0")
     assert conn.execute("PRAGMA query_only").fetchone()[0] == 1
     assert not other.exists()
+
+
+def test_readonly_time_limit_stops_endless_query(generated):
+    # 끝없는 재귀 질의는 한도 없이 돌리면 영영 끝나지 않는다. 한도를 주면 그 안에 멈춘다.
+    from maintenance_audit.db import connect_readonly, is_time_limit_error
+
+    endless = "WITH RECURSIVE c(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM c) SELECT count(*) FROM c"
+    limited = connect_readonly(generated["db"], time_limit=0.3)
+    started = time.monotonic()
+    with pytest.raises(sqlite3.OperationalError) as caught:
+        limited.execute(endless).fetchone()
+    assert is_time_limit_error(caught.value)
+    assert time.monotonic() - started < 3
+    limited.close()

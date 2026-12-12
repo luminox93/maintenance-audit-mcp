@@ -36,7 +36,12 @@
 
   function show(reply) {
     return function (box) {
-      if (reply.raised) {
+      if (reply.time_limited) {
+        box.appendChild(D.el("p", "verdict dot bad", "시간 한도 " + reply.time_limit_s + "초로 멈춤"));
+        box.appendChild(D.el("p", "aside", "브라우저 탭이 얼지 않게 한 문장을 " + reply.time_limit_s +
+          "초까지만 돌린다. 끝없는 재귀 질의라면 끝나는 조건(WHERE x < 1000 같은)을 넣는다."));
+        box.appendChild(D.errorBlock(reply.raised));
+      } else if (reply.raised) {
         box.appendChild(D.el("p", "verdict dot bad", "막힘·오류: " + reply.raised.type));
         box.appendChild(D.errorBlock(reply.raised));
       } else if (!reply.columns.length) {

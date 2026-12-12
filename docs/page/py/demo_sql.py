@@ -5,6 +5,8 @@
 읽기 전용 연결은 도구가 쓰는 connect_readonly 그대로다(파일 모드 ro + query_only).
 연습 복사본은 원본을 복사한 파일에 connect_writable로 붙는다. 불변 트리거는 그대로 살아 있다.
 모두 사용자 브라우저 메모리 안 파일이다.
+페이지는 브라우저의 주 실행 줄에서 Python을 돌리므로, 두 연결 모두 TIME_LIMIT_SECONDS 시간 한도를 건다.
+한도가 없으면 끝없는 재귀 질의 하나가 탭을 얼린다.
 """
 
 import json
@@ -13,9 +15,10 @@ import shutil
 import time
 
 from demo_runtime import describe_error, paths, to_json
-from maintenance_audit.db import connect_readonly, connect_writable
+from maintenance_audit.db import connect_readonly, connect_writable, is_time_limit_error, set_time_limit
 
 ROW_LIMIT = 200
+TIME_LIMIT_SECONDS = 2.5
 # 분야 → (setup이 둔 원본 경로 키, 연습 복사본 파일 이름)
 DOMAINS = {"maintenance": ("db", "practice.db"), "listing": ("listing_db", "listing_practice.db")}
 TARGET_READONLY = "readonly"
@@ -49,13 +52,15 @@ def _practice_connection(domain):
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source_path(domain), path)
-    return connect_writable(path)
+    conn = connect_writable(path)
+    set_time_limit(conn, TIME_LIMIT_SECONDS)
+    return conn
 
 
 def _connection(target, domain):
     if target == TARGET_PRACTICE:
         return _practice_connection(domain)
-    return connect_readonly(source_path(domain))
+    return connect_readonly(source_path(domain), time_limit=TIME_LIMIT_SECONDS)
 
 
 def reset_practice(domain):
@@ -67,10 +72,10 @@ def reset_practice(domain):
 
 
 def run_sql(sql, params_json, target, domain):
-    """돌려줌: {target, domain, columns, rows(목록의 목록), count, truncated, row_limit, elapsed_ms}
-    또는 {target, domain, raised, elapsed_ms}."""
+    """돌려줌: {target, domain, columns, rows(목록의 목록), count, truncated, row_limit, time_limit_s, elapsed_ms}
+    또는 {target, domain, raised, time_limited, elapsed_ms}. time_limited는 시간 한도로 멈췄을 때 참이다."""
     started = time.perf_counter()
-    reply = {"target": target, "domain": domain, "row_limit": ROW_LIMIT}
+    reply = {"target": target, "domain": domain, "row_limit": ROW_LIMIT, "time_limit_s": TIME_LIMIT_SECONDS}
     try:
         conn = _connection(target, domain)
     except Exception as exc:
@@ -86,7 +91,7 @@ def run_sql(sql, params_json, target, domain):
         reply.update(columns=columns, rows=rows, count=len(rows),
                      truncated=len(fetched) > ROW_LIMIT, changes=conn.total_changes)
     except Exception as exc:  # sqlite3 오류를 화면에 그대로 보인다
-        reply.update(raised=describe_error(exc))
+        reply.update(raised=describe_error(exc), time_limited=is_time_limit_error(exc))
     finally:
         conn.close()
     reply["elapsed_ms"] = round((time.perf_counter() - started) * 1000, 1)

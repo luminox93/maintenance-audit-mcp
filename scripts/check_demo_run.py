@@ -1,10 +1,12 @@
 """데모 페이지 끝에서 끝 확인 중 '파이프라인'·'SQL' 탭(분야 하나씩).
 
 파이프라인: 두 단추의 결과 = demo_results.json·planted.json, 틀린 실행 0 대 실제 수, 건을 누르면 까닭.
-SQL: 저장소 질의의 인자를 바꾼 실행과 자유 입력 = 직접 실행, 쓰기는 읽기 전용 연결이 막음.
+SQL: 저장소 질의의 인자를 바꾼 실행과 자유 입력 = 직접 실행, 쓰기는 읽기 전용 연결이 막음,
+끝없는 재귀 질의는 시간 한도 안에 멈추고 그 뒤에도 페이지가 돈다.
 """
 
 import json
+import time
 
 from page_python import run_calls
 
@@ -16,6 +18,9 @@ DOMAIN = {
                 "free_sql": "SELECT category_id, COUNT(*) AS product_count FROM product\n"
                             "GROUP BY category_id ORDER BY product_count DESC, category_id;"},
 }
+ENDLESS_SQL = "WITH RECURSIVE c(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM c) SELECT count(*) FROM c"
+# 시간 한도(2.5초)에 받기·그리기 여유를 더한 값. 이보다 오래 걸리면 한도가 듣지 않은 것으로 본다.
+ENDLESS_MAX_SECONDS = 6
 
 
 def _dump(value):
@@ -61,6 +66,12 @@ def check_sql(c, domain):
     sql = c.js("document.getElementById('sql-text').value")
     free = c.act([("set", "#sql-text", cfg["free_sql"]), ("click", "#sql-run")], "#sql-result")
     blocked = c.act([("click", '#sql-pills [data-example="delete-readonly"]')], "#sql-result")
+    started = time.monotonic()
+    endless = c.act([("set", "#sql-text", ENDLESS_SQL), ("click", "#sql-run")], "#sql-result")
+    took = time.monotonic() - started
+    shown = c.js("document.querySelector('#sql-result .verdict').textContent")
+    c.expect(f"[{domain}] SQL 끝없는 재귀 질의 → 시간 한도로 멈춤({took:.1f}초)", endless.get("time_limited") is True
+             and took < ENDLESS_MAX_SECONDS and "시간 한도" in shown, f"{took:.1f}초 {shown} {_dump(endless)}")
     raised = blocked.get("raised") or {}
     c.expect(f"[{domain}] SQL 지워 보기 → 읽기 전용 연결이 막음", raised.get("type") == "sqlite3.OperationalError"
              and "readonly" in raised.get("message", ""), _dump(blocked))
@@ -70,3 +81,6 @@ def check_sql(c, domain):
              and _without_time(raw) == _without_time(want[0]), _dump(raw))
     c.expect(f"[{domain}] SQL 자유 입력 = 직접 실행", free.get("count", 0) > 0
              and _without_time(free) == _without_time(want[1]), _dump(free))
+    again = c.act([("set", "#sql-text", cfg["free_sql"]), ("click", "#sql-run")], "#sql-result")
+    c.expect(f"[{domain}] SQL 시간 한도로 멈춘 뒤에도 같은 질의가 돈다", _without_time(again) == _without_time(want[1]),
+             _dump(again))

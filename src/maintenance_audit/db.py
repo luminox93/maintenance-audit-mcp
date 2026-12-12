@@ -2,6 +2,7 @@
 
 import os
 import sqlite3
+import time
 from pathlib import Path
 
 from .constants import DB_PATH_ENV, DEFAULT_DB_PATH
@@ -12,6 +13,8 @@ SCHEMA_PATH = SQL_DIR / "schema.sql"
 QUERY_DIR = SQL_DIR / "queries"
 # 읽기 전용 연결에서 값을 바꾸지 못하게 하는 PRAGMA(읽기는 허용).
 LOCKED_PRAGMAS = frozenset({"query_only"})
+# 시간 한도를 볼 간격(SQLite 가상 기계 명령 수). 작을수록 빨리 멈추고 조금 느려진다.
+PROGRESS_STEPS = 10_000
 
 
 def resolve_db_path(path=None):
@@ -30,9 +33,27 @@ def _readonly_authorizer(action, arg1, arg2, _db_name, _trigger):
     return sqlite3.SQLITE_OK
 
 
-def connect_readonly(path=None):
+def set_time_limit(conn, seconds):
+    """지금부터 seconds초가 지나면 돌던 문장을 멈춘다(sqlite3.OperationalError 'interrupted').
+
+    끝없는 재귀 질의도 멈춘다. 다시 부르면 그때부터 새로 센다. None이면 한도를 푼다.
+    """
+    if seconds is None:
+        conn.set_progress_handler(None, 0)
+        return
+    deadline = time.monotonic() + seconds
+    conn.set_progress_handler(lambda: 1 if time.monotonic() > deadline else 0, PROGRESS_STEPS)
+
+
+def is_time_limit_error(exc):
+    """set_time_limit이 멈춘 문장의 예외인가."""
+    return isinstance(exc, sqlite3.OperationalError) and str(exc) == "interrupted"
+
+
+def connect_readonly(path=None, time_limit=None):
     """읽기 전용 연결. 파일 열기 모드와 query_only 두 겹으로 쓰기를 막는다.
-    ATTACH와 query_only 바꾸기는 권한 검사로 거절한다(붙인 다른 파일에 쓰는 길을 막는다)."""
+    ATTACH와 query_only 바꾸기는 권한 검사로 거절한다(붙인 다른 파일에 쓰는 길을 막는다).
+    time_limit(초)을 주면 연결을 연 때부터 그 시간이 지나면 돌던 문장을 멈춘다(set_time_limit)."""
     db_path = resolve_db_path(path)
     if not db_path.exists():
         raise FileNotFoundError(f"데이터베이스 파일이 없다: {db_path}")
@@ -40,6 +61,8 @@ def connect_readonly(path=None):
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA query_only = ON")
     conn.set_authorizer(_readonly_authorizer)
+    if time_limit is not None:
+        set_time_limit(conn, time_limit)
     return conn
 
 
