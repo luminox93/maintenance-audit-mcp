@@ -55,25 +55,37 @@ def rows(domain):
     return to_json({"domain": domain, "rows": found, "editable": list(cfg["editable"])})
 
 
-def find(domain):
-    """어긋남 찾기 도구를 사본(없으면 원본 복사본을 새로 만듦)에 돌린다."""
+def _run_tool(domain):
     cfg = DOMAINS[domain]
     path = _ensure_copy(domain)
     before = os.environ.get(cfg["env"])
     os.environ[cfg["env"]] = str(path)
     try:
-        result = cfg["tool"]()
+        return cfg["tool"]()
     finally:
         if before is None:
             os.environ.pop(cfg["env"], None)
         else:
             os.environ[cfg["env"]] = before
-    return to_json({"domain": domain, "call": cfg["tool"].__name__ + "()", "result": result})
+
+
+def find(domain):
+    """어긋남 찾기 도구를 사본(없으면 원본 복사본을 새로 만듦)에 돌린다."""
+    return to_json({"domain": domain, "call": DOMAINS[domain]["tool"].__name__ + "()", "result": _run_tool(domain)})
+
+
+def compare(before_rows, after_rows):
+    """고치기 전·뒤 어긋남 목록을 견준다. 행 전체가 같으면 같은 어긋남이다.
+    돌려줌: {before_count, new_rows(뒤 목록에서 새로 생기거나 바뀐 행의 차례), gone(앞에만 있던 행)}."""
+    return {"before_count": len(before_rows),
+            "new_rows": [i for i, row in enumerate(after_rows) if row not in before_rows],
+            "gone": [row for row in before_rows if row not in after_rows]}
 
 
 def save(domain, row_no, values_json):
-    """values_json: {칸 이름: 값}. 고칠 수 있는 칸만 사본에 적고, 어긋남 찾기를 다시 돌린다."""
+    """values_json: {칸 이름: 값}. 고칠 수 있는 칸만 사본에 적고, 어긋남 찾기를 다시 돌려 고치기 전과 견준다."""
     cfg = DOMAINS[domain]
+    before_rows = _run_tool(domain)["rows"]
     values = {k: (v if v != "" else None) for k, v in json.loads(values_json).items()
               if k in cfg["editable"]}
     conn = connect_writable(_ensure_copy(domain))
@@ -87,7 +99,8 @@ def save(domain, row_no, values_json):
     finally:
         conn.close()
     found = json.loads(find(domain))
-    return to_json({**found, "row_no": int(row_no), "saved": values})
+    return to_json({**found, "row_no": int(row_no), "saved": values,
+                    "changes": compare(before_rows, found["result"]["rows"])})
 
 
 def try_immutable(domain):

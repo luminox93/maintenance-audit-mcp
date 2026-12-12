@@ -12,21 +12,41 @@
 
   function isEdited(r) { return edited !== null && r.row_no === edited; }
 
-  function mismatchTable(result) {
+  // 표 첫 칸 표시: 고치기 전과 견줘 새로 생기거나 바뀐 행(Python compare가 정함), 그다음 방금 고친 행 번호
+  function markOf(r, i, changes) {
+    if (changes && changes.new_rows.indexOf(i) >= 0) return { text: "방금 고친 결과로 생긴 어긋남", cls: "dot bad mark" };
+    if (isEdited(r)) return { text: "방금 고친 행", cls: "dot bad mark" };
+    return { text: "" };
+  }
+
+  function mismatchTable(result, changes) {
     var keys = result.rows.length ? Object.keys(result.rows[0]) : [];
     var wrap = D.el("div", "scroll");
     var table = D.el("table");
     table.setAttribute("aria-label", "어긋남 찾기 결과 표");
+    var marks = result.rows.map(function (r, i) { return markOf(r, i, changes); });
     D.buildTable(table, [{ label: "" }].concat(keys.map(function (k) { return { label: D.label(k), key: k }; })),
-      result.rows.map(function (r) {
-        var mark = isEdited(r) ? { text: "방금 고친 행", cls: "dot bad" } : { text: "" };
-        return [mark].concat(keys.map(function (k) { return D.formatValue(r[k]); }));
+      result.rows.map(function (r, i) {
+        return [marks[i]].concat(keys.map(function (k) { return D.formatValue(r[k]); }));
       }));
-    result.rows.forEach(function (r, i) {
-      if (isEdited(r)) table.tBodies[0].rows[i].className = "picked";
-    });
+    marks.forEach(function (m, i) { if (m.text) table.tBodies[0].rows[i].className = "picked"; });
     wrap.appendChild(table);
     return wrap;
+  }
+
+  function summary(reply) {
+    var count = "어긋남 " + reply.result.count + "건";
+    var changes = reply.changes;
+    if (edited === null || !changes) return count + ".";
+    var made = changes.new_rows.length;
+    var gone = changes.gone.length;
+    var hit = reply.result.rows.some(isEdited);
+    var parts = [count + "(고치기 전 " + changes.before_count + "건)."];
+    if (made) parts.push("방금 고친 결과로 생긴 어긋남 " + made + "건.");
+    if (gone) parts.push("고쳐서 사라진 어긋남 " + gone + "건.");
+    if (!made && !gone) parts.push("고치기 전과 어긋남이 같다.");
+    if (!hit && !made) parts.push("방금 고친 " + edited + "행은 어긋남이 아니다.");
+    return parts.join(" ");
   }
 
   function renderFind(reply) {
@@ -35,10 +55,8 @@
       if (reply.raised) {
         target.appendChild(D.errorBlock(reply.raised));
       } else {
-        var hit = edited !== null && reply.result.rows.some(isEdited);
-        target.appendChild(D.el("p", "count", "어긋남 " + reply.result.count + "건" + (edited === null ? ""
-          : hit ? ". 방금 고친 " + edited + "행이 잡혔다." : ". 방금 고친 " + edited + "행은 어긋남이 아니다.")));
-        target.appendChild(mismatchTable(reply.result));
+        target.appendChild(D.el("p", "count", summary(reply)));
+        target.appendChild(mismatchTable(reply.result, reply.changes));
       }
       target.appendChild(D.rawBlock(reply));
     };
@@ -146,6 +164,14 @@
     D.showStored(box(), renderFind({ call: D.callText(q.tool, q.params), result: q.result }));
     // 분야를 바꾸면 그 분야의 사본을 처음으로 돌린다(보이는 행과 사본이 늘 같게)
     if (D.isReady()) D.callPython("demo_ledger", "reset", domain.id);
+    liveIfStored();
+  }
+
+  // 실행 환경이 준비된 뒤 이 탭을 보면, 저장된 첫 결과를 실제 실행 결과로 바꾼다.
+  function liveIfStored() {
+    if (!D.isReady() || D.currentTab() !== "ledger" || box().getAttribute("data-source") !== "stored") return;
+    var domain = D.domainId;
+    D.runInto(box(), async function () { return renderFind(await D.callPython("demo_ledger", "find", domain)); });
   }
 
   D.initLedgerTab = function () {
@@ -154,5 +180,7 @@
     D.byId("ledger-reset").addEventListener("click", reset);
     D.byId("ledger-immutable").addEventListener("click", tryImmutable);
     D.onDomain(renderDomain);
+    D.onReady(liveIfStored);
+    D.onTab(liveIfStored);
   };
 })(Demo);

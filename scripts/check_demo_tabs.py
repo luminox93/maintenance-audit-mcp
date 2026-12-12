@@ -95,6 +95,7 @@ def check_ledger(c, domain, results):
     """시트 한 칸을 고치면 어긋남 찾기에 그 행이 잡힘(= 직접 실행), 불변 표 고치기는 트리거 오류, 처음으로."""
     cfg = DOMAIN[domain]
     c.js("Demo.selectTab('ledger'); true")
+    c.expect(f"[{domain}] 장부 탭을 열면 첫 결과가 저절로 실제 실행으로 바뀜", c.js("window.__check.waitLive('#ledger-result')"))
     marks = c.js("document.querySelectorAll('#ledger-result tr.picked').length")
     c.expect(f"[{domain}] 장부 저장된 결과: 고치기 전에는 '방금 고친 행' 표시 없음", marks == 0, str(marks))
     stored = next(q for q in results["questions"] if q["tool"].endswith("mismatch"))
@@ -124,3 +125,23 @@ def check_ledger(c, domain, results):
     c.expect(f"[{domain}] 장부 고침 결과 = 직접 실행", saved == wanted[0], _dump(saved))
     c.expect(f"[{domain}] 불변 표 오류 = 직접 실행", immutable == wanted[1], _dump(immutable))
     c.expect(f"[{domain}] 처음으로 결과 = 직접 실행", raw == wanted[3], _dump(raw))
+    check_ledger_blank_request(c, domain, row)
+
+
+def check_ledger_blank_request(c, domain, row):
+    """요청 번호를 비우면 행 번호 없는 '시트에 없음'이 새로 생긴다. 그 줄을 '방금 고친 결과로 생긴 어긋남'으로 표시한다."""
+    raw = c.act([("set", "#ledger-row", str(row["row_no"])), ("set", "#ledger-field-request_id", ""),
+                 ("click", "#ledger-save")], "#ledger-result")
+    changes = raw.get("changes") or {}
+    rows = (raw.get("result") or {}).get("rows", [])
+    made = [rows[i] for i in changes.get("new_rows", [])]
+    marked = c.js("Array.from(document.querySelectorAll('#ledger-result tbody tr'))"
+                  ".filter(tr => tr.cells[0].textContent === '방금 고친 결과로 생긴 어긋남').length")
+    line = c.js("document.querySelector('#ledger-result .count').textContent")
+    # 검사 7차 5-3: 상품 정보 검수에서 요청 번호를 비우면 행 번호 없는 '운영 시트에 없음'이 는다
+    must_grow = domain == "listing"
+    c.expect(f"[{domain}] 장부 {row['row_no']}행 요청 번호 비움 → 새 어긋남 {len(made)}건을 표시",
+             (not must_grow or any(r["row_no"] is None for r in made)) and marked == len(made)
+             and not (made and "어긋남이 아니다" in line)
+             and f"고치기 전 {changes.get('before_count')}건" in line, f"{line} {marked} {_dump(changes)}")
+    c.act([("click", "#ledger-reset")], "#ledger-result")

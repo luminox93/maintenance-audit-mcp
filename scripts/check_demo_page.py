@@ -45,6 +45,17 @@ window.__check = {
       })();
     });
   },
+  waitLive: function (sel, ms) {
+    return new Promise(function (resolve, reject) {
+      var start = Date.now();
+      (function poll() {
+        var box = document.querySelector(sel);
+        if (box.getAttribute("data-source") === "live" && box.getAttribute("data-state") === "done") return resolve(true);
+        if (Date.now() - start > (ms || 30000)) return reject(new Error("실제 실행으로 바뀌지 않음: " + sel));
+        setTimeout(poll, 30);
+      })();
+    });
+  },
   raw: function (sel) {
     var node = document.querySelector(sel + " [data-raw]");
     return node ? JSON.parse(node.textContent) : { text: document.querySelector(sel).textContent };

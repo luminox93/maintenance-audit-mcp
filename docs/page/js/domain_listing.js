@@ -12,7 +12,7 @@
       valid_until: "유효 기한", state: "서류 상태", days_left: "남은 날 수", vendor_id: "공급사 번호",
       category_id: "품목군 번호", has_draft: "판정 문구 초안", reject_count: "반려 건수",
       first_rejected_at: "첫 반려 일시", last_rejected_at: "마지막 반려 일시",
-      row_no: "운영 시트 행 번호", sheet_value: "운영 시트 값", system_value: "등록 시스템 값",
+      row_no: "운영 시트 행 번호", sheet_date: "운영 시트 날짜", sheet_value: "운영 시트 값", system_value: "등록 시스템 값",
       min_count: "기준 건수", status: "검수 요청 상태", draft_text: "판정 문구 초안"
     },
     valueLabels: {
