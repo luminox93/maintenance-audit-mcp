@@ -57,6 +57,8 @@ h3 { font-size: 15px; margin: 1.4rem 0 0.3rem; }
 .runtime { margin: 0; font-size: 13px; color: var(--ink-soft); display: flex; align-items: center; gap: 0.45rem; }
 .runtime-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); flex: none; }
 [data-runtime="loading"] .runtime-dot { background: var(--ink-soft); }
+.elapsed { font-variant-numeric: tabular-nums; margin-left: 0.3rem; white-space: nowrap; }
+.elapsed:empty { display: none; }
 [data-runtime="ready"] .runtime-dot { background: var(--ok); }
 [data-runtime="ready"] #runtime-status { color: var(--ok); }
 [data-runtime="failed"] .runtime-dot { background: var(--bad); }

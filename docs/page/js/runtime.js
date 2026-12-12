@@ -15,9 +15,26 @@
   var startedAt = 0;
   var readyListeners = [];
 
+  var ELAPSED_TICK_MS = 1000;
+  var elapsedTimer = null;
+
   function setStatus(state, text) {
     document.documentElement.setAttribute("data-runtime", state);
     D.byId("runtime-status").textContent = text;
+    if (state !== "loading") stopElapsed();
+  }
+
+  // 받는 동안 지난 시간을 초 단위로 보인다. 읽어 주기 영역(runtime-status) 밖이라 매초 읽히지 않는다.
+  function startElapsed() {
+    var out = D.byId("runtime-elapsed");
+    out.textContent = "· 지난 시간 0초";
+    elapsedTimer = setInterval(function () { out.textContent = "· 지난 시간 " + Math.floor(Number(seconds())) + "초"; }, ELAPSED_TICK_MS);
+  }
+
+  function stopElapsed() {
+    if (elapsedTimer !== null) clearInterval(elapsedTimer);
+    elapsedTimer = null;
+    D.byId("runtime-elapsed").textContent = "";
   }
 
   function loadScript(src) {
@@ -46,6 +63,7 @@
   async function boot() {
     startedAt = performance.now();
     setStatus("loading", "실행 환경 받는 중. 그동안 저장된 결과를 보인다");
+    startElapsed();
     if (typeof window.loadPyodide !== "function") await loadScript(PYODIDE_INDEX_URL + "pyodide.js");
     var py = await window.loadPyodide({ indexURL: PYODIDE_INDEX_URL });
     await py.loadPackage("sqlite3", { messageCallback: function () {} });

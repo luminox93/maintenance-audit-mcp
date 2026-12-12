@@ -13,13 +13,24 @@
 
   D.onTab = function (fn) { listeners.push(fn); };
 
+  // 고른 탭이 탭 줄 밖에 걸쳐 있으면 탭 줄만 옆으로 민다(페이지는 위아래로 움직이지 않는다).
+  var REVEAL_MARGIN = 24;
+  function reveal(tab) {
+    var strip = tab.parentNode;
+    var s = strip.getBoundingClientRect();
+    var t = tab.getBoundingClientRect();
+    if (t.left < s.left) strip.scrollLeft -= s.left - t.left + REVEAL_MARGIN;
+    else if (t.right > s.right) strip.scrollLeft += t.right - s.right + REVEAL_MARGIN;
+  }
+
   D.selectTab = function (name, focus) {
     tabs().forEach(function (tab) {
       var on = tab.getAttribute("data-tab") === name;
       tab.setAttribute("aria-selected", on ? "true" : "false");
       tab.tabIndex = on ? 0 : -1;
       D.byId(tab.getAttribute("aria-controls")).hidden = !on;
-      if (on && focus) tab.focus();
+      if (on && focus) tab.focus({ preventScroll: true });
+      if (on) reveal(tab);
     });
     if (history.replaceState) history.replaceState(null, "", "#" + name);
     listeners.forEach(function (fn) { fn(name); });

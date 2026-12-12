@@ -139,10 +139,29 @@ def check_first_screen(chrome, width, height, mobile, shots):
     c.js("window.__check.waitAfter('#close-result', '__none__')")
     c.expect(f"첫 화면 {width}×{height}: 켜진 뒤 실제 실행 결과로 바뀜",
              c.js("document.getElementById('close-result').getAttribute('data-source')") == "live")
+    if mobile:
+        check_tab_strip_keys(c, width)
     if shots:
         shot = chrome.send("Page.captureScreenshot", {"format": "png"}, c.session)
         (shots / f"first-{width}x{height}.png").write_bytes(base64.b64decode(shot["data"]))
     return c
+
+
+def check_tab_strip_keys(c, width):
+    """좁은 화면에서 방향키로 탭을 옮기면 고른 탭이 탭 줄 안에 다 보이게 탭 줄이 밀린다(검사 7차 5-1)."""
+    names = c.js("Array.from(document.querySelectorAll('[role=tab]')).map(t => t.dataset.tab)")
+    hidden = []
+    for at in range(1, len(names)):
+        c.js(f"document.querySelector('[data-tab={names[at - 1]}]').dispatchEvent("
+             "new KeyboardEvent('keydown', {key: 'ArrowRight', bubbles: true})); true")
+        time.sleep(0.5)  # 탭 줄은 부드럽게 밀린다
+        inside = c.js(f"(function () {{ var s = document.querySelector('.tabs').getBoundingClientRect();"
+                      f"var t = document.querySelector('[data-tab={names[at]}]').getBoundingClientRect();"
+                      "return t.left >= s.left - 1 && t.right <= s.right + 1; })()")
+        if not inside:
+            hidden.append(names[at])
+    c.expect(f"첫 화면 {width}폭: 방향키로 고른 탭이 탭 줄 안에 다 보임", not hidden, str(hidden))
+    c.js("Demo.selectTab('close', false); true")
 
 
 def run_online(chrome, fixtures):

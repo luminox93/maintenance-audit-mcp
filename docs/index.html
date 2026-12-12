@@ -65,6 +65,8 @@ h3 { font-size: 15px; margin: 1.4rem 0 0.3rem; }
 .runtime { margin: 0; font-size: 13px; color: var(--ink-soft); display: flex; align-items: center; gap: 0.45rem; }
 .runtime-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); flex: none; }
 [data-runtime="loading"] .runtime-dot { background: var(--ink-soft); }
+.elapsed { font-variant-numeric: tabular-nums; margin-left: 0.3rem; white-space: nowrap; }
+.elapsed:empty { display: none; }
 [data-runtime="ready"] .runtime-dot { background: var(--ok); }
 [data-runtime="ready"] #runtime-status { color: var(--ok); }
 [data-runtime="failed"] .runtime-dot { background: var(--bad); }
@@ -237,7 +239,7 @@ details.raw pre { max-height: 20rem; overflow: auto; font-size: 12px; white-spac
       <label class="seg"><input type="radio" name="domain" value="maintenance" id="domain-maintenance" checked><span>정비 기록</span></label>
       <label class="seg"><input type="radio" name="domain" value="listing" id="domain-listing"><span>상품 정보 검수</span></label>
     </fieldset>
-    <p class="runtime" role="status" aria-live="polite"><span class="runtime-dot" aria-hidden="true"></span><span id="runtime-status"></span></p>
+    <p class="runtime"><span class="runtime-dot" aria-hidden="true"></span><span class="runtime-text"><span id="runtime-status" role="status" aria-live="polite"></span><span id="runtime-elapsed" class="elapsed" aria-hidden="true"></span></span></p>
   </div>
 </header>
 <nav class="tabs" role="tablist" aria-label="해 볼 것">
@@ -1539,9 +1541,26 @@ var Demo = window.Demo = window.Demo || {};
   var startedAt = 0;
   var readyListeners = [];
 
+  var ELAPSED_TICK_MS = 1000;
+  var elapsedTimer = null;
+
   function setStatus(state, text) {
     document.documentElement.setAttribute("data-runtime", state);
     D.byId("runtime-status").textContent = text;
+    if (state !== "loading") stopElapsed();
+  }
+
+  // 받는 동안 지난 시간을 초 단위로 보인다. 읽어 주기 영역(runtime-status) 밖이라 매초 읽히지 않는다.
+  function startElapsed() {
+    var out = D.byId("runtime-elapsed");
+    out.textContent = "· 지난 시간 0초";
+    elapsedTimer = setInterval(function () { out.textContent = "· 지난 시간 " + Math.floor(Number(seconds())) + "초"; }, ELAPSED_TICK_MS);
+  }
+
+  function stopElapsed() {
+    if (elapsedTimer !== null) clearInterval(elapsedTimer);
+    elapsedTimer = null;
+    D.byId("runtime-elapsed").textContent = "";
   }
 
   function loadScript(src) {
@@ -1570,6 +1589,7 @@ var Demo = window.Demo = window.Demo || {};
   async function boot() {
     startedAt = performance.now();
     setStatus("loading", "실행 환경 받는 중. 그동안 저장된 결과를 보인다");
+    startElapsed();
     if (typeof window.loadPyodide !== "function") await loadScript(PYODIDE_INDEX_URL + "pyodide.js");
     var py = await window.loadPyodide({ indexURL: PYODIDE_INDEX_URL });
     await py.loadPackage("sqlite3", { messageCallback: function () {} });
@@ -1669,13 +1689,24 @@ var Demo = window.Demo = window.Demo || {};
 
   D.onTab = function (fn) { listeners.push(fn); };
 
+  // 고른 탭이 탭 줄 밖에 걸쳐 있으면 탭 줄만 옆으로 민다(페이지는 위아래로 움직이지 않는다).
+  var REVEAL_MARGIN = 24;
+  function reveal(tab) {
+    var strip = tab.parentNode;
+    var s = strip.getBoundingClientRect();
+    var t = tab.getBoundingClientRect();
+    if (t.left < s.left) strip.scrollLeft -= s.left - t.left + REVEAL_MARGIN;
+    else if (t.right > s.right) strip.scrollLeft += t.right - s.right + REVEAL_MARGIN;
+  }
+
   D.selectTab = function (name, focus) {
     tabs().forEach(function (tab) {
       var on = tab.getAttribute("data-tab") === name;
       tab.setAttribute("aria-selected", on ? "true" : "false");
       tab.tabIndex = on ? 0 : -1;
       D.byId(tab.getAttribute("aria-controls")).hidden = !on;
-      if (on && focus) tab.focus();
+      if (on && focus) tab.focus({ preventScroll: true });
+      if (on) reveal(tab);
     });
     if (history.replaceState) history.replaceState(null, "", "#" + name);
     listeners.forEach(function (fn) { fn(name); });
