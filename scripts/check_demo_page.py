@@ -148,7 +148,7 @@ def check_first_screen(chrome, width, height, mobile, shots):
 
 
 def check_tab_strip_keys(c, width):
-    """좁은 화면에서 방향키로 탭을 옮기면 고른 탭이 탭 줄 안에 다 보이게 탭 줄이 밀린다(검사 7차 5-1)."""
+    """좁은 화면에서 방향키로 탭을 옮기면 고른 탭이 탭 줄 안에 다 보이게 탭 줄이 밀린다."""
     names = c.js("Array.from(document.querySelectorAll('[role=tab]')).map(t => t.dataset.tab)")
     hidden = []
     for at in range(1, len(names)):

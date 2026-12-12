@@ -156,7 +156,7 @@ def check_ledger_blank_request(c, domain, row):
     marked = c.js("Array.from(document.querySelectorAll('#ledger-result tbody tr'))"
                   ".filter(tr => tr.cells[0].textContent === '방금 고친 결과로 생긴 어긋남').length")
     line = c.js("document.querySelector('#ledger-result .count').textContent")
-    # 검사 7차 5-3: 상품 정보 검수에서 요청 번호를 비우면 행 번호 없는 '운영 시트에 없음'이 는다
+    # 상품 정보 검수에서 요청 번호를 비우면 행 번호 없는 '운영 시트에 없음'이 는다
     must_grow = domain == "listing"
     c.expect(f"[{domain}] 장부 {row['row_no']}행 요청 번호 비움 → 새 어긋남 {len(made)}건을 표시",
              (not must_grow or any(r["row_no"] is None for r in made)) and marked == len(made)
