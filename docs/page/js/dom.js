@@ -32,6 +32,16 @@ var Demo = window.Demo = window.Demo || {};
     return node;
   };
 
+  // 글을 node 뒤에 붙이되, R-003·S-0032 같은 번호와 2025-03-31 같은 날짜는 줄 끝에서 갈리지 않게 묶는다(글자는 그대로).
+  var ID_TOKEN = /([A-Z]{1,3}-\d+|\d{4}-\d{2}-\d{2})/;
+  D.textWithIds = function (node, text) {
+    String(text).split(ID_TOKEN).forEach(function (part, i) {
+      if (!part) return;
+      node.appendChild(i % 2 ? D.el("span", "nowrap", part) : document.createTextNode(part));
+    });
+    return node;
+  };
+
   D.byId = function (id) { return document.getElementById(id); };
 
   D.pick = function (data, path) {

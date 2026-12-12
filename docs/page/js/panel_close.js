@@ -43,20 +43,24 @@
           cell.appendChild(D.el("span", "cell-value", value === "" ? "(빈 칸)" : value));
           strip.appendChild(cell);
           if (bad[i].length) {
-            reasons.appendChild(D.el("li", "", labels[i] + ": 문구는 “" + value + "”, 원자료는 “" +
+            reasons.appendChild(D.textWithIds(D.el("li"), labels[i] + ": 문구는 “" + value + "”, 원자료는 “" +
               (reply.expected ? reply.expected[i] : "—") + "” (" + failureNames(bad[i]).join(", ") + ")"));
           }
         });
         target.appendChild(strip);
       } else {
-        reasons.appendChild(D.el("li", "", "“" + SEPARATOR.trim() + "”로 나눈 칸이 " + labels.length +
+        reasons.appendChild(D.textWithIds(D.el("li"), "“" + SEPARATOR.trim() + "”로 나눈 칸이 " + labels.length +
           "개가 아니다. 원자료 값: " + (reply.expected || []).join(SEPARATOR)));
       }
       loose.forEach(function (code) {
-        if (reply.fields) reasons.appendChild(D.el("li", "", failureNames([code])[0] + ": 칸 하나가 아니라 문구 전체가 맞지 않는다. 원자료 값: " +
-          (reply.expected || []).join(SEPARATOR)));
+        if (reply.fields) reasons.appendChild(D.textWithIds(D.el("li"), failureNames([code])[0] +
+          ": 칸 하나가 아니라 문구 전체가 맞지 않는다. 원자료 값: " + (reply.expected || []).join(SEPARATOR)));
       });
       if (reasons.childNodes.length) target.appendChild(reasons);
+      if (D.oddSeparator(reply.text, SEPARATOR)) {
+        target.appendChild(D.el("p", "aside", "칸은 “" + SEPARATOR + "”(빈칸 하나, 세로 막대, 빈칸 하나)로 나눈다. " +
+          "막대 앞뒤 빈칸이 하나보다 많거나 없으면 그 빈칸까지 칸 값으로 읽는다."));
+      }
       target.appendChild(D.rawBlock(reply));
     };
   }
@@ -74,7 +78,11 @@
     }, "실행 환경을 받는 중이다. 준비되면 이 문구를 바로 검사한다.");
   }
 
+  // 바꿔 보기 단추가 바꾸지 못했을 때 까닭 한 줄(빈 글이면 지운다)
+  function note(text) { D.byId("close-mutation-note").textContent = text; }
+
   function schedule() {
+    note("");
     clearTimeout(timer);
     timer = setTimeout(check, DEBOUNCE_MS);
   }
@@ -95,14 +103,15 @@
     cfg().mutations.forEach(function (m) {
       var b = D.button(m.label, function () {
         var changed = D.mutateText(area().value, m, candidates, SEPARATOR);
-        if (changed === null) return;
-        area().value = changed;
+        note(changed.reason ? "바꾸지 못함: " + changed.reason : "");
+        if (changed.reason) return;
+        area().value = changed.text;
         check();
       });
       b.setAttribute("data-mutation", m.id);
       group.appendChild(b);
     });
-    var undo = D.button("되돌리기", function () { area().value = current.text; check(); }, "reset");
+    var undo = D.button("되돌리기", function () { note(""); area().value = current.text; check(); }, "reset");
     undo.setAttribute("data-mutation", "undo");
     group.appendChild(undo);
   }
@@ -111,6 +120,7 @@
     current = checks().filter(function (c) { return c.request_id === requestId; })[0];
     D.byId("close-ticket").value = requestId;
     area().value = current.text;
+    note("");
     renderSource();
     check();
   }
@@ -120,7 +130,7 @@
     var candidates = D.examples().close.candidates;
     var fit = checks().filter(function (c) {
       return c.passed && cfg().mutations.every(function (m) {
-        return D.mutateText(c.text, m, candidates, SEPARATOR) !== null;
+        return !D.mutateText(c.text, m, candidates, SEPARATOR).reason;
       });
     });
     return (fit[0] || checks()[0]).request_id;
@@ -130,7 +140,9 @@
     D.byId("close-lead").textContent = domain.close.lead;
     D.byId("close-ticket-label").textContent = domain.close.ticketLabel;
     D.byId("close-text-label").textContent = domain.close.textLabel;
-    D.byId("close-source-label").textContent = domain.close.sourceLabel;
+    var sourceLabel = D.byId("close-source-label");
+    sourceLabel.textContent = "";
+    D.textWithIds(sourceLabel, domain.close.sourceLabel);
     var select = D.byId("close-ticket");
     select.textContent = "";
     checks().forEach(function (c) {

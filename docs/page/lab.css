@@ -52,6 +52,9 @@ button:focus-visible, .button-link:focus-visible, a:focus-visible, input:focus-v
 .waiting { color: var(--ink-soft); }
 .reasons { padding-left: 1.2rem; margin: 0.4rem 0; }
 .reasons li { margin: 0.2rem 0; }
+.nowrap { white-space: nowrap; }
+.mutation-note { font-size: 13px; color: var(--bad); margin: -0.5rem 0 0.6rem; min-height: 0; }
+.mutation-note:empty { display: none; }
 
 /* 다섯 칸 띠: 문구를 칸으로 나눠 칸마다 맞음·다름을 밑줄 색으로 보인다 */
 .strip { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin: 0.3rem 0 0.6rem; }

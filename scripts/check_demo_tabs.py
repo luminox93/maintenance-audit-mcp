@@ -62,7 +62,25 @@ def check_close(c, domain, planted_wrong):
     calls.append([cfg["close"], "check_text", first, typed])
     for (name, got), want in zip(page, run_calls(calls)):
         c.expect(f"[{domain}] 문구 검사 {name} = 직접 실행", got == want, _dump(got) + " ≠ " + _dump(want))
+    check_close_odd_separator(c, domain, original)
     c.act([("set", "#close-ticket", first)], "#close-result")
+
+
+def check_close_odd_separator(c, domain, original):
+    """막대 앞뒤 빈칸을 둘로 늘리면 안내 줄이 보이고, 바꿀 수 없는 바꿔 보기는 까닭을 한 줄로 알린다."""
+    wide = original.replace(" | ", "  |  ")
+    c.act([("set", "#close-text", wide)], "#close-result")
+    hint = c.js("Array.from(document.querySelectorAll('#close-result .aside')).map(p => p.textContent).join(' ')")
+    c.expect(f"[{domain}] 구분 기호 빈칸 둘 → '칸은 “ | ”로 나눈다' 안내", "칸은 “ | ”(빈칸 하나" in hint, hint)
+    c.act([("set", "#close-text", "칸으로 나뉘지 않은 글")], "#close-result")
+    blocked = c.js("(function () { var area = document.getElementById('close-text'), before = area.value;"
+                   "document.querySelector('#close-mutations [data-mutation]').click();"
+                   "return [area.value === before, document.getElementById('close-mutation-note').textContent]; })()")
+    c.expect(f"[{domain}] 칸으로 나뉘지 않은 글에 바꿔 보기 → 글은 그대로, 까닭 한 줄",
+             blocked[0] and blocked[1].startswith("바꾸지 못함: 문구가 “ | ”로 나눈 5칸이 아니라"), _dump(blocked))
+    c.act([("click", '#close-mutations [data-mutation="undo"]')], "#close-result")
+    c.expect(f"[{domain}] 되돌리면 까닭 줄이 지워짐",
+             c.js("document.getElementById('close-mutation-note').textContent") == "")
 
 
 def check_ask(c, domain, results):

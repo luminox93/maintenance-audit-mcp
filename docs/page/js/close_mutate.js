@@ -24,16 +24,37 @@
     return choices[(at + 1) % choices.length];
   }
 
-  // 바꾼 문구를 돌려준다. 칸을 나눌 수 없거나 바꿀 수 없으면 null.
+  // 바꾸지 못한 까닭(바꿀 방법별). 판정이 아니라 글자를 고치지 못한 사정만 적는다.
+  var CANNOT = {
+    nextDay: "YYYY-MM-DD 꼴이 아니라 하루 밀 수 없다",
+    bumpDigit: "숫자가 없어 바꿀 글자가 없다",
+    swap: "바꿔 넣을 다른 값이 없다"
+  };
+
+  // 구분 기호 꼴이 약속(separator, 빈칸 하나 + 막대 + 빈칸 하나)과 다른가. 안내 글을 붙일지만 정한다.
+  D.oddSeparator = function (text, separator) {
+    var bar = separator.trim();
+    if (text.indexOf(bar) < 0) return true;
+    return text.split(bar).length !== text.split(separator).length || text.indexOf(" " + separator) >= 0 ||
+      text.indexOf(separator + " ") >= 0;
+  };
+
+  // 바꾼 문구를 { text }로, 바꾸지 못하면 { reason }(한 줄 까닭)으로 돌려준다.
   D.mutateText = function (text, mutation, candidates, separator) {
+    var labels = D.current().close.fieldLabels;
     var fields = text.split(separator);
-    if (fields.length !== D.current().close.fieldLabels.length) return null;
+    if (fields.length !== labels.length) {
+      return { reason: "문구가 “" + separator + "”로 나눈 " + labels.length + "칸이 아니라(지금 " + fields.length +
+        "칸) 바꿀 칸을 찾지 못했다." };
+    }
     var value = fields[mutation.field];
     var changed = mutation.op === "nextDay" ? nextDay(value)
       : mutation.op === "bumpDigit" ? bumpDigit(value)
       : swap(value, candidates[String(mutation.field)]);
-    if (changed === null || changed === value) return null;
+    if (changed === null || changed === value) {
+      return { reason: labels[mutation.field] + " 칸 “" + value + "”은 " + CANNOT[mutation.op] + "." };
+    }
     fields[mutation.field] = changed;
-    return fields.join(separator);
+    return { text: fields.join(separator) };
   };
 })(Demo);

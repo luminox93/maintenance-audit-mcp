@@ -34,7 +34,8 @@
 }
 * { box-sizing: border-box; }
 html { background: var(--paper); color: var(--ink); }
-body { margin: 0; font: 15px/1.6 var(--font); overflow-x: hidden; }
+body { margin: 0; font: 15px/1.6 var(--font); overflow-x: hidden; word-break: keep-all; overflow-wrap: break-word; }
+textarea, input { word-break: keep-all; }
 a { color: var(--accent); }
 a:hover { color: var(--ink); }
 code, pre { font-family: var(--mono); font-size: 13px; }
@@ -165,6 +166,9 @@ button:focus-visible, .button-link:focus-visible, a:focus-visible, input:focus-v
 .waiting { color: var(--ink-soft); }
 .reasons { padding-left: 1.2rem; margin: 0.4rem 0; }
 .reasons li { margin: 0.2rem 0; }
+.nowrap { white-space: nowrap; }
+.mutation-note { font-size: 13px; color: var(--bad); margin: -0.5rem 0 0.6rem; min-height: 0; }
+.mutation-note:empty { display: none; }
 
 /* 다섯 칸 띠: 문구를 칸으로 나눠 칸마다 맞음·다름을 밑줄 색으로 보인다 */
 .strip { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin: 0.3rem 0 0.6rem; }
@@ -258,6 +262,7 @@ details.raw pre { max-height: 20rem; overflow: auto; font-size: 12px; white-spac
       <div class="field"><label for="close-text" id="close-text-label">닫는 문구</label>
         <textarea id="close-text" class="line-input" rows="3" spellcheck="false" autocomplete="off"></textarea></div>
       <div class="pills" id="close-mutations" role="group" aria-label="틀리게 바꿔 보기"></div>
+      <p class="mutation-note" id="close-mutation-note" role="status" aria-live="polite"></p>
       <div id="close-result" class="result" aria-live="polite" data-state="idle"></div>
     </div>
   </div>
@@ -1211,6 +1216,16 @@ var Demo = window.Demo = window.Demo || {};
     return node;
   };
 
+  // 글을 node 뒤에 붙이되, R-003·S-0032 같은 번호와 2025-03-31 같은 날짜는 줄 끝에서 갈리지 않게 묶는다(글자는 그대로).
+  var ID_TOKEN = /([A-Z]{1,3}-\d+|\d{4}-\d{2}-\d{2})/;
+  D.textWithIds = function (node, text) {
+    String(text).split(ID_TOKEN).forEach(function (part, i) {
+      if (!part) return;
+      node.appendChild(i % 2 ? D.el("span", "nowrap", part) : document.createTextNode(part));
+    });
+    return node;
+  };
+
   D.byId = function (id) { return document.getElementById(id); };
 
   D.pick = function (data, path) {
@@ -1712,17 +1727,38 @@ var Demo = window.Demo = window.Demo || {};
     return choices[(at + 1) % choices.length];
   }
 
-  // 바꾼 문구를 돌려준다. 칸을 나눌 수 없거나 바꿀 수 없으면 null.
+  // 바꾸지 못한 까닭(바꿀 방법별). 판정이 아니라 글자를 고치지 못한 사정만 적는다.
+  var CANNOT = {
+    nextDay: "YYYY-MM-DD 꼴이 아니라 하루 밀 수 없다",
+    bumpDigit: "숫자가 없어 바꿀 글자가 없다",
+    swap: "바꿔 넣을 다른 값이 없다"
+  };
+
+  // 구분 기호 꼴이 약속(separator, 빈칸 하나 + 막대 + 빈칸 하나)과 다른가. 안내 글을 붙일지만 정한다.
+  D.oddSeparator = function (text, separator) {
+    var bar = separator.trim();
+    if (text.indexOf(bar) < 0) return true;
+    return text.split(bar).length !== text.split(separator).length || text.indexOf(" " + separator) >= 0 ||
+      text.indexOf(separator + " ") >= 0;
+  };
+
+  // 바꾼 문구를 { text }로, 바꾸지 못하면 { reason }(한 줄 까닭)으로 돌려준다.
   D.mutateText = function (text, mutation, candidates, separator) {
+    var labels = D.current().close.fieldLabels;
     var fields = text.split(separator);
-    if (fields.length !== D.current().close.fieldLabels.length) return null;
+    if (fields.length !== labels.length) {
+      return { reason: "문구가 “" + separator + "”로 나눈 " + labels.length + "칸이 아니라(지금 " + fields.length +
+        "칸) 바꿀 칸을 찾지 못했다." };
+    }
     var value = fields[mutation.field];
     var changed = mutation.op === "nextDay" ? nextDay(value)
       : mutation.op === "bumpDigit" ? bumpDigit(value)
       : swap(value, candidates[String(mutation.field)]);
-    if (changed === null || changed === value) return null;
+    if (changed === null || changed === value) {
+      return { reason: labels[mutation.field] + " 칸 “" + value + "”은 " + CANNOT[mutation.op] + "." };
+    }
     fields[mutation.field] = changed;
-    return fields.join(separator);
+    return { text: fields.join(separator) };
   };
 })(Demo);
 // 첫 탭 '문구 검사': 왼쪽 티켓 원자료, 오른쪽 고칠 수 있는 문구. 글자를 고치면 곧 Python 검사 함수가 다시 본다.
@@ -1770,20 +1806,24 @@ var Demo = window.Demo = window.Demo || {};
           cell.appendChild(D.el("span", "cell-value", value === "" ? "(빈 칸)" : value));
           strip.appendChild(cell);
           if (bad[i].length) {
-            reasons.appendChild(D.el("li", "", labels[i] + ": 문구는 “" + value + "”, 원자료는 “" +
+            reasons.appendChild(D.textWithIds(D.el("li"), labels[i] + ": 문구는 “" + value + "”, 원자료는 “" +
               (reply.expected ? reply.expected[i] : "—") + "” (" + failureNames(bad[i]).join(", ") + ")"));
           }
         });
         target.appendChild(strip);
       } else {
-        reasons.appendChild(D.el("li", "", "“" + SEPARATOR.trim() + "”로 나눈 칸이 " + labels.length +
+        reasons.appendChild(D.textWithIds(D.el("li"), "“" + SEPARATOR.trim() + "”로 나눈 칸이 " + labels.length +
           "개가 아니다. 원자료 값: " + (reply.expected || []).join(SEPARATOR)));
       }
       loose.forEach(function (code) {
-        if (reply.fields) reasons.appendChild(D.el("li", "", failureNames([code])[0] + ": 칸 하나가 아니라 문구 전체가 맞지 않는다. 원자료 값: " +
-          (reply.expected || []).join(SEPARATOR)));
+        if (reply.fields) reasons.appendChild(D.textWithIds(D.el("li"), failureNames([code])[0] +
+          ": 칸 하나가 아니라 문구 전체가 맞지 않는다. 원자료 값: " + (reply.expected || []).join(SEPARATOR)));
       });
       if (reasons.childNodes.length) target.appendChild(reasons);
+      if (D.oddSeparator(reply.text, SEPARATOR)) {
+        target.appendChild(D.el("p", "aside", "칸은 “" + SEPARATOR + "”(빈칸 하나, 세로 막대, 빈칸 하나)로 나눈다. " +
+          "막대 앞뒤 빈칸이 하나보다 많거나 없으면 그 빈칸까지 칸 값으로 읽는다."));
+      }
       target.appendChild(D.rawBlock(reply));
     };
   }
@@ -1801,7 +1841,11 @@ var Demo = window.Demo = window.Demo || {};
     }, "실행 환경을 받는 중이다. 준비되면 이 문구를 바로 검사한다.");
   }
 
+  // 바꿔 보기 단추가 바꾸지 못했을 때 까닭 한 줄(빈 글이면 지운다)
+  function note(text) { D.byId("close-mutation-note").textContent = text; }
+
   function schedule() {
+    note("");
     clearTimeout(timer);
     timer = setTimeout(check, DEBOUNCE_MS);
   }
@@ -1822,14 +1866,15 @@ var Demo = window.Demo = window.Demo || {};
     cfg().mutations.forEach(function (m) {
       var b = D.button(m.label, function () {
         var changed = D.mutateText(area().value, m, candidates, SEPARATOR);
-        if (changed === null) return;
-        area().value = changed;
+        note(changed.reason ? "바꾸지 못함: " + changed.reason : "");
+        if (changed.reason) return;
+        area().value = changed.text;
         check();
       });
       b.setAttribute("data-mutation", m.id);
       group.appendChild(b);
     });
-    var undo = D.button("되돌리기", function () { area().value = current.text; check(); }, "reset");
+    var undo = D.button("되돌리기", function () { note(""); area().value = current.text; check(); }, "reset");
     undo.setAttribute("data-mutation", "undo");
     group.appendChild(undo);
   }
@@ -1838,6 +1883,7 @@ var Demo = window.Demo = window.Demo || {};
     current = checks().filter(function (c) { return c.request_id === requestId; })[0];
     D.byId("close-ticket").value = requestId;
     area().value = current.text;
+    note("");
     renderSource();
     check();
   }
@@ -1847,7 +1893,7 @@ var Demo = window.Demo = window.Demo || {};
     var candidates = D.examples().close.candidates;
     var fit = checks().filter(function (c) {
       return c.passed && cfg().mutations.every(function (m) {
-        return D.mutateText(c.text, m, candidates, SEPARATOR) !== null;
+        return !D.mutateText(c.text, m, candidates, SEPARATOR).reason;
       });
     });
     return (fit[0] || checks()[0]).request_id;
@@ -1857,7 +1903,9 @@ var Demo = window.Demo = window.Demo || {};
     D.byId("close-lead").textContent = domain.close.lead;
     D.byId("close-ticket-label").textContent = domain.close.ticketLabel;
     D.byId("close-text-label").textContent = domain.close.textLabel;
-    D.byId("close-source-label").textContent = domain.close.sourceLabel;
+    var sourceLabel = D.byId("close-source-label");
+    sourceLabel.textContent = "";
+    D.textWithIds(sourceLabel, domain.close.sourceLabel);
     var select = D.byId("close-ticket");
     select.textContent = "";
     checks().forEach(function (c) {
