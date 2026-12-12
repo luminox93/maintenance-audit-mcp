@@ -37,7 +37,14 @@ def check_pipeline(c, domain, results, wrong, holds):
     stored = c.js("document.querySelector('#pipeline-result .score').textContent")
     want_line = f"틀린 실행 {results['pipeline']['without_check']['wrong_executions']}건"
     c.expect(f"[{domain}] 파이프라인 저장된 결과 줄", want_line in stored, stored)
+    c.expect(f"[{domain}] 파이프라인 탭을 열면 첫 요약이 저절로 실제 실행으로 바뀜",
+             c.js("window.__check.waitLive('#pipeline-result')"))
     raw = c.act([("click", "#pipeline-checked")], "#pipeline-result")
+    pressed = c.js("(function () { var c = document.querySelector('#pipeline-result .chosen');"
+                   "return ['checked', 'unchecked'].map(m => document.getElementById('pipeline-' + m)"
+                   ".getAttribute('aria-pressed')).join(',') + ' ' + (c ? c.dataset.mode : ''); })()")
+    c.expect(f"[{domain}] 검사 넣고 실행 단추만 눌린 상태·그 줄에 '지금 보는 결과'", pressed == "true,false checked"
+             and c.js("document.querySelectorAll('#pipeline-result .score .now').length") == 1, pressed)
     c.expect(f"[{domain}] 검사 넣고 실행 요약 = demo_results.json", raw.get("summary") == results["pipeline"],
              _dump(raw.get("summary")))
     failed = {r["request_id"]: r["check_failures"] for r in raw.get("rows", []) if r["check_passed"] is False}

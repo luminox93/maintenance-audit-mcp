@@ -96,4 +96,13 @@ details.raw pre { max-height: 20rem; overflow: auto; font-size: 12px; white-spac
 .eval-sample { margin: 0 0 1.6rem; }
 .eval-text { background: var(--well); padding: 0.6rem 0.8rem; border-radius: 4px; overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: no-preference) { .tabs { scroll-behavior: smooth; } }
-.score .chosen { font-weight: 600; }
+.score span[data-mode] { font-weight: 400; }
+.score span.chosen { font-weight: 700; }
+.score .now { margin-left: 0.6rem; font-size: 12px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.toggle button[aria-pressed="false"] { color: var(--accent); background: transparent; }
+.toggle button[aria-pressed="false"]:hover { color: var(--ink); background: transparent; border-color: var(--ink); }
+@media (max-width: 480px) {
+  .cases button { gap: 0.1rem 0.7rem; }
+  .cases .case-id { min-width: 3.9rem; }
+  .cases .step { min-width: 0; }
+}

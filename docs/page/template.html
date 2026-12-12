@@ -79,8 +79,8 @@
 
 <section id="panel-pipeline" role="tabpanel" aria-labelledby="tab-pipeline" tabindex="0" hidden>
   <p class="lead" id="pipeline-lead"></p>
-  <p class="actions"><button type="button" id="pipeline-checked">검사 넣고 실행</button>
-    <button type="button" id="pipeline-unchecked">검사 없이 실행</button></p>
+  <p class="actions toggle" role="group" aria-label="실행 방식"><button type="button" id="pipeline-checked" aria-pressed="false">검사 넣고 실행</button>
+    <button type="button" id="pipeline-unchecked" aria-pressed="false">검사 없이 실행</button></p>
   <div id="pipeline-result" class="result" aria-live="polite" data-state="idle"></div>
 </section>
 

@@ -209,7 +209,16 @@ details.raw pre { max-height: 20rem; overflow: auto; font-size: 12px; white-spac
 .eval-sample { margin: 0 0 1.6rem; }
 .eval-text { background: var(--well); padding: 0.6rem 0.8rem; border-radius: 4px; overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: no-preference) { .tabs { scroll-behavior: smooth; } }
-.score .chosen { font-weight: 600; }
+.score span[data-mode] { font-weight: 400; }
+.score span.chosen { font-weight: 700; }
+.score .now { margin-left: 0.6rem; font-size: 12px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.toggle button[aria-pressed="false"] { color: var(--accent); background: transparent; }
+.toggle button[aria-pressed="false"]:hover { color: var(--ink); background: transparent; border-color: var(--ink); }
+@media (max-width: 480px) {
+  .cases button { gap: 0.1rem 0.7rem; }
+  .cases .case-id { min-width: 3.9rem; }
+  .cases .step { min-width: 0; }
+}
 </style>
 </head>
 <body>
@@ -282,8 +291,8 @@ details.raw pre { max-height: 20rem; overflow: auto; font-size: 12px; white-spac
 
 <section id="panel-pipeline" role="tabpanel" aria-labelledby="tab-pipeline" tabindex="0" hidden>
   <p class="lead" id="pipeline-lead"></p>
-  <p class="actions"><button type="button" id="pipeline-checked">검사 넣고 실행</button>
-    <button type="button" id="pipeline-unchecked">검사 없이 실행</button></p>
+  <p class="actions toggle" role="group" aria-label="실행 방식"><button type="button" id="pipeline-checked" aria-pressed="false">검사 넣고 실행</button>
+    <button type="button" id="pipeline-unchecked" aria-pressed="false">검사 없이 실행</button></p>
   <div id="pipeline-result" class="result" aria-live="polite" data-state="idle"></div>
 </section>
 
@@ -2184,9 +2193,12 @@ var Demo = window.Demo = window.Demo || {};
         var part = D.el("span", "dot " + (s[2] === 0 ? "ok" : "bad"),
           s[1] + ": 실행 " + s[3] + "건 중 틀린 실행 " + s[2] + "건");
         part.setAttribute("data-mode", s[0]);
-        if (s[0] === mode) part.className += " chosen";
         if (i) p.appendChild(D.el("br"));
         p.appendChild(part);
+        if (s[0] === mode) {
+          part.className += " chosen";
+          p.appendChild(D.el("span", "now", "지금 보는 결과"));
+        }
       });
     target.appendChild(p);
   }
@@ -2260,26 +2272,51 @@ var Demo = window.Demo = window.Demo || {};
     };
   }
 
+  // 두 단추 가운데 지금 보이는 결과를 낸 쪽을 눌린 상태로 둔다(mode가 null이면 둘 다 안 눌림).
+  function press(mode) {
+    ["checked", "unchecked"].forEach(function (m) {
+      D.byId("pipeline-" + m).setAttribute("aria-pressed", m === mode ? "true" : "false");
+    });
+    if (mode) box().setAttribute("data-mode", mode); else box().removeAttribute("data-mode");
+  }
+
   function run(mode) {
     var module = words().module;
-    box().setAttribute("data-mode", mode);
+    press(mode);
     D.runInto(box(), async function () { return render(await D.callPython(module, "run"), mode); });
+  }
+
+  // 단추를 누르기 전 첫 화면: 두 실행의 요약 줄만 보인다.
+  function overview(summary) {
+    return function (target) {
+      scoreLine(target, summary, null);
+      target.appendChild(D.el("p", "aside", words().draftWord + " " + summary.drafts + "건. 단추를 누르면 건별 흐름이 보인다."));
+    };
+  }
+
+  // 실행 환경이 준비된 뒤 이 탭을 보면, 저장된 첫 요약을 실제 실행 결과로 바꾼다.
+  function liveIfStored() {
+    if (!D.isReady() || D.currentTab() !== "pipeline" || box().getAttribute("data-source") !== "stored") return;
+    var module = words().module;
+    D.runInto(box(), async function () {
+      var reply = await D.callPython(module, "run");
+      return function (target) { overview(reply.summary)(target); target.appendChild(D.rawBlock(reply)); };
+    });
   }
 
   function renderDomain(domain) {
     D.byId("pipeline-lead").textContent = domain.pipeline.lead;
-    var summary = D.domainData().pipeline;
-    box().removeAttribute("data-mode");
-    D.showStored(box(), function (target) {
-      scoreLine(target, summary, null);
-      target.appendChild(D.el("p", "aside", words().draftWord + " " + summary.drafts + "건. 단추를 누르면 건별 흐름이 보인다."));
-    });
+    press(null);
+    D.showStored(box(), overview(D.domainData().pipeline));
+    liveIfStored();
   }
 
   D.initPipelineTab = function () {
     D.byId("pipeline-checked").addEventListener("click", function () { run("checked"); });
     D.byId("pipeline-unchecked").addEventListener("click", function () { run("unchecked"); });
     D.onDomain(renderDomain);
+    D.onReady(liveIfStored);
+    D.onTab(liveIfStored);
   };
 })(Demo);
 // 'SQL': 예시 질의 알약(저장소 질의 5개와 예시 둘) 또는 자유 입력을 읽기 전용 연결에서 돌린다.

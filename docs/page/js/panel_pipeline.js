@@ -21,9 +21,12 @@
         var part = D.el("span", "dot " + (s[2] === 0 ? "ok" : "bad"),
           s[1] + ": 실행 " + s[3] + "건 중 틀린 실행 " + s[2] + "건");
         part.setAttribute("data-mode", s[0]);
-        if (s[0] === mode) part.className += " chosen";
         if (i) p.appendChild(D.el("br"));
         p.appendChild(part);
+        if (s[0] === mode) {
+          part.className += " chosen";
+          p.appendChild(D.el("span", "now", "지금 보는 결과"));
+        }
       });
     target.appendChild(p);
   }
@@ -97,25 +100,50 @@
     };
   }
 
+  // 두 단추 가운데 지금 보이는 결과를 낸 쪽을 눌린 상태로 둔다(mode가 null이면 둘 다 안 눌림).
+  function press(mode) {
+    ["checked", "unchecked"].forEach(function (m) {
+      D.byId("pipeline-" + m).setAttribute("aria-pressed", m === mode ? "true" : "false");
+    });
+    if (mode) box().setAttribute("data-mode", mode); else box().removeAttribute("data-mode");
+  }
+
   function run(mode) {
     var module = words().module;
-    box().setAttribute("data-mode", mode);
+    press(mode);
     D.runInto(box(), async function () { return render(await D.callPython(module, "run"), mode); });
+  }
+
+  // 단추를 누르기 전 첫 화면: 두 실행의 요약 줄만 보인다.
+  function overview(summary) {
+    return function (target) {
+      scoreLine(target, summary, null);
+      target.appendChild(D.el("p", "aside", words().draftWord + " " + summary.drafts + "건. 단추를 누르면 건별 흐름이 보인다."));
+    };
+  }
+
+  // 실행 환경이 준비된 뒤 이 탭을 보면, 저장된 첫 요약을 실제 실행 결과로 바꾼다.
+  function liveIfStored() {
+    if (!D.isReady() || D.currentTab() !== "pipeline" || box().getAttribute("data-source") !== "stored") return;
+    var module = words().module;
+    D.runInto(box(), async function () {
+      var reply = await D.callPython(module, "run");
+      return function (target) { overview(reply.summary)(target); target.appendChild(D.rawBlock(reply)); };
+    });
   }
 
   function renderDomain(domain) {
     D.byId("pipeline-lead").textContent = domain.pipeline.lead;
-    var summary = D.domainData().pipeline;
-    box().removeAttribute("data-mode");
-    D.showStored(box(), function (target) {
-      scoreLine(target, summary, null);
-      target.appendChild(D.el("p", "aside", words().draftWord + " " + summary.drafts + "건. 단추를 누르면 건별 흐름이 보인다."));
-    });
+    press(null);
+    D.showStored(box(), overview(D.domainData().pipeline));
+    liveIfStored();
   }
 
   D.initPipelineTab = function () {
     D.byId("pipeline-checked").addEventListener("click", function () { run("checked"); });
     D.byId("pipeline-unchecked").addEventListener("click", function () { run("unchecked"); });
     D.onDomain(renderDomain);
+    D.onReady(liveIfStored);
+    D.onTab(liveIfStored);
   };
 })(Demo);
